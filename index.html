@@ -1,583 +1,405 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="寸金 - 轻量级 C# 插件框架，零依赖、高性能、开箱即用">
-    <meta property="og:title" content="寸金 CJ.Plug - 快速武装你的AI">
-    <meta property="og:description" content="轻量级 C# 插件框架，零代码将任意工具接入AI，零依赖、高性能、开箱即用">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.cjplug.cn/">
-    <meta property="og:image" content="https://www.cjplug.cn/images/og-cover.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="寸金 CJ.Plug - 快速武装你的AI">
-    <meta name="twitter:description" content="轻量级 C# 插件框架，零代码将任意工具接入AI，零依赖、高性能、开箱即用">
-    <meta name="twitter:image" content="https://www.cjplug.cn/images/og-cover.png">
-    <link rel="canonical" href="https://www.cjplug.cn/">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8C%3C/text%3E%3C/svg%3E">
-    <title>寸金 - 快速武装你的AI</title>
-    <link rel="stylesheet" href="css/style.css">
-    <noscript><style>[data-animate]{opacity:1!important;transform:none!important;animation:none!important;}</style></noscript>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "需要安装吗？对电脑有什么要求？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "不需要安装。下载压缩包后解压到任意位置就能用，支持 Windows 10 及以上系统。"
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "接入好的工具可以分享给同事吗？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "可以。一个人接好工具后，可以导出配置文件分享给团队，所有人在自己的 AI 客户端中都能使用。"
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "支持哪些 AI 客户端？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "目前已适配 Trae、Codex、WorkBuddy、Claude Code、Hermes 等主流 AI 客户端，后续还会持续增加。"
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "遇到问题怎么办？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "可以发邮件到 liusz@liusz.com，或在 GitHub Issues 上提问，我们会尽快回复。"
-                }
-            }
-        ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="寸金（AI Based Play，爱贝亲玩科技旗下产品平台）以 CJOntology 动态本体为核心，提供 A2A 架构中枢、MCP 工具平台与 Agent 工作台的一体化企业智能协作解决方案。">
+<meta name="keywords" content="CJOntology,动态本体,A2A,Agent,智能体,知识本体,CJPlug,MCP,CJWork,寸金,AI Based Play,爱贝亲玩科技">
+<meta property="og:type" content="website">
+<meta property="og:title" content="寸金 · AI Based Play - 以动态本体为核心的企业 Agent 协作底座">
+<meta property="og:description" content="CJOntology 动态本体作为 A2A 架构中枢，连通工具、知识与 Agent，让规则写进本体、让业务自动流转。">
+<meta property="og:image" content="images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>寸金 · AI Based Play - CJOntology 动态本体解决方案体系</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-    <!-- ===== 导航栏 ===== -->
-    <header class="navbar" id="navbar">
-        <div class="container">
-            <a href="#" class="logo">
-                <span class="logo-icon">&#9670;</span>
-                <span class="logo-text">CJ<span class="logo-dot">.</span>Plug 寸金</span>
-            </a>
-            <nav class="nav-links" id="navLinks">
-                <a href="#quickstart">快速开始</a>
-                <a href="#highlights">场景</a>
-                <a href="#architecture">优势</a>
-                <a href="#screenshots">截图</a>
-                <a href="#video">视频</a>
-                <a href="#download">下载</a>
-                <div class="nav-dropdown">
-                    <span class="nav-dropdown-trigger">
-                        更多产品
-                        <svg class="dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <div class="dropdown-menu">
-                        <a href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">CJPlug 无代码AI接入工具框架</a>
-                        <a href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener">CJOntology 自进化本体平台</a>
-                        <a href="https://github.com/liuszhang/Liuvis" target="_blank" rel="noopener">CJLiuvis 自然语言建模</a>
-                        <a href="https://github.com/liuszhang/CJ_DSL" target="_blank" rel="noopener">CJDSL 下一代Web应用</a>
-                    </div>
-                </div>
-            </nav>
-            <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
 
-    <!-- ===== Hero 区域 ===== -->
-    <section class="hero" id="hero">
-        <div class="hero-bg"></div>
-        <div class="container">
-            <div class="hero-badge">v0.1.0 现已发布</div>
-            <h1 class="hero-title">
-                让 AI 客户端<br>
-                <span class="gradient-text">直接操作你的工具</span>
-            </h1>
-            <p class="hero-desc">
-                把你日常使用的桌面程序、脚本、接口一键接入 Trae、Codex、WorkBuddy 等 AI 客户端——<br>
-                无需修改任何代码，让 AI 直接替你完成工作。
-            </p>
-            <!-- 流程示意图 -->
-            <div class="hero-flow" data-animate>
-                <div class="flow-step">
-                    <div class="flow-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    </div>
-                    <span class="flow-label">你的工具</span>
-                    <span class="flow-sublabel">桌面程序 · 脚本 · 接口 · 设备</span>
-                </div>
-                <div class="flow-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </div>
-                <div class="flow-step flow-step-highlight">
-                    <div class="flow-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
-                    </div>
-                    <span class="flow-label">寸金接入</span>
-                    <span class="flow-sublabel">无需改动 · 自动连接</span>
-                </div>
-                <div class="flow-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </div>
-                <div class="flow-step">
-                    <div class="flow-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    </div>
-                    <span class="flow-label">一键发布</span>
-                    <span class="flow-sublabel">立即生效 · 无需等待</span>
-                </div>
-                <div class="flow-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </div>
-                <div class="flow-step">
-                    <div class="flow-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 017 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 017-7z"/><path d="M10 21h4"/></svg>
-                    </div>
-                    <span class="flow-label">AI 客户端</span>
-                    <span class="flow-sublabel">在 AI 中直接使用</span>
-                </div>
-            </div>
-            <div class="hero-actions">
-                <a href="#download" class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    免费下载
-                </a>
-                <a href="#highlights" class="btn btn-outline">
-                    了解更多
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                </a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat"><span class="stat-num">无需代码</span><span class="stat-label">任何人都能上手</span></div>
-                <div class="stat"><span class="stat-num">秒级生效</span><span class="stat-label">发布无需等待</span></div>
-                <div class="stat"><span class="stat-num">多端适配</span><span class="stat-label">主流 AI 客户端</span></div>
-            </div>
-            <div class="hero-clients" data-animate>
-                <span class="clients-label">已适配主流 AI 客户端</span>
-                <div class="clients-badges">
-                    <span class="client-badge">Trae</span>
-                    <span class="client-badge">Codex</span>
-                    <span class="client-badge">WorkBuddy</span>
-                    <span class="client-badge">Claude Code</span>
-                    <span class="client-badge">Hermes</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- SVG 图标精灵 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-core" viewBox="0 0 24 24"><path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6L12 2z"/><circle cx="12" cy="11" r="3"/><path d="M12 5v3M12 14v3M6.5 8l2.4 1.4M15.1 12.6l2.4 1.4M17.5 8l-2.4 1.4M8.9 12.6L6.5 14"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 01-5 5 5 5 0 01-5-5V8zM12 17v4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 4L3 12l5 8M16 4l5 8-5 8M13 4l-2 16"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/><circle cx="12" cy="4" r="1.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+</svg>
 
-    <!-- ===== Before / After 对比 ===== -->
-    <section class="comparison section section-alt" id="comparison">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">对比</span>
-                <h2>接入 AI，从痛苦到轻松</h2>
-                <p>看看有寸金和没寸金的区别</p>
-            </div>
-            <div class="comparison-grid">
-                <div class="comparison-card comparison-before" data-animate>
-                    <div class="comparison-badge">传统方式</div>
-                    <ul>
-                        <li>每个工具都要找人写代码做对接</li>
-                        <li>为了让 AI 能用，得先改自己的工具</li>
-                        <li>改个参数就要重新部署，等半天</li>
-                        <li>不同类型的工具要用不同的方法接</li>
-                        <li>出了问题不知道是哪一环的毛病</li>
-                    </ul>
-                </div>
-                <div class="comparison-card comparison-after" data-animate>
-                    <div class="comparison-badge">有了寸金</div>
-                    <ul>
-                        <li>零代码接入，自动解析输入输出</li>
-                        <li>原有工具无需任何改动</li>
-                        <li>热加载发布，秒级生效无需重启</li>
-                        <li>桌面应用、脚本、API 统一接入方式</li>
-                        <li>可视化流程编排，所见即所得</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ===== 导航 ===== -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="寸金首页">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-text">寸金<span class="brand-en">AI Based Play</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#core">核心产品</a>
+      <a href="#matrix">产品矩阵</a>
+      <a href="#architecture">技术架构</a>
+      <a href="#solutions">解决方案</a>
+      <a href="#adoption">落地模式</a>
+      <a href="#plug">CJPlug</a>
+      <a class="nav-cta" href="#contact">联系我们</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-    <!-- ===== 信任数据 ===== -->
-    <section class="trust-bar section" id="trust">
-        <div class="container">
-            <div class="trust-grid">
-                <div class="trust-item" data-animate>
-                    <span class="trust-num">50+</span>
-                    <span class="trust-label">已接入工具</span>
-                </div>
-                <div class="trust-item" data-animate>
-                    <span class="trust-num">5</span>
-                    <span class="trust-label">适配 AI 客户端</span>
-                </div>
-                <div class="trust-item" data-animate>
-                    <span class="trust-num">100%</span>
-                    <span class="trust-label">开源免费</span>
-                </div>
-                <div class="trust-item" data-animate>
-                    <span class="trust-num">&lt;5 分钟</span>
-                    <span class="trust-label">完成首次接入</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<main id="top">
 
-    <!-- ===== 快速开始 ===== -->
-    <section class="quickstart section" id="quickstart">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">快速开始</span>
-                <h2>两步就能开始</h2>
-                <p>不需要安装，不需要配置，下载就能用</p>
-            </div>
-            <div class="quickstart-grid">
-                <div class="quickstart-step" data-animate>
-                    <div class="quickstart-num">01</div>
-                    <div class="quickstart-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2.5"/><path d="M24 14v16M24 30l-6-6M24 30l6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <h3>下载压缩包，解压到桌面</h3>
-                    <p>从下方下载产品包，解压到你想要的任何位置就行——不用安装，不用配置环境，双击就能用。</p>
-                </div>
-                <div class="quickstart-step" data-animate>
-                    <div class="quickstart-num">02</div>
-                    <div class="quickstart-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><polygon points="16,10 38,24 16,38" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
-                    </div>
-                    <h3>双击「寸金 - 快捷方式」</h3>
-                    <p>找到解压文件夹里的「寸金 - 快捷方式」，双击打开。选工具、做连接、发布给 AI——界面一看就懂。</p>
-                </div>
-            </div>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>A2A 架构中枢 · 动态本体 · 全栈自研</div>
+      <h1>让<em>动态本体</em>成为<br>企业智能的底座</h1>
+      <p class="hero-desc">以 CJOntology 为核心，把业务规则、知识与 Agent 调度收敛到统一语义层。规则写进本体，改规则不改代码；工具、流程与智能体在同一套架构里自动协作。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#core">了解 CJOntology <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#solutions">查看解决方案</a>
+      </div>
+      <div class="hero-proof">
+        <span><svg class="icon"><use href="#i-check"/></svg>.NET 10 全栈自研</span>
+        <span><svg class="icon"><use href="#i-check"/></svg>信创环境兼容</span>
+        <span><svg class="icon"><use href="#i-check"/></svg>私有化离线交付</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="ontology-card">
+        <div class="ontology-head">
+          <span class="ontology-dots"><i></i><i></i><i></i></span>
+          <span class="ontology-title">Ontology Graph · Live</span>
+          <span class="ontology-status">SYNCED</span>
         </div>
-    </section>
+        <div class="ontology-body">
+          <svg viewBox="0 0 460 340" class="ontology-svg">
+            <defs>
+              <linearGradient id="edgeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff" stop-opacity=".65"/><stop offset="1" stop-color="#e8c46a" stop-opacity=".45"/></linearGradient>
+              <radialGradient id="coreGrad"><stop offset="0" stop-color="#8cc8ff"/><stop offset="1" stop-color="#1b5fa8"/></radialGradient>
+            </defs>
+            <g class="graph-edges" fill="none" stroke="url(#edgeGrad)" stroke-width="1.4">
+              <path d="M230 170L100 80M230 170L370 82M230 170L92 240M230 170L365 244M230 170L230 292M230 170L230 48"/>
+              <path d="M100 80L230 48L370 82M92 240L230 292L365 244M100 80L92 240M370 82L365 244"/>
+            </g>
+            <g class="graph-nodes">
+              <circle class="node-core" cx="230" cy="170" r="34" fill="url(#coreGrad)"/>
+              <circle class="node-core-ring" cx="230" cy="170" r="46" fill="none" stroke="#4da3ff" stroke-opacity=".35"/>
+              <circle cx="230" cy="48" r="8"/><circle cx="100" cy="80" r="9"/><circle cx="370" cy="82" r="9"/>
+              <circle cx="92" cy="240" r="8"/><circle cx="365" cy="244" r="9"/><circle cx="230" cy="292" r="8"/>
+            </g>
+            <g class="graph-labels">
+              <text x="230" y="176" text-anchor="middle">M0-M7</text>
+              <text x="100" y="62" text-anchor="middle">规则</text>
+              <text x="370" y="64" text-anchor="middle">Agent</text>
+              <text x="230" y="39" text-anchor="middle">场景</text>
+              <text x="90" y="263" text-anchor="middle">数据</text>
+              <text x="365" y="267" text-anchor="middle">权限</text>
+              <text x="230" y="315" text-anchor="middle">工具</text>
+            </g>
+          </svg>
+          <div class="ontology-chip chip-a">M3 规则命中 <b>+1</b></div>
+          <div class="ontology-chip chip-b">场景续跳 <b>WAKE</b></div>
+          <div class="ontology-chip chip-c">本体已演进 <b>v2.4</b></div>
+        </div>
+        <div class="ontology-foot"><span>MODEL</span><span>RULE</span><span>SCENE</span><span>AGENT</span><span class="active">SYNC</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="container stat-strip">
+    <div class="stat"><b>3</b><span>大核心产品</span></div>
+    <div class="stat"><b>M0–M7</b><span>元模型层级</span></div>
+    <div class="stat"><b>&lt;5%</b><span>权限模型性能损耗</span></div>
+    <div class="stat"><b>T+1 秒</b><span>端到端决策时延</span></div>
+  </div>
+</section>
 
-    <!-- ===== 使用场景 ===== -->
-    <section class="highlights section section-alt" id="highlights">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">使用场景</span>
-                <h2>看看 AI 能帮你做什么</h2>
-                <p>接入工具后，这些事情 AI 都能帮你搞定</p>
-            </div>
-            <div class="highlight-grid">
-                <div class="highlight-item" data-animate>
-                    <div class="highlight-num">01</div>
-                    <div>
-                        <h3>AI 直接操作你的桌面软件</h3>
-                        <p>把日常用的桌面程序接入寸金，然后在 AI 客户端里直接说"帮我打开 XX 软件，把这个表单填了"，AI 自动替你操作。</p>
-                    </div>
-                </div>
-                <div class="highlight-item" data-animate>
-                    <div class="highlight-num">02</div>
-                    <div>
-                        <h3>AI 帮你跑脚本、查数据</h3>
-                        <p>把你的自动化脚本或内部数据接口接入后，让 AI 自动执行脚本、查询数据，再把结果整理成你能看懂的格式。</p>
-                    </div>
-                </div>
-                <div class="highlight-item" data-animate>
-                    <div class="highlight-num">03</div>
-                    <div>
-                        <h3>串起多个工具，自动完成任务</h3>
-                        <p>比如"先从系统导出数据，再用脚本处理，最后写入另一个系统"——把这些工具串成一条流水线，AI 自动跑完整个流程。</p>
-                    </div>
-                </div>
-                <div class="highlight-item" data-animate>
-                    <div class="highlight-num">04</div>
-                    <div>
-                        <h3>远程工具，浏览器里就能看</h3>
-                        <p>工具在远程电脑上运行，通过寸金的可视化功能，你可以直接在浏览器里看到远程界面的实时画面，随时了解执行状态。</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ===== 痛点 ===== -->
+<section class="section section-alt" id="pain">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">为什么需要本体中枢</span>
+      <h2>系统越智能，越需要一个<span class="hl">统一的语义底座</span></h2>
+      <p>工具、数据与 Agent 各自生长，智能永远停在"单点演示"，难以变成可治理的企业能力。</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-item" data-reveal><span class="pain-no">01</span><h3>多系统孤岛</h3><p>业务系统各自为政，协议互不相通，同一份数据在不同系统里含义都不同。</p></div>
+      <div class="pain-item" data-reveal><span class="pain-no">02</span><h3>Agent 能力碎片化</h3><p>智能体各做各的，没有统一注册、调度与权限边界，无法形成协作网络。</p></div>
+      <div class="pain-item" data-reveal><span class="pain-no">03</span><h3>工具链割裂</h3><p>桌面程序、脚本、CAD、REST 接口各有接法，流程难以串联与复用。</p></div>
+      <div class="pain-item" data-reveal><span class="pain-no">04</span><h3>知识无法沉淀</h3><p>规则写在代码里、经验留在人脑里，业务变了就得改程序，改完还要全量回归。</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- ===== 核心优势 ===== -->
-    <section class="features section" id="architecture">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">核心优势</span>
-                <h2>让每个人都能驾驭 AI 的力量</h2>
-                <p>不需要懂代码，也能让 AI 帮你完成复杂工作</p>
-            </div>
-            <div class="feature-grid">
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M20 20h8M20 28h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="16" r="5" fill="#6366f1" stroke="#fff" stroke-width="2"/><path d="M34.5 16h3M36 14.5v3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
-                    </div>
-                    <h3>一键连接你的工具</h3>
-                    <p>你日常使用的任何软件——无论是桌面程序、网页接口还是自动化脚本，几步操作即可让 AI 直接使用，无需任何技术背景。</p>
-                </div>
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2.5"/><rect x="28" y="14" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M20 21h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="21" r="3" fill="#6366f1"/></svg>
-                    </div>
-                    <h3>适配主流 AI 客户端</h3>
-                    <p>已支持 Trae、Codex、WorkBuddy、Claude Code、Hermes 等主流 AI 客户端工具。你在用的 AI 助手，寸金都能无缝对接。</p>
-                </div>
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><path d="M12 32l8-8 5 5 11-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="16" r="4" fill="#6366f1" stroke="#fff" stroke-width="2"/></svg>
-                    </div>
-                    <h3>自动化你的工作流程</h3>
-                    <p>把多个工具串联成一条工作流，AI 自动按顺序执行。重复性的工作交给 AI，你只需要关注结果。</p>
-                </div>
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><circle cx="18" cy="18" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="18" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="25" cy="32" r="6" fill="#6366f1" stroke="#fff" stroke-width="2"/></svg>
-                    </div>
-                    <h3>团队共享，一次接入全员受益</h3>
-                    <p>接入的工具可以分享给整个团队。一个人接入，所有人都能在 AI 中使用，逐步积累团队的工具资产。</p>
-                </div>
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><rect x="10" y="10" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2.5"/><rect x="26" y="26" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M22 26l4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#6366f1"/></svg>
-                    </div>
-                    <h3>工具市场，即取即用</h3>
-                    <p>开放的插件市场，已有多种常用工具可以直接使用。你也可以导入他人分享的工具包，快速扩展 AI 的能力边界。</p>
-                </div>
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none"><path d="M8 34V14a2 2 0 012-2h28a2 2 0 012 2v20a2 2 0 01-2 2H10a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2.5"/><path d="M8 20h32" stroke="currentColor" stroke-width="2.5"/><rect x="22" y="24" width="10" height="3" rx="1" fill="#6366f1"/><rect x="22" y="30" width="6" height="3" rx="1" fill="#6366f1" opacity="0.6"/></svg>
-                    </div>
-                    <h3>配置修改，即时生效</h3>
-                    <p>随时调整工具参数和配置，修改后立刻生效。不需要重启 AI 客户端，也不需要等待任何部署过程。</p>
-                </div>
-            </div>
+<!-- ===== 核心产品 CJOntology ===== -->
+<section class="section core-section" id="core">
+  <div class="container">
+    <div class="core-head">
+      <div class="core-head-copy">
+        <span class="section-tag tag-gold">核心产品 / CORE PRODUCT</span>
+        <h2>CJOntology<span class="core-sub">动态本体平台</span></h2>
+        <p>替代传统 MCP 单点接入的 A2A 架构中枢：以 M0–M7 元模型统一业务语义，让本体、规则、场景与 Agent 在同一套机制里自演进。</p>
+        <div class="core-buttons">
+          <a class="btn btn-primary" href="#architecture">看架构层级 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener">开源仓库 <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
-    </section>
-
-    <!-- ===== 截图展示 ===== -->
-    <section class="screenshots section section-alt" id="screenshots">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">截图展示</span>
-                <h2>一眼看懂 寸金</h2>
-                <p>真实项目运行截图，直观感受插件框架的能力</p>
-            </div>
-            <div class="screenshot-grid">
-                <div class="screenshot-card" data-animate>
-                    <div class="screenshot-frame">
-                        <img class="screenshot-img" src="images/插头管理.png" alt="插头管理" loading="lazy">
-                        <div class="screenshot-caption">在这里选择你要接入的工具，所有已连接的插件一目了然</div>
-                    </div>
-                </div>
-                <div class="screenshot-card" data-animate>
-                    <div class="screenshot-frame">
-                        <img class="screenshot-img" src="images/EditProcess.png" alt="流程编辑" loading="lazy">
-                        <div class="screenshot-caption">拖拽工具串联成工作流，让 AI 自动按顺序执行</div>
-                    </div>
-                </div>
-                <div class="screenshot-card" data-animate>
-                    <div class="screenshot-frame">
-                        <img class="screenshot-img" src="images/VNC远程桌面.png" alt="VNC可视化" loading="lazy">
-                        <div class="screenshot-caption">工具在远程电脑运行，通过浏览器就能实时查看远程界面</div>
-                    </div>
-                </div>
-                <div class="screenshot-card" data-animate>
-                    <div class="screenshot-frame">
-                        <img class="screenshot-img" src="images/Trae执行示例.png" alt="Trae执行示例" loading="lazy">
-                        <div class="screenshot-caption">发布后在 Trae 中就能看到你的工具，直接对话调用</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 演示视频 ===== -->
-    <section class="video-section section" id="video">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">演示视频</span>
-                <h2>1 分钟快速上手</h2>
-                <p>看看如何在寸金中把一个桌面工具接入，只需几步操作</p>
-            </div>
-            <div class="video-wrapper" data-animate>
-                <div class="video-container">
-                    <video controls preload="metadata" poster="images/插头管理.png">
-                        <source src="videos/CJPlug-增加自定义桌面工具为插头.mp4" type="video/mp4">
-                        您的浏览器不支持 HTML5 视频播放，请<a href="videos/CJPlug-增加自定义桌面工具为插头.mp4" download>下载视频</a>后观看。
-                    </video>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="section-header">
-                <p>接入完成后，直接在 Trae 里用 AI 调用你的工具</p>
-            </div>
-            <div class="video-wrapper" data-animate>
-                <div class="video-container">
-                    <video controls preload="metadata" poster="images/Trae执行示例.png">
-                        <source src="videos/CJPlug录屏演示-260617.mp4" type="video/mp4">
-                        您的浏览器不支持 HTML5 视频播放，请<a href="videos/CJPlug录屏演示-260617.mp4" download>下载视频</a>后观看。
-                    </video>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 下载区域 ===== -->
-    <section class="download section section-alt" id="download">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">下载试用</span>
-                <h2>立即开始使用寸金</h2>
-                <p>下载、解压、双击——三步即可开始</p>
-            </div>
-            <div class="download-grid">
-                <div class="download-card" data-animate>
-                    <div class="download-badge">推荐</div>
-                    <h3>产品包</h3>
-                    <p class="download-desc">下载解压即可使用，无需安装，开箱即用。</p>
-                    <ul class="download-features">
-                        <li>寸金完整程序</li>
-                        <li>30 个即用工具插件</li>
-                        <li>快速入门指南</li>
-                        <li>示例工作流模板</li>
-                    </ul>
-                    <div class="download-info">
-                        <span class="download-version">v0.1.0</span>
-                        <span class="download-size">~198 MB</span>
-                    </div>
-                    <a href="https://github.com/liuszhang/CJPlug/releases/download/v0.1.0/CJPlug-v0.1.0.zip" class="btn btn-primary btn-block" download>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        免费下载
-                    </a>
-                </div>
-                <div class="download-card" data-animate>
-                    <h3>开源代码</h3>
-                    <p class="download-desc">寸金完全开源（MIT 协议）。如果你的团队有技术同事，可以分享给他们查看。</p>
-                    <div class="code-block">
-                        <code>git clone https://github.com/liuszhang/CJPlug.git</code>
-                    </div>
-                    <div class="download-info">
-                        <span class="download-version">main</span>
-                        <span class="download-size">开源 MIT</span>
-                    </div>
-                    <a href="https://github.com/liuszhang/CJPlug" class="btn btn-outline btn-block" target="_blank" rel="noopener">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        查看 GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="faq section" id="faq">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">常见问题</span>
-                <h2>你可能想知道的</h2>
-                <p>关于寸金，最常被问到的几个问题</p>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item" data-animate>
-                    <button class="faq-question" type="button" aria-expanded="false">
-                        <span>需要安装吗？对电脑有什么要求？</span>
-                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>不需要安装。下载压缩包后解压到任意位置就能用，支持 Windows 10 及以上系统。</p>
-                    </div>
-                </div>
-                <div class="faq-item" data-animate>
-                    <button class="faq-question" type="button" aria-expanded="false">
-                        <span>接入好的工具可以分享给同事吗？</span>
-                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>可以。一个人接好工具后，可以导出配置文件分享给团队，所有人在自己的 AI 客户端中都能使用。</p>
-                    </div>
-                </div>
-                <div class="faq-item" data-animate>
-                    <button class="faq-question" type="button" aria-expanded="false">
-                        <span>支持哪些 AI 客户端？</span>
-                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>目前已适配 Trae、Codex、WorkBuddy、Claude Code、Hermes 等主流 AI 客户端，后续还会持续增加。</p>
-                    </div>
-                </div>
-                <div class="faq-item" data-animate>
-                    <button class="faq-question" type="button" aria-expanded="false">
-                        <span>遇到问题怎么办？</span>
-                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>可以发邮件到 <a href="mailto:liusz@liusz.com">liusz@liusz.com</a>，或在 <a href="https://github.com/liuszhang/CJPlug/issues" target="_blank" rel="noopener">GitHub Issues</a> 上提问，我们会尽快回复。</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CTA 横幅 ===== -->
-    <section class="cta-banner">
-        <div class="container">
-            <h2>让你的 AI 客户端现在就用上新工具</h2>
-            <p>无需技术背景，下载即用，五分钟完成第一个工具接入。</p>
-            <a href="#download" class="btn btn-light">免费下载</a>
-        </div>
-    </section>
-
-    <!-- ===== 页脚 ===== -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <span class="logo-icon">&#9670;</span>
-                        <span class="logo-text">CJ<span class="logo-dot">.</span>Plug 寸金</span>
-                    </a>
-                    <p>无代码插件工具接入框架，轻松武装你的AI。</p>
-                </div>
-                <div class="footer-links">
-                    <h4>产品</h4>
-                    <a href="#architecture">核心优势</a>
-                    <a href="#highlights">使用场景</a>
-                    <a href="#download">下载</a>
-                </div>
-                <div class="footer-links">
-                    <h4>资源</h4>
-                    <a href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">GitHub 仓库</a>
-                </div>
-                <div class="footer-links">
-                    <h4>社区</h4>
-                    <a href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://github.com/liuszhang/CJPlug/issues" target="_blank" rel="noopener">Issues</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 CJ.Plug. 基于 MIT 协议开源。</p>
-                <p>Made with <span class="heart">&hearts;</span> for the .NET community</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ===== Lightbox ===== -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-label="图片预览" aria-modal="true">
-        <span class="lightbox-close" tabindex="0" role="button" aria-label="关闭预览">&times;</span>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="放大预览">
+      </div>
+      <div class="core-badge-wrap" aria-hidden="true">
+        <div class="core-ring ring-1"></div><div class="core-ring ring-2"></div>
+        <div class="core-emblem"><svg class="icon"><use href="#i-core"/></svg><span>CJO</span></div>
+      </div>
     </div>
 
-    <!-- ===== 回到顶部 ===== -->
-    <button class="back-to-top" id="backToTop" aria-label="回到顶部">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
+    <div class="cap-grid">
+      <article class="cap-card cap-featured" data-reveal>
+        <div class="cap-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
+        <h3>动态本体建模</h3>
+        <p>M0–M7 元模型逐层抽象，实体、关系、量纲与规则集中定义。业务规则写在本体里，相关 Agent 自动同步生效——改规则不改代码。</p>
+        <ul class="cap-list"><li>多项目激活与版本隔离</li><li>外部引用复用（M5.5）</li><li>本体变更提案 → 评审 → 演进</li></ul>
+      </article>
+      <article class="cap-card" data-reveal>
+        <div class="cap-icon"><svg class="icon"><use href="#i-agent"/></svg></div>
+        <h3>Agent 注册与调度</h3>
+        <p>gRPC P2P 直连通信，Agent 注册中心统一纳管能力声明、消息分发与调用链，无需中心 broker 转发损耗。</p>
+      </article>
+      <article class="cap-card" data-reveal>
+        <div class="cap-icon"><svg class="icon"><use href="#i-flow"/></svg></div>
+        <h3>场景引擎闭环</h3>
+        <p>数据实例变更触发 M3 规则，M4 场景推进并生成人工待办；决策回传后自动唤醒场景续跳，全过程不留人工断点。</p>
+      </article>
+      <article class="cap-card" data-reveal>
+        <div class="cap-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <h3>M5 主体权限体系</h3>
+        <p>用户、部门、角色、用户组、权限五维模型，支持字段级数据权限，实测性能损耗 &lt;5%，安全与效率不二选一。</p>
+      </article>
+      <article class="cap-card" data-reveal>
+        <div class="cap-icon"><svg class="icon"><use href="#i-data"/></svg></div>
+        <h3>知识自演进</h3>
+        <p>根因溯源与本体演进 Agent 联动：从事件中发现问题、生成提案，人类审核后写回本体，让系统越用越懂业务。</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- ===== Toast 提示 ===== -->
-    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+<!-- ===== 架构 ===== -->
+<section class="section section-alt" id="architecture">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">技术架构 / ARCHITECTURE</span>
+      <h2>三层架构，从意图到执行的完整闭环</h2>
+      <p>本体是中枢，工具是手脚，Agent 是入口。一套底座支撑传统应用平滑演进到 Agent Native。</p>
+    </div>
+    <div class="arch-stack" data-reveal>
+      <div class="arch-layer layer-app">
+        <div class="arch-label"><span>01</span><b>应用层</b><small>APPLICATION</small></div>
+        <div class="arch-items"><span>CJWork 工作台</span><span>自定义 App</span><span>第三方集成</span></div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-layer layer-core">
+        <div class="arch-label"><span>02</span><b>核心层</b><small>CORE · PLATFORM</small></div>
+        <div class="arch-items"><strong>CJOntology 本体 / 规则 / 场景</strong><span>CJCore 契约与注册中心</span><span>CJPlug MCP Tool</span><span>Elsa 流程编排</span></div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-layer layer-base">
+        <div class="arch-label"><span>03</span><b>基础层</b><small>INFRA</small></div>
+        <div class="arch-items"><span>.NET 10 Runtime</span><span>PostgreSQL + pgvector</span><span>gRPC / SignalR</span><span>Aspire 编排</span></div>
+      </div>
+    </div>
+    <div class="arch-note"><svg class="icon"><use href="#i-spark"/></svg><span>核心边界：CJPlug 负责"接入与执行"，CJOntology 负责"语义与决策"；规则在本体里定义，两端只对两次接口——待办出列与决策回传。</span></div>
+  </div>
+</section>
 
-    <script src="js/main.js"></script>
+<!-- ===== 场景闭环 ===== -->
+<section class="section loop-section" id="loop">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">场景闭环 / SCENARIO LOOP</span>
+      <h2>一次事件，走完从感知到执行的全链路</h2>
+      <p>以数据实例变更驱动：规则命中、场景推进、待办生成、端侧决策、回传续跳，状态全程可追溯。</p>
+    </div>
+    <div class="loop-flow">
+      <div class="loop-track">
+        <div class="loop-step" data-reveal><span class="loop-num">01</span><div class="loop-node"><svg class="icon"><use href="#i-data"/></svg></div><h3>事件触发</h3><p>数据实例变更 datainstance.changed</p></div>
+        <div class="loop-step" data-reveal><span class="loop-num">02</span><div class="loop-node"><svg class="icon"><use href="#i-flow"/></svg></div><h3>规则匹配</h3><p>M3 规则命中，推进 M4 场景</p></div>
+        <div class="loop-step" data-reveal><span class="loop-num">03</span><div class="loop-node"><svg class="icon"><use href="#i-core"/></svg></div><h3>生成待办</h3><p>ManualTask 进入待办队列</p></div>
+        <div class="loop-step" data-reveal><span class="loop-num">04</span><div class="loop-node"><svg class="icon"><use href="#i-code"/></svg></div><h3>表单呈现</h3><p>决策表单即时生成</p></div>
+        <div class="loop-step" data-reveal><span class="loop-num">05</span><div class="loop-node"><svg class="icon"><use href="#i-agent"/></svg></div><h3>端侧决策</h3><p>人或本地 Agent 确认 / 执行</p></div>
+        <div class="loop-step" data-reveal><span class="loop-num">06</span><div class="loop-node"><svg class="icon"><use href="#i-spark"/></svg></div><h3>回传续跳</h3><p>DecideManualTask → WakeScene</p></div>
+      </div>
+      <div class="loop-return"><span>闭环回边 · 等待下一次事件</span><svg class="icon"><use href="#i-arrow"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品矩阵 ===== -->
+<section class="section section-alt" id="matrix">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">产品矩阵 / PORTFOLIO</span>
+      <h2>三件套协同，一层共享内核</h2>
+      <p>以一个核心中枢、两类落地产品覆盖从语义建模到智能协作的完整链路。</p>
+    </div>
+    <div class="matrix-grid">
+      <a class="matrix-card primary" href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener" data-reveal>
+        <div class="matrix-top"><svg class="icon"><use href="#i-core"/></svg><span class="matrix-tag">核心</span></div>
+        <h3>CJOntology</h3><div class="matrix-role">A2A 架构中枢</div>
+        <p>动态本体、Agent 注册调度、M5 权限、场景引擎与自演进机制，企业智能的统一语义底座。</p>
+        <span class="matrix-link">了解产品 <svg class="icon"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="matrix-card" href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener" data-reveal>
+        <div class="matrix-top"><svg class="icon"><use href="#i-tool"/></svg><span class="matrix-tag">工具</span></div>
+        <h3>CJPlug</h3><div class="matrix-role">MCP Tool 平台</div>
+        <p>任意工具零代码挂成插头，拖拽编排后一键发布为 MCP Tool，供主流 AI 客户端调用。</p>
+        <span class="matrix-link">了解产品 <svg class="icon"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="matrix-card" href="https://github.com/liuszhang/CJWork" target="_blank" rel="noopener" data-reveal>
+        <div class="matrix-top"><svg class="icon"><use href="#i-agent"/></svg><span class="matrix-tag">入口</span></div>
+        <h3>CJWork</h3><div class="matrix-role">Agent 智能工作台</div>
+        <p>个人智能助理，意图识别与身份打包，跨系统闭环调度，让每个员工都有自己的 Agent。</p>
+        <span class="matrix-link">了解产品 <svg class="icon"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 解决方案 ===== -->
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">解决方案 / SOLUTIONS</span>
+      <h2>面向本体中枢的行业解决方案</h2>
+      <p>从产线工艺到卫星链路，从情报研判到作战任务，用同一套语义底座承载不同场景的业务规则与 Agent 协作。</p>
+    </div>
+    <div class="solution-tabs" role="tablist" aria-label="行业解决方案">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="galvanizing">热浸镀锌</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="satellite">卫星通信</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="intel">情报研判</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="mission">作战任务</button>
+    </div>
+    <div class="solution-panels">
+      <div class="solution-panel active" id="panel-galvanizing" role="tabpanel">
+        <div class="solution-copy"><span class="solution-kicker">SOLUTION 01</span><h3>热浸镀锌的全链路本体化管控</h3><p>从获客到交付，把客户线索、工艺参数、质检规则与设备状态统一沉淀到本体；各环节通过本体直接对接，规则变更自动同步，异常由场景引擎生成待办并追溯根因。</p>
+          <ul class="solution-list"><li>智能获客：线索与需求在本体内结构化，自动匹配报价与工艺方案</li><li>质量追溯管控：批次 → 工艺参数 → 检测结果全链路可追溯</li><li>设备检测：锌锅温度、镀层厚度实时接入，异常自动触发处置待办</li><li>多系统数据融合：ERP / MES / 检测系统经本体统一语义，消除数据孤岛</li></ul></div>
+        <div class="solution-visual visual-manufacturing"><div class="viz-node n1">智能获客</div><div class="viz-node n2">本体中枢</div><div class="viz-node n3">设备检测</div><div class="viz-node n4">质量追溯</div><div class="viz-line l1"></div><div class="viz-line l2"></div><div class="viz-line l3"></div></div>
+      </div>
+      <div class="solution-panel" id="panel-satellite" role="tabpanel">
+        <div class="solution-copy"><span class="solution-kicker">SOLUTION 02</span><h3>卫星通信链路的智能调度</h3><p>把星历、链路状态与频谱策略沉淀为本体规则，事件驱动 M3 规则实时命中；CJWork 为值班人员提供统一调度入口，链路异常秒级生成处置待办。</p>
+          <ul class="solution-list"><li>链路状态事件驱动，秒级切换策略</li><li>频谱与星历规则集中定义，改规则不改代码</li><li>M5 字段级权限，遥测数据按岗位可见</li></ul></div>
+        <div class="solution-visual visual-finance"><div class="viz-metric"><b>秒级</b><span>链路决策时延</span></div><div class="viz-bars"><i style="height:42%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:94%"></i></div></div>
+      </div>
+      <div class="solution-panel" id="panel-intel" role="tabpanel">
+        <div class="solution-copy"><span class="solution-kicker">SOLUTION 03</span><h3>多源情报的关联研判</h3><p>把情报源、实体关系与研判经验沉淀为本体资产，pgvector 支撑海量线索的语义检索；实体变更触发 M3 规则，M4 场景推进研判任务并全程留痕。</p>
+          <ul class="solution-list"><li>M0–M7 统一实体与关系模型，消除语义二义性</li><li>线索关联 → 研判提案 → 人类审核 → 写回本体</li><li>私有数据 + 私有 AI 助理，数据不出域</li></ul></div>
+        <div class="solution-visual visual-knowledge"><div class="viz-ring"></div><div class="viz-ring r2"></div><div class="viz-center">情</div><span class="viz-tag t1">情报</span><span class="viz-tag t2">线索</span><span class="viz-tag t3">实体</span><span class="viz-tag t4">案例</span></div>
+      </div>
+      <div class="solution-panel" id="panel-mission" role="tabpanel">
+        <div class="solution-copy"><span class="solution-kicker">SOLUTION 04</span><h3>作战任务的全链路闭环</h3><p>把任务规则、资源约束与处置流程写进本体，态势变化触发场景自动编排任务；指挥系统通过本体直接对接，执行结果回传续跳，状态全程可追溯。</p>
+          <ul class="solution-list"><li>态势感知 → 本体决策 → 任务编排 → 执行回传</li><li>任务变更只改本体规则，不改代码</li><li>M5 主体权限，指令按岗位与密级受控</li></ul></div>
+        <div class="solution-visual visual-manufacturing"><div class="viz-node n1">态势感知</div><div class="viz-node n2">本体决策</div><div class="viz-node n3">任务编排</div><div class="viz-node n4">执行回传</div><div class="viz-line l1"></div><div class="viz-line l2"></div><div class="viz-line l3"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 落地模式 ===== -->
+<section class="section section-alt" id="adoption">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">落地模式 / ADOPTION</span>
+      <h2>三种路径，平滑演进到 Agent Native</h2>
+      <p>不推倒重来：从轻量接入到混合共存，再到全面升级，节奏由你掌握。</p>
+    </div>
+    <div class="adopt-grid">
+      <div class="adopt-card" data-reveal><span class="adopt-index">01</span><h3>轻量接入</h3><p>现有系统通过 ICJOntologyClient 接入中枢，无需改造底层架构，快速获得本体与 Agent 编排能力。</p><div class="adopt-meta"><span>改造量 &lt;10%</span><span>周期：数周</span></div></div>
+      <div class="adopt-card" data-reveal><span class="adopt-index">02</span><h3>混合共存</h3><p>CJOntology + CJPlug 双轨并行：新业务走 A2A 架构，老业务逐步迁移，兼容性与演进速度兼得。</p><div class="adopt-meta"><span>双轨并行</span><span>节奏自主</span></div></div>
+      <div class="adopt-card" data-reveal><span class="adopt-index">03</span><h3>Agent Native 升级</h3><p>基于 CJOntology 全新构建，CJWork 作为统一入口，CJPlug 提供工具支撑，三件套深度融合。</p><div class="adopt-meta"><span>数量级性能提升</span><span>运维成本大降</span></div></div>
+    </div>
+    <div class="adopt-band">
+      <div><svg class="icon"><use href="#i-globe"/></svg><span><b>自主可控</b> 全栈自研，信创环境兼容</span></div>
+      <div><svg class="icon"><use href="#i-clock"/></svg><span><b>高时效</b> 从 T+1 天到 T+1 秒</span></div>
+      <div><svg class="icon"><use href="#i-shield"/></svg><span><b>高安全</b> M5 主体体系，字段级权限</span></div>
+      <div><svg class="icon"><use href="#i-layers"/></svg><span><b>低 TCO</b> 一套基础设施叠加多种用途</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CJPlug 专区 ===== -->
+<section class="section plug-section" id="plug">
+  <div class="container">
+    <div class="plug-head">
+      <div><span class="section-tag tag-gold">工具平台 / CJPLUG</span><h2>让工具先接进来，<br>再交给本体去调度</h2><p>CJPlug 把桌面程序、脚本、REST 接口与 NX CAD 零代码挂成插头，拖拽编排后一键发布为 MCP Tool，直接供 Trae、Codex、WorkBuddy、Claude Code 等客户端调用。</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/liuszhang/CJPlug/releases/download/v0.1.0/CJPlug-v0.1.0.zip" download><svg class="icon"><use href="#i-download"/></svg>下载 v0.1.0</a><a class="btn btn-ghost" href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">GitHub 仓库</a></div>
+      </div>
+      <div class="plug-gallery">
+        <img src="images/HomePage.png" alt="CJPlug 首页" loading="lazy">
+        <img src="images/流程管理.png" alt="CJPlug 流程管理" loading="lazy">
+      </div>
+    </div>
+    <div class="plug-demos">
+      <video controls preload="none" poster="images/og-cover.png"><source src="videos/CJPlug录屏演示-260617.mp4" type="video/mp4">浏览器不支持 HTML5 视频。</video>
+      <video controls preload="none" poster="images/og-cover.png"><source src="videos/CJPlug-增加自定义桌面工具为插头.mp4" type="video/mp4">浏览器不支持 HTML5 视频。</video>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section section-alt" id="faq">
+  <div class="container faq-layout">
+    <div class="section-head left"><span class="section-tag">常见问题 / FAQ</span><h2>关于动态本体，<br>你可能想知道</h2><p>没找到答案？<a href="#contact">联系我们</a>。</p></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">动态本体和传统知识图谱有什么区别？<span></span></button><div class="faq-a"><p>传统图谱偏静态展示，动态本体把模型、规则、场景与权限纳入同一套可演进机制。业务规则写在本体里，变更通过提案与评审流程写回，相关 Agent 自动同步生效，无需改代码重新部署。</p></div></div>
+      <div class="faq-item"><button class="faq-q">CJOntology 和 MCP 是什么关系？<span></span></button><div class="faq-a"><p>CJOntology 是 A2A 架构中枢，承担语义、规则、场景与调度；MCP 侧重工具调用协议。CJPlug 负责把工具发布为 MCP Tool，由 CJOntology 决定何时、以什么规则调用——两者互补而非替代。</p></div></div>
+      <div class="faq-item"><button class="faq-q">已有业务系统要改造多少？<span></span></button><div class="faq-a"><p>轻量接入模式通过 ICJOntologyClient 对接，改造量通常小于 10%，不触碰底层架构。也可以先让新业务走 A2A，老业务保持双轨运行，按自己的节奏迁移。</p></div></div>
+      <div class="faq-item"><button class="faq-q">能否私有化部署到内网 / 信创环境？<span></span></button><div class="faq-a"><p>可以。全线产品基于 .NET 10 自主研发，支持离线交付与 ARM64 信创环境（鲲鹏 / 飞腾）。交付物按离线包提供，不依赖公网服务。</p></div></div>
+      <div class="faq-item"><button class="faq-q">权限与数据安全如何保障？<span></span></button><div class="faq-a"><p>M5 主体权限模型覆盖用户、部门、角色、用户组、权限五个维度，支持字段级数据控制，实测性能损耗低于 5%。gRPC 双向 TLS 与 DID 身份认证保障传输与身份安全。</p></div></div>
+      <div class="faq-item"><button class="faq-q">如何开始试用？<span></span></button><div class="faq-a"><p>可以先下载开源的 CJPlug 体验工具接入，再通过 GitHub 仓库了解 CJOntology。企业试点与方案咨询请通过页面底部的邮箱联系我们。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA / 联系 ===== -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="container cta-inner">
+    <span class="section-tag tag-gold">开始合作 / GET IN TOUCH</span>
+    <h2>让你的业务规则，<br>成为企业智能的一部分</h2>
+    <p class="cta-lead">无论是轻量接入验证，还是完整的 Agent Native 升级，我们都愿意从你的场景出发一起设计。</p>
+    <div class="cta-contacts">
+      <div class="cta-contact"><span class="cc-label">电话</span><span class="cc-value">18116666651</span></div>
+      <div class="cta-contact"><span class="cc-label">微信</span><span class="cc-value">liuszhang</span></div>
+      <div class="cta-contact"><span class="cc-label">邮箱</span><a class="cc-value" href="mailto:liusz@liusz.com">liusz@liusz.com</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand-text">寸金<span class="brand-en">AI Based Play</span></span><p>以 CJOntology 动态本体为核心，构建企业自己的 Agent 协作底座。</p></div>
+    <div><h4>核心产品</h4><a href="#core">CJOntology</a><a href="#plug">CJPlug</a><a href="#matrix">CJWork</a></div>
+    <div><h4>解决方案</h4><a href="#solutions">热浸镀锌</a><a href="#solutions">卫星通信</a><a href="#solutions">情报研判</a><a href="#solutions">作战任务</a></div>
+    <div><h4>资源</h4><a href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener">CJOntology GitHub</a><a href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">CJPlug GitHub</a><a href="mailto:liusz@liusz.com">联系作者</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 成都爱贝亲玩科技有限公司 · 保留所有权利</span><span>.NET 10 · A2A · Ontology Native</span></div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#i-arrow"/></svg></button>
+
+<script src="js/main.js"></script>
 </body>
 </html>
