@@ -65,9 +65,9 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="eyebrow-dot"></span>A2A 架构中枢 · 动态本体 · 全栈自研</div>
-      <h1>让<em>动态本体</em>成为<br>企业智能的底座</h1>
-      <p class="hero-desc">以 CJOntology 为核心，把业务规则、知识与 Agent 调度收敛到统一语义层。规则写进本体，改规则不改代码；工具、流程与智能体在同一套架构里自动协作。</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>AI 原生本体 · 动态自演进 · A2A 架构中枢</div>
+      <h1>会<em>自己进化</em>的本体，<br>才是企业智能的底座</h1>
+      <p class="hero-desc">CJOntology 不是又一张静态知识图谱：M0–M7 统一业务语义，演进 Agent 实时归纳总结数据。本体随业务生长，越用越准，改规则不改代码。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#core">了解 CJOntology <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#solutions">查看解决方案</a>
@@ -82,38 +82,14 @@
       <div class="ontology-card">
         <div class="ontology-head">
           <span class="ontology-dots"><i></i><i></i><i></i></span>
-          <span class="ontology-title">Ontology Graph · Live</span>
-          <span class="ontology-status">SYNCED</span>
+          <span class="ontology-title">Ontology Taiji · Self-Evolving</span>
+          <span class="ontology-status">EVOLVING</span>
         </div>
         <div class="ontology-body">
-          <svg viewBox="0 0 460 340" class="ontology-svg">
-            <defs>
-              <linearGradient id="edgeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff" stop-opacity=".65"/><stop offset="1" stop-color="#e8c46a" stop-opacity=".45"/></linearGradient>
-              <radialGradient id="coreGrad"><stop offset="0" stop-color="#8cc8ff"/><stop offset="1" stop-color="#1b5fa8"/></radialGradient>
-            </defs>
-            <g class="graph-edges" fill="none" stroke="url(#edgeGrad)" stroke-width="1.4">
-              <path d="M230 170L100 80M230 170L370 82M230 170L92 240M230 170L365 244M230 170L230 292M230 170L230 48"/>
-              <path d="M100 80L230 48L370 82M92 240L230 292L365 244M100 80L92 240M370 82L365 244"/>
-            </g>
-            <g class="graph-nodes">
-              <circle class="node-core" cx="230" cy="170" r="34" fill="url(#coreGrad)"/>
-              <circle class="node-core-ring" cx="230" cy="170" r="46" fill="none" stroke="#4da3ff" stroke-opacity=".35"/>
-              <circle cx="230" cy="48" r="8"/><circle cx="100" cy="80" r="9"/><circle cx="370" cy="82" r="9"/>
-              <circle cx="92" cy="240" r="8"/><circle cx="365" cy="244" r="9"/><circle cx="230" cy="292" r="8"/>
-            </g>
-            <g class="graph-labels">
-              <text x="230" y="176" text-anchor="middle">M0-M7</text>
-              <text x="100" y="62" text-anchor="middle">规则</text>
-              <text x="370" y="64" text-anchor="middle">Agent</text>
-              <text x="230" y="39" text-anchor="middle">场景</text>
-              <text x="90" y="263" text-anchor="middle">数据</text>
-              <text x="365" y="267" text-anchor="middle">权限</text>
-              <text x="230" y="315" text-anchor="middle">工具</text>
-            </g>
-          </svg>
+          <canvas id="taijiCanvas" class="taiji-canvas" width="460" height="340" aria-hidden="true"></canvas>
           <div class="ontology-chip chip-a">M3 规则命中 <b>+1</b></div>
           <div class="ontology-chip chip-b">场景续跳 <b>WAKE</b></div>
-          <div class="ontology-chip chip-c">本体已演进 <b>v2.4</b></div>
+          <div class="ontology-chip chip-c">本体已演进 <b>v1.6</b></div>
         </div>
         <div class="ontology-foot"><span>MODEL</span><span>RULE</span><span>SCENE</span><span>AGENT</span><span class="active">SYNC</span></div>
       </div>
@@ -150,11 +126,10 @@
     <div class="core-head">
       <div class="core-head-copy">
         <span class="section-tag tag-gold">核心产品 / CORE PRODUCT</span>
-        <h2>CJOntology<span class="core-sub">动态本体平台</span></h2>
-        <p>替代传统 MCP 单点接入的 A2A 架构中枢：以 M0–M7 元模型统一业务语义，让本体、规则、场景与 Agent 在同一套机制里自演进。</p>
+        <h2>CJOntology<span class="core-sub">AI 原生动态本体平台</span></h2>
+        <p>不是静态本体编辑器，而是<strong>会自我演进的 AI 原生底座</strong>：本体、规则、场景、Agent 与工具运行在同一语义层；演进 Agent 经仿真沙箱推演变更、人工审核后落地，让系统越用越懂业务。</p>
         <div class="core-buttons">
           <a class="btn btn-primary" href="#architecture">看架构层级 <svg class="icon"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener">开源仓库 <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <div class="core-badge-wrap" aria-hidden="true">
@@ -166,14 +141,14 @@
     <div class="cap-grid">
       <article class="cap-card cap-featured" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
-        <h3>动态本体建模</h3>
-        <p>M0–M7 元模型逐层抽象，实体、关系、量纲与规则集中定义。业务规则写在本体里，相关 Agent 自动同步生效——改规则不改代码。</p>
-        <ul class="cap-list"><li>多项目激活与版本隔离</li><li>外部引用复用（M5.5）</li><li>本体变更提案 → 评审 → 演进</li></ul>
+        <h3>AI 原生动态本体</h3>
+        <p>M0–M7 七维元模型把实体、关系、量纲、规则、场景、权限、质量一次结构化。本体由 AI 构建、被 AI 读取、供 AI 执行——规则写进本体，所有 Agent 自动同步生效。</p>
+        <ul class="cap-list"><li>对话式 AI 构建本体（AiBuild）</li><li>多项目激活 · 版本隔离 · 向前兼容</li><li>外部引用复用（M5.5）</li></ul>
       </article>
       <article class="cap-card" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-agent"/></svg></div>
-        <h3>Agent 注册与调度</h3>
-        <p>gRPC P2P 直连通信，Agent 注册中心统一纳管能力声明、消息分发与调用链，无需中心 broker 转发损耗。</p>
+        <h3>Agent 中枢与 A2A 协作</h3>
+        <p>不止注册与调度：Agent 以 Function Calling 调用本体工具，AI 看板自然语言取数，MCP Host 接入外部生态；gRPC P2P 直连免中心 broker 损耗，能力声明与调用链统一纳管。</p>
       </article>
       <article class="cap-card" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-flow"/></svg></div>
@@ -187,8 +162,8 @@
       </article>
       <article class="cap-card" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-data"/></svg></div>
-        <h3>知识自演进</h3>
-        <p>根因溯源与本体演进 Agent 联动：从事件中发现问题、生成提案，人类审核后写回本体，让系统越用越懂业务。</p>
+        <h3>动态自演进闭环</h3>
+        <p>与其他本体产品最大的不同：演进 Agent 在仿真沙箱内推演变更、计算 diff、生成提案（30+ 种演进类型），经人工审核后按版本落地，并用离线回归验证——不推倒重来，也不会让错误改动上线。</p>
       </article>
     </div>
   </div>
@@ -382,6 +357,7 @@
       <div class="cta-contact"><span class="cc-label">微信</span><span class="cc-value">liuszhang</span></div>
       <div class="cta-contact"><span class="cc-label">邮箱</span><a class="cc-value" href="mailto:liusz@liusz.com">liusz@liusz.com</a></div>
     </div>
+    <div class="cta-qr"><img src="images/wechat-qr.png" alt="微信二维码" loading="lazy"><span>微信扫码添加</span></div>
   </div>
 </section>
 
