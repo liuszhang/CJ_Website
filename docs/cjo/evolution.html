@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="自演进机制 — CJOntology 技术文档，面向架构师与集成方。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aibasedplay.com/docs/cjo/evolution.html">
+<title>自演进机制 | CJOntology 文档</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cjo-docs.css?v=20261217f">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="d-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="d-i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+  <symbol id="d-i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="d-i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="d-i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="d-i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="d-i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="d-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></symbol>
+  <symbol id="d-i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="d-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="d-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="d-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="d-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="d-i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="d-i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="d-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="d-i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="d-i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="d-i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="d-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="d-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></symbol>
+  <symbol id="d-i-tag" viewBox="0 0 24 24"><path d="M20 13.5 12.5 21 3 11.5V3h8.5z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="d-i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="d-i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="d-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5M12 17h.01"/></symbol>
+  <symbol id="d-i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="d-i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+</svg>
+<header class="d-topbar"><div class="d-topbar-inner">
+  <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
+  <a href="index.html" class="d-brand" aria-label="CJOntology 文档首页">
+    <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
+  </a>
+  <span class="d-brand-doc">DOCS / CJOntology</span>
+  <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
+    <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
+  </button>
+  <div class="d-top-actions">
+    <button class="d-icon-btn" id="themeBtn" onclick="docsToggleTheme()" aria-label="切换主题"></button>
+    <a class="d-back" href="../../products/cjo.html"><svg class="icon"><use href="#d-i-ext"/></svg>产品页</a>
+  </div>
+</div></header>
+<div class="d-backdrop" id="backdrop"></div>
+<div class="d-shell">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="integration.html" href="integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>集成与部署（综合版）</span></a><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-model.html" href="guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>定义对象与关系</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-integration.html" href="guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入数据源 / 外部 API</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-completion.html" href="guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-simulation.html" href="guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>在仿真态验证变更</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-proposal.html" href="guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s4" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-deploy.html" href="guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>私有化离线部署</span><span class="d-plan-tag">规划中</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="metamodel.html" href="metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>元模型 M0–M8</span></a><a class="d-nav-item" data-page="architecture.html" href="architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="runtime.html" href="runtime.html"><svg class="icon"><use href="#d-i-file"/></svg><span>执行链</span></a><a class="d-nav-item" data-page="scopes.html" href="scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="boundary.html" href="boundary.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="api/index.html" href="api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/actions.html" href="api/actions.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 平台动作目录</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/config.html" href="api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="faq.html" href="faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="troubleshooting.html" href="troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="changelog.html" href="changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span><span class="d-plan-tag">规划中</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
+<div class="d-crumb"><a href="index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">核心概念</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>自演进机制</b></div>
+<div class="d-eyebrow">EVOLUTION · 自演进</div>
+<h1>自演进机制</h1>
+<p class="d-lead">本体不是一次性建模，而是带护栏的生长。运行时反馈不会直接改写线上本体：先分析、经推演、过审核、按版本落地，每一步都留痕可追溯。本章口径取自当前源码与已归档设计文档，未落地的部分如实标注。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-refresh"/></svg> 闭环 + 3 类 Agent</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 10 分钟</span></div>
+
+<h2 id="flywheel">自进化飞轮</h2>
+<p>平台的动态本体加工不是一次性流水线，而是<strong>持续运转的飞轮</strong>：建模 → 加工 → 服务 → 再建模。一次作战/业务闭环产生的实例变化与反馈，被重新吸收为本体演进的输入，让本体「随业务一起长大」。</p>
+<div class="d-figure">
+<svg viewBox="0 0 760 470" role="img" aria-label="自演进闭环流程图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="evArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </path></marker>
+  </defs>
+  <g font-size="12.5" fill="var(--fg)" style="font-family:var(--font)">
+    <!-- 顶行：入口 -->
+    <rect x="24" y="16" width="150" height="52" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="99" y="39" text-anchor="middle" font-weight="700">运行时信号</text>
+    <text x="99" y="57" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">实例变更 · 反馈 · 定时</text>
+
+    <rect x="196" y="16" width="150" height="52" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="271" y="39" text-anchor="middle" font-weight="700">三类 Agent</text>
+    <text x="271" y="57" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Data / Evolution / Audit</text>
+
+    <rect x="368" y="16" width="150" height="52" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="443" y="39" text-anchor="middle" font-weight="700">差异计算</text>
+    <text x="443" y="57" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">快照 / 实例 / 关系边</text>
+
+    <rect x="540" y="16" width="196" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="638" y="39" text-anchor="middle" font-weight="700">EvolutionProposal</text>
+    <text x="638" y="57" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Pending · 含置信度</text>
+    <!-- 顶行箭头 -->
+    <line x1="175" y1="42" x2="193" y2="42" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#evArrow)"/>
+    <line x1="347" y1="42" x2="365" y2="42" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#evArrow)"/>
+    <line x1="519" y1="42" x2="537" y2="42" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#evArrow)"/>
+
+    <!-- 分流竖线 -->
+    <path d="M638 68 L638 96" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#evArrow)"/>
+    <path d="M638 96 L222 96 L222 118" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#evArrow)"/>
+    <path d="M638 96 L552 96 L552 118" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#evArrow)"/>
+
+    <!-- 中行：仿真护栏 / 人工审核 -->
+    <rect x="122" y="120" width="200" height="86" rx="10" fill="var(--bg-subtle)" stroke="var(--accent)"/>
+    <text x="222" y="144" text-anchor="middle" font-weight="700">仿真沙箱（护栏）</text>
+    <text x="222" y="164" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">深拷贝本体 → What-If 推演</text>
+    <text x="222" y="181" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">逐维 diff → 生成提案</text>
+    <text x="222" y="198" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">共享读 + 私有写，不污染线上</text>
+
+    <rect x="452" y="120" width="200" height="86" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="552" y="144" text-anchor="middle" font-weight="700">审核闸门（默认）</text>
+    <text x="552" y="164" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">人工确认 · Human-in-the-Loop</text>
+    <text x="552" y="181" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">驳回仅记录，不改本体</text>
+    <text x="552" y="198" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">自动落盘需显式开启</text>
+
+    <!-- 汇聚到落地 -->
+    <path d="M222 206 L222 240" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#evArrow)"/>
+    <path d="M552 206 L552 240" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#evArrow)"/>
+
+    <rect x="196" y="242" width="368" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="266" text-anchor="middle" font-weight="700">按 ChangeType 分支落地 · 版本沉淀</text>
+    <text x="380" y="286" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">ApplyProposalToOntologyAsync · TryRecordVersionAsync（5s 超时容错）</text>
+
+    <path d="M380 302 L380 330" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#evArrow)"/>
+
+    <!-- 底行：新版本 / 血缘 / 回环 -->
+    <rect x="196" y="332" width="368" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="380" y="356" text-anchor="middle" font-weight="700">新版本快照 · 只增不删 · 向前兼容</text>
+    <text x="380" y="376" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">实例绑定 OntologyVersionId，旧数据仍可解析</text>
+
+    <!-- 回环箭头：从底部回到起点 -->
+    <path d="M196 362 L92 362 L92 300 Q92 286 78 286 L44 286 Q30 286 30 272 L30 68" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#evArrow)"/>
+    <text x="60" y="196" text-anchor="middle" font-size="10.5" fill="var(--accent)" transform="rotate(-90 60 196)">反馈回流 · 越用越准</text>
+
+    <!-- 底部血缘链 -->
+    <rect x="24" y="418" width="712" height="40" rx="8" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="380" y="443" text-anchor="middle" font-size="11" fill="var(--fg-muted)">血缘链　DataInstance → MetaObject → OntologyVersion → ChangeSet / Proposal → AnalysisReport</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 1 · 自演进闭环：反馈经三类 Agent 与差异计算汇成提案，仿真与审核是落地前的双护栏，落地后沉淀版本并回流为下一轮反馈。</div>
+</div>
+
+<h2 id="agents">三类智能体</h2>
+三类 Agent 各司其职、协同加工，统一汇入同一条提案流：
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>Agent</th><th>职责</th><th>在演进中的典型动作</th></tr></thead><tbody><tr><td><code>DataAgent</code></td><td>感知实例数据变化、提取模式信号，做影响分析</td><td>感知聚集异常、外键影响分析、关系遍历</td></tr><tr><td><code>EvolutionAgent</code></td><td>判定演进、生成变更提案，驱动巡检与定时</td><td>字段推断、关系推断、语义归纳、去重</td></tr><tr><td><code>AuditAgent</code></td><td>并行独立做数据合规校验，输出审计报告</td><td>校验完整性、权限越界、比对一致性</td></tr></tbody></table></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>各司其职，不越界</b><p>AuditAgent 的「默认全放行」是<strong>数据校验规则</strong>的默认口径（避免现场装完未配置就卡住），与演进提案的人工审批是两回事，勿混为一谈。</p></div></div>
+
+<h2 id="sources">三条差异输入通道</h2>
+<p>提案不是凭空生成的。源码里三条差异通道统一汇入同一条提案流，最终都产出 <code>EvolutionProposal</code> 进入待审队列：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>通道</th><th>输入</th><th>判定 / 输出</th></tr></thead><tbody><tr><td>维度快照 diff</td><td>M0–M7 基线 vs 沙箱快照</td><td>按 Id/Code 索引、RawText 全量对比 → <code>AddObject</code> / <code>RemoveObject</code> / <code>ModifyField</code>；M1 先走字段级 diff</td></tr><tr><td>实例级 diff</td><td>基线 Instances vs 沙箱实例</td><td>按 Id 差分（大小写不敏感）+ 字段值 DeepEquals → <code>AddInstance</code> / <code>RemoveInstance</code> / <code>ModifyInstanceField</code></td></tr><tr><td>关系边 diff</td><td>基线边 vs 沙箱边 / 外键推算应有边 vs 实际边</td><td>三态判定（Modify → Add → Remove），去重键 <code>源 Id|目标 Id|关系 Code</code> → 关系边增删改提案</td></tr></tbody></table></div>
+<p>三条通道的语义有微妙差别：仿真侧的 <code>Finalize</code> 用「基线 vs 沙箱」检测沙箱对本体/实例/边的改动；Agent 工具模式用「外键推算应有边 vs 实际边」检测真实库里的建边缺失、悬挂与漂移——两者复用同一个 <code>RelationChangeDetector.Detect</code> 纯函数。</p>
+
+<h2 id="triggers">三种触发时机</h2>
+<p>演进分析可从三个入口发起，其中巡检支持<strong>定时开始</strong>（默认每天 23:00，服务器本地时区）：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>触发时机</th><th>入口</th><th>说明</th></tr></thead><tbody><tr><td>离线仿真 Finalize</td><td>停止仿真时 <code>FinalizeAsync</code>（fire-and-forget）</td><td>主路径：基线 vs 沙箱差异，生成对象/实例/关系三类提案</td></tr><tr><td>实时差异</td><td><code>DiffService.ComputeLiveDiffAsync</code></td><td>与 Finalize 共用维度映射与字段级 diff 分支</td></tr><tr><td>Agent 工具主动</td><td><code>Analyze</code> / <code>AnalyzeRelationChanges</code> / <code>InferForeignKeys</code></td><td>显式触发分析并推送审批流</td></tr></tbody></table></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-clock"/></svg><div class="d-callout-body"><b>定时档语义</b><p>每天固定时刻跑一轮、跑完即止；保存后不立即跑，等下一个时刻；夜间重启错过槽位不补跑；失败后 10 分钟重试、最多 3 轮。定时只决定「何时开跑」，批次仍记为 <code>trigger=patrol</code>。</p></div></div>
+
+<h2 id="proposals">提案生成：判定规则</h2>
+<p>不同演进类型有各自可核实的判定规则与置信度。以下为源码中已核对的关键规则：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>演进类型</th><th>判定规则</th><th>置信度</th></tr></thead><tbody><tr><td>对象级增删改</td><td>快照 <code>added/removed/modified</code>；M1 先做字段级 diff</td><td>0.9 / 0.85</td></tr><tr><td>字段级（M1 Fields）</td><td>按 Code 逐字段比：删字段、改 DataType、Required true→false</td><td>0.85</td></tr><tr><td>字段新增推断</td><td>高频未定义字段，出现率分档，≥0.7 才推送</td><td>0.9 / 0.7 / 0.5</td></tr><tr><td>关系边三态</td><td>端点漂移 / 应建未建 / 无外键证据</td><td>0.85</td></tr><tr><td>外键候选关系</td><td>命名 <code>*Id/*Code</code> + 值域重叠 ≥0.6，须人工确认固化</td><td>推断值</td></tr><tr><td>规则识别</td><td>对比 Rules 数组新增/修改，<strong>仅提示不落地</strong></td><td>—</td></tr></tbody></table></div>
+<div class="d-callout tip"><svg class="icon"><use href="#d-i-tip"/></svg><div class="d-callout-body"><b>置信度只影响「推不推、自不自动」，不等于能力闭环</b><p>字段推断需至少 3 个实例出现（<code>MinInstanceThreshold=3</code>），出现率 ≥0.9 记 0.9、≥0.6 记 0.7、否则 0.5，仅 ≥0.7 才推提案；外键推断需命名匹配 <code>*Id/*Code</code> 且值域重叠率 ≥0.6。</p></div></div>
+
+<h2 id="review">审核与落地</h2>
+<p>提案进入 <code>PendingApproval</code> 后，审核是<strong>默认必经</strong>的一步。平台侧状态机为两步（<code>Pending → InReview → Approved</code>，人工点两次），落盘与状态推进分离；仿真侧评审是一步落地，并附带版本沉淀。</p>
+<p>自动落盘是一条<strong>默认关闭</strong>的可选通道，不是默认行为：</p>
+<div class="d-code"><div class="d-code-head"><span>自动落盘配置</span><span>CONFIG</span></div><pre><code>EvolutionAgent:AutoLandEnabled       = false   // 总开关，默认关，必须显式开启
+EvolutionAgent:AutoLandMinConfidence = 90      // 百分制阈值，独立于 HighConfidenceThreshold</code></pre></div>
+<p>开启后，过阈值的提案在批次收尾按固定次序落盘（<code>0</code> 对象 → <code>1</code> 字段/字典 → <code>2</code> 关系 → <code>3</code> 其它），落盘前逐条重读仓储行以防与人工驳回撞车；落盘成功后标记来源，审核页可区分「自动落盘 / 人工」。已知事实：<code>Deduplication</code> 置信度缺省恒 0，因此实际永不自动落盘；落盘与人工同等级，<strong>不引入回滚</strong>。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>变更类型</th><th>落地路径</th><th>闭环状态</th></tr></thead><tbody><tr><td><code>AddField</code> 系列</td><td><code>ApplyProposalToObject</code>（幂等新增字段）</td><td>✅ 完整闭环，最成熟</td></tr><tr><td><code>RemoveObject</code></td><td><code>AnalyzeRemoveObjectImpactAsync</code> 只读影响分析，返回 false</td><td>⚠ 保留人工兜底，不静默级联删</td></tr><tr><td><code>AddObject</code></td><td><code>AddObjectToWrapper</code> 写入 M1（幂等）</td><td>✅ 仿真侧已支持</td></tr><tr><td>实例 / 关系边增删改</td><td><code>ApplyInstanceProposalAsync</code>（真实作用域写库 + 悬挂边清理）</td><td>✅ 含幂等与定向删除</td></tr><tr><td><code>Deduplication</code></td><td><code>ApplyDeduplicationAsync</code>（主实例保留、边重指）</td><td>✅ 数据层去重</td></tr><tr><td><code>AddRule</code> / 场景 / 动作 / <code>SplitObject</code></td><td>落地 <code>return false</code></td><td>❌ 仅枚举，人工操作</td></tr></tbody></table></div>
+
+<h2 id="landing">落地分支与人工兜底</h2>
+<p>不同变更类型的落地路径不同，且并非所有声明的类型都能自动落地——部分仅枚举、须人工在 M1 页面操作：</p>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>审核默认不可跳过</b><p>演进提案默认需要人工审核确认；仿真 diff 只是决策依据，不构成自动上线。自动落盘是默认关闭的可选通道，需显式开启并过阈值——不是默认行为。</p></div></div>
+
+<h2 id="version">版本与血缘</h2>
+<p>语义版本号为 <code>Major.Minor.Patch</code>：Minor 升表示结构变更、Patch 升表示规则微调。每个 <code>DataInstance</code> 记录 <code>OntologyVersionId</code>，新本体上线不影响历史数据解析（向前兼容）。完整血缘链让任意一次演进都能回答「因何数据、经何分析、由谁审批」。</p>
+<div class="d-code"><div class="d-code-head"><span>血缘链</span><span>TRACE</span></div><pre><code>DataInstance → MetaObject → OntologyVersion → ChangeSet / Proposal → AnalysisReport</code></pre></div>
+
+<h2 id="guardrails">护栏与边界</h2>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>默认行为边界</b><p>开箱即用的默认口径是「人工审核 + 只增不删 + 不回滚」。字段新增是最成熟的自动闭环；对象删除、规则/场景/动作变更均保留人工兜底，不要高估自动化程度。</p></div></div>
+<p>以下边界在源码中明确标注，阅读时不要高估自动化程度：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>边界</th><th>现状</th></tr></thead><tbody><tr><td>关系定义（M1.5）变更</td><td>在快照 diff 中仍映射为维度 1，未做关系定义专项拆分；自动固化仅来自外键推断候选</td></tr><tr><td>约束删除 / 规则层</td><td><code>Removed</code> 约束仅提示人工；<code>AddRule/ModifyRule</code> 仅识别不落地</td></tr><tr><td>场景 / 动作层</td><td><code>AddScene/AddAction</code> 等显式 <code>return false</code>，保留人工</td></tr><tr><td>场景实例</td><td>走独立仓储，不参与实例差分，<code>AddInstance/RemoveInstance</code> 不覆盖</td></tr><tr><td>回滚</td><td>人工与自动落盘均不引入回滚快照与补偿事务；<code>AppliedAt</code> 只是时间戳</td></tr></tbody></table></div>
+
+
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="scopes.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>双作用域</b></a><a class="next" href="connectors.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>数据连接器与补全机制</b></a></nav>
+</main>
+<aside class="d-toc" aria-label="本页目录">
+  <div class="d-toc-title">本页内容</div>
+  <a class="lvl-2" href="#flywheel">自进化飞轮</a><a class="lvl-2" href="#agents">三类智能体</a><a class="lvl-2" href="#sources">三条差异输入通道</a><a class="lvl-2" href="#triggers">三种触发时机</a><a class="lvl-2" href="#proposals">提案生成：判定规则</a><a class="lvl-2" href="#review">审核与落地</a><a class="lvl-2" href="#landing">落地分支与人工兜底</a><a class="lvl-2" href="#version">版本与血缘</a><a class="lvl-2" href="#guardrails">护栏与边界</a>
+  <div class="d-toc-foot">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
+    <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
+  </div>
+</aside>
+</div>
+<div class="d-search-overlay" id="searchOverlay">
+  <div class="d-search-modal" role="dialog" aria-label="搜索文档">
+    <div class="d-search-box"><svg class="icon"><use href="#d-i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索文档标题与关键词…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="d-search-results" id="searchResults"></div>
+  </div>
+</div>
+<button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
+<script src="assets/cjo-docs.js?v=20261217f"></script>
+</body>
+</html>

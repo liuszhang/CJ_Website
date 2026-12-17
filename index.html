@@ -6,13 +6,19 @@
 <meta name="description" content="寸金（AI Based Play，爱贝亲玩科技旗下产品平台）以 CJOntology 动态本体为核心，提供 A2A 架构中枢、MCP 工具平台与 Agent 工作台的一体化企业智能协作解决方案。">
 <meta name="keywords" content="CJOntology,动态本体,A2A,Agent,智能体,知识本体,CJPlug,MCP,CJWork,寸金,AI Based Play,爱贝亲玩科技">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="寸金 · AI Based Play">
+<meta property="og:url" content="https://aibasedplay.com/">
 <meta property="og:title" content="寸金 · AI Based Play - 以动态本体为核心的企业 Agent 协作底座">
 <meta property="og:description" content="CJOntology 动态本体作为 A2A 架构中枢，连通工具、知识与 Agent，让规则写进本体、让业务自动流转。">
-<meta property="og:image" content="images/og-cover.png">
+<meta property="og:image" content="https://aibasedplay.com/images/og-cover-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aibasedplay.com/images/og-cover-1200x630.jpg">
+<link rel="canonical" href="https://aibasedplay.com/">
 <title>寸金 · AI Based Play - CJOntology 动态本体解决方案体系</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261212c">
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -48,7 +54,7 @@
       <a href="#architecture">技术架构</a>
       <a href="#solutions">解决方案</a>
       <a href="#adoption">落地模式</a>
-      <a href="#plug">CJPlug</a>
+      <a href="docs/cjo/index.html">文档</a>
       <a class="nav-cta" href="#contact">联系我们</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
@@ -67,7 +73,7 @@
     <div class="hero-copy">
       <div class="eyebrow"><span class="eyebrow-dot"></span>AI 原生本体 · 动态自演进 · A2A 架构中枢</div>
       <h1>会<em>自己进化</em>的本体，<br>才是企业智能的底座</h1>
-      <p class="hero-desc">CJOntology 不是又一张静态知识图谱：M0–M7 统一业务语义，演进 Agent 实时归纳总结数据。本体随业务生长，越用越准，改规则不改代码。</p>
+      <p class="hero-desc">CJOntology 不是又一张静态知识图谱：M0–M8 统一业务语义，演进 Agent 实时归纳总结数据。本体随业务生长，越用越准，改规则不改代码。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#core">了解 CJOntology <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#solutions">查看解决方案</a>
@@ -78,28 +84,29 @@
         <span><svg class="icon"><use href="#i-check"/></svg>私有化离线交付</span>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
+    <div class="hero-visual">
       <div class="ontology-card">
         <div class="ontology-head">
           <span class="ontology-dots"><i></i><i></i><i></i></span>
-          <span class="ontology-title">Ontology Taiji · Self-Evolving</span>
-          <span class="ontology-status">EVOLVING</span>
+          <span class="ontology-title">本体太极 · 持续自演进</span>
+          <span class="ontology-status">演进中</span>
         </div>
         <div class="ontology-body">
           <canvas id="taijiCanvas" class="taiji-canvas" width="460" height="340" aria-hidden="true"></canvas>
-          <div class="ontology-chip chip-a">M3 规则命中 <b>+1</b></div>
-          <div class="ontology-chip chip-b">场景续跳 <b>WAKE</b></div>
-          <div class="ontology-chip chip-c">本体已演进 <b>v1.6</b></div>
+          <div class="ontology-chip chip-a"><span class="chip-main">规则自动命中 <b>+1</b></span><span class="chip-note">数据一变，规则先算</span></div>
+          <div class="ontology-chip chip-b"><span class="chip-main">流程自动续跑</span><span class="chip-note">人确认后，自己往下走</span></div>
+          <div class="ontology-chip chip-c"><span class="chip-main">本体已升级 <b>v1.6</b></span><span class="chip-note">改规则不改代码</span></div>
         </div>
-        <div class="ontology-foot"><span>MODEL</span><span>RULE</span><span>SCENE</span><span>AGENT</span><span class="active">SYNC</span></div>
+        <div class="ontology-foot"><span>本体</span><span>规则</span><span>流程</span><span>智能体</span><span class="active">同步</span></div>
       </div>
+      <p class="taiji-caption">太极寓意：不同来源的数据持续汇入同一个本体，规则与流程随之自动演进。</p>
     </div>
   </div>
   <div class="container stat-strip">
     <div class="stat"><b>3</b><span>大核心产品</span></div>
-    <div class="stat"><b>M0–M7</b><span>元模型层级</span></div>
-    <div class="stat"><b>&lt;5%</b><span>权限模型性能损耗</span></div>
-    <div class="stat"><b>T+1 秒</b><span>端到端决策时延</span></div>
+    <div class="stat"><b>M0–M8</b><span>元模型层级</span></div>
+    <div class="stat"><b class="long">实例 → 审核 → 落地</b><span>本体自演进闭环</span></div>
+    <div class="stat"><b>T+1 天 → T+1 秒</b><span>从隔天报表到实时决策</span></div>
   </div>
 </section>
 
@@ -142,7 +149,7 @@
       <article class="cap-card cap-featured" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
         <h3>AI 原生动态本体</h3>
-        <p>M0–M7 七维元模型把实体、关系、量纲、规则、场景、权限、质量一次结构化。本体由 AI 构建、被 AI 读取、供 AI 执行——规则写进本体，所有 Agent 自动同步生效。</p>
+        <p>M0–M8 九维元模型把实体、关系、量纲、规则、场景、权限、质量、看板一次结构化。本体由 AI 构建、被 AI 读取、供 AI 执行——规则写进本体，所有 Agent 自动同步生效。</p>
         <ul class="cap-list"><li>对话式 AI 构建本体（AiBuild）</li><li>多项目激活 · 版本隔离 · 向前兼容</li><li>外部引用复用（M5.5）</li></ul>
       </article>
       <article class="cap-card" data-reveal>
@@ -158,7 +165,7 @@
       <article class="cap-card" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
         <h3>M5 主体权限体系</h3>
-        <p>用户、部门、角色、用户组、权限五维模型，支持字段级数据权限，实测性能损耗 &lt;5%，安全与效率不二选一。</p>
+        <p>用户、部门、角色、用户组、权限五维模型，支持字段级数据权限，权限定义与本体语义同层，改权限不改代码。</p>
       </article>
       <article class="cap-card" data-reveal>
         <div class="cap-icon"><svg class="icon"><use href="#i-data"/></svg></div>
@@ -228,19 +235,19 @@
       <p>以一个核心中枢、两类落地产品覆盖从语义建模到智能协作的完整链路。</p>
     </div>
     <div class="matrix-grid">
-      <a class="matrix-card primary" href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener" data-reveal>
+      <a class="matrix-card primary" href="products/cjo.html" data-reveal>
         <div class="matrix-top"><svg class="icon"><use href="#i-core"/></svg><span class="matrix-tag">核心</span></div>
         <h3>CJOntology</h3><div class="matrix-role">A2A 架构中枢</div>
         <p>动态本体、Agent 注册调度、M5 权限、场景引擎与自演进机制，企业智能的统一语义底座。</p>
         <span class="matrix-link">了解产品 <svg class="icon"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="matrix-card" href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener" data-reveal>
+      <a class="matrix-card" href="products/cjplug.html" data-reveal>
         <div class="matrix-top"><svg class="icon"><use href="#i-tool"/></svg><span class="matrix-tag">工具</span></div>
         <h3>CJPlug</h3><div class="matrix-role">MCP Tool 平台</div>
         <p>任意工具零代码挂成插头，拖拽编排后一键发布为 MCP Tool，供主流 AI 客户端调用。</p>
         <span class="matrix-link">了解产品 <svg class="icon"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="matrix-card" href="https://github.com/liuszhang/CJWork" target="_blank" rel="noopener" data-reveal>
+      <a class="matrix-card" href="products/cjwork.html" data-reveal>
         <div class="matrix-top"><svg class="icon"><use href="#i-agent"/></svg><span class="matrix-tag">入口</span></div>
         <h3>CJWork</h3><div class="matrix-role">Agent 智能工作台</div>
         <p>个人智能助理，意图识别与身份打包，跨系统闭环调度，让每个员工都有自己的 Agent。</p>
@@ -277,7 +284,7 @@
       </div>
       <div class="solution-panel" id="panel-intel" role="tabpanel">
         <div class="solution-copy"><span class="solution-kicker">SOLUTION 03</span><h3>多源情报的关联研判</h3><p>把情报源、实体关系与研判经验沉淀为本体资产，pgvector 支撑海量线索的语义检索；实体变更触发 M3 规则，M4 场景推进研判任务并全程留痕。</p>
-          <ul class="solution-list"><li>M0–M7 统一实体与关系模型，消除语义二义性</li><li>线索关联 → 研判提案 → 人类审核 → 写回本体</li><li>私有数据 + 私有 AI 助理，数据不出域</li></ul></div>
+          <ul class="solution-list"><li>M0–M8 统一实体与关系模型，消除语义二义性</li><li>线索关联 → 研判提案 → 人类审核 → 写回本体</li><li>私有数据 + 私有 AI 助理，数据不出域</li></ul></div>
         <div class="solution-visual visual-knowledge"><div class="viz-ring"></div><div class="viz-ring r2"></div><div class="viz-center">情</div><span class="viz-tag t1">情报</span><span class="viz-tag t2">线索</span><span class="viz-tag t3">实体</span><span class="viz-tag t4">案例</span></div>
       </div>
       <div class="solution-panel" id="panel-mission" role="tabpanel">
@@ -311,25 +318,6 @@
   </div>
 </section>
 
-<!-- ===== CJPlug 专区 ===== -->
-<section class="section plug-section" id="plug">
-  <div class="container">
-    <div class="plug-head">
-      <div><span class="section-tag tag-gold">工具平台 / CJPLUG</span><h2>让工具先接进来，<br>再交给本体去调度</h2><p>CJPlug 把桌面程序、脚本、REST 接口与 NX CAD 零代码挂成插头，拖拽编排后一键发布为 MCP Tool，直接供 Trae、Codex、WorkBuddy、Claude Code 等客户端调用。</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/liuszhang/CJPlug/releases/download/v0.1.0/CJPlug-v0.1.0.zip" download><svg class="icon"><use href="#i-download"/></svg>下载 v0.1.0</a><a class="btn btn-ghost" href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">GitHub 仓库</a></div>
-      </div>
-      <div class="plug-gallery">
-        <img src="images/HomePage.png" alt="CJPlug 首页" loading="lazy">
-        <img src="images/流程管理.png" alt="CJPlug 流程管理" loading="lazy">
-      </div>
-    </div>
-    <div class="plug-demos">
-      <video controls preload="none" poster="images/og-cover.png"><source src="videos/CJPlug录屏演示-260617.mp4" type="video/mp4">浏览器不支持 HTML5 视频。</video>
-      <video controls preload="none" poster="images/og-cover.png"><source src="videos/CJPlug-增加自定义桌面工具为插头.mp4" type="video/mp4">浏览器不支持 HTML5 视频。</video>
-    </div>
-  </div>
-</section>
-
 <!-- ===== FAQ ===== -->
 <section class="section section-alt" id="faq">
   <div class="container faq-layout">
@@ -339,8 +327,8 @@
       <div class="faq-item"><button class="faq-q">CJOntology 和 MCP 是什么关系？<span></span></button><div class="faq-a"><p>CJOntology 是 A2A 架构中枢，承担语义、规则、场景与调度；MCP 侧重工具调用协议。CJPlug 负责把工具发布为 MCP Tool，由 CJOntology 决定何时、以什么规则调用——两者互补而非替代。</p></div></div>
       <div class="faq-item"><button class="faq-q">已有业务系统要改造多少？<span></span></button><div class="faq-a"><p>轻量接入模式通过 ICJOntologyClient 对接，改造量通常小于 10%，不触碰底层架构。也可以先让新业务走 A2A，老业务保持双轨运行，按自己的节奏迁移。</p></div></div>
       <div class="faq-item"><button class="faq-q">能否私有化部署到内网 / 信创环境？<span></span></button><div class="faq-a"><p>可以。全线产品基于 .NET 10 自主研发，支持离线交付与 ARM64 信创环境（鲲鹏 / 飞腾）。交付物按离线包提供，不依赖公网服务。</p></div></div>
-      <div class="faq-item"><button class="faq-q">权限与数据安全如何保障？<span></span></button><div class="faq-a"><p>M5 主体权限模型覆盖用户、部门、角色、用户组、权限五个维度，支持字段级数据控制，实测性能损耗低于 5%。gRPC 双向 TLS 与 DID 身份认证保障传输与身份安全。</p></div></div>
-      <div class="faq-item"><button class="faq-q">如何开始试用？<span></span></button><div class="faq-a"><p>可以先下载开源的 CJPlug 体验工具接入，再通过 GitHub 仓库了解 CJOntology。企业试点与方案咨询请通过页面底部的邮箱联系我们。</p></div></div>
+      <div class="faq-item"><button class="faq-q">权限与数据安全如何保障？<span></span></button><div class="faq-a"><p>M5 主体权限模型覆盖用户、部门、角色、用户组、权限五个维度，读口统一套行级过滤与字段裁剪，数据按岗位可见。gRPC 双向 TLS 与 DID 身份认证保障传输与身份安全。</p></div></div>
+      <div class="faq-item"><button class="faq-q">如何开始试用？<span></span></button><div class="faq-a"><p>可以到产品矩阵查看 CJOntology、CJPlug、CJWork 的详细介绍，CJPlug 开源版支持下载体验。企业试点、方案咨询与演示预约请直接点击页面底部的「预约演示」按钮，或用电话、微信、邮箱联系我们。</p></div></div>
     </div>
   </div>
 </section>
@@ -353,10 +341,15 @@
     <h2>让你的业务规则，<br>成为企业智能的一部分</h2>
     <p class="cta-lead">无论是轻量接入验证，还是完整的 Agent Native 升级，我们都愿意从你的场景出发一起设计。</p>
     <div class="cta-contacts">
-      <div class="cta-contact"><span class="cc-label">电话</span><span class="cc-value">18116666651</span></div>
-      <div class="cta-contact"><span class="cc-label">微信</span><span class="cc-value">liuszhang</span></div>
-      <div class="cta-contact"><span class="cc-label">邮箱</span><a class="cc-value" href="mailto:liusz@liusz.com">liusz@liusz.com</a></div>
+      <div class="cta-contact"><span class="cc-label">电话 · 点击拨号</span><a class="cc-value" href="tel:18116666651">18116666651</a></div>
+      <div class="cta-contact"><span class="cc-label">微信 · 点击复制</span><button class="cc-value cc-copy" type="button" data-copy="liuszhang" aria-label="复制微信号 liuszhang">liuszhang</button></div>
+      <div class="cta-contact"><span class="cc-label">邮箱 · 点击发信</span><a class="cc-value" href="mailto:liusz@liusz.com">liusz@liusz.com</a></div>
     </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="mailto:liusz@liusz.com?subject=%E9%A2%84%E7%BA%A6%E6%BC%94%E7%A4%BA">预约演示 <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="tel:18116666651">拨打咨询电话</a>
+    </div>
+    <p class="cta-note">工作日 9:00–18:30 响应；私有化部署与信创环境评估可约线上或到场沟通。</p>
     <div class="cta-qr"><img src="images/wechat-qr.png" alt="微信二维码" loading="lazy"><span>微信扫码添加</span></div>
   </div>
 </section>
@@ -367,15 +360,16 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand"><span class="brand-text">寸金<span class="brand-en">AI Based Play</span></span><p>以 CJOntology 动态本体为核心，构建企业自己的 Agent 协作底座。</p></div>
-    <div><h4>核心产品</h4><a href="#core">CJOntology</a><a href="#plug">CJPlug</a><a href="#matrix">CJWork</a></div>
+    <div><h4>核心产品</h4><a href="products/cjo.html">CJOntology</a><a href="products/cjplug.html">CJPlug</a><a href="products/cjwork.html">CJWork</a></div>
     <div><h4>解决方案</h4><a href="#solutions">热浸镀锌</a><a href="#solutions">卫星通信</a><a href="#solutions">情报研判</a><a href="#solutions">作战任务</a></div>
     <div><h4>资源</h4><a href="https://github.com/liuszhang/CJOntology" target="_blank" rel="noopener">CJOntology GitHub</a><a href="https://github.com/liuszhang/CJPlug" target="_blank" rel="noopener">CJPlug GitHub</a><a href="mailto:liusz@liusz.com">联系作者</a></div>
   </div>
-  <div class="container footer-bottom"><span>© 2026 成都爱贝亲玩科技有限公司 · 保留所有权利</span><span>.NET 10 · A2A · Ontology Native</span></div>
+  <div class="container footer-bottom"><span>© 2026 成都爱贝亲玩科技有限公司 · 保留所有权利</span><span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">蜀ICP备2026046317号-2</a> · <a href="privacy.html">隐私政策</a> · .NET 10 · A2A · Ontology Native</span></div>
 </footer>
 
 <button class="back-top" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#i-arrow"/></svg></button>
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261212"></script>
 </body>
 </html>

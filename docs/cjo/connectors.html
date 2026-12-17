@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="数据连接器与对象数据补全机制 — CJOntology 技术文档：批量采集、M5.5 补全源绑定、确定性闸门与异步运行。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aibasedplay.com/docs/cjo/connectors.html">
+<title>数据连接器与补全机制 | CJOntology 文档</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cjo-docs.css?v=20261217f">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="d-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="d-i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+  <symbol id="d-i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="d-i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="d-i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="d-i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="d-i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="d-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></symbol>
+  <symbol id="d-i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="d-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="d-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="d-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="d-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="d-i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="d-i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="d-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="d-i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="d-i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="d-i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="d-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="d-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></symbol>
+  <symbol id="d-i-tag" viewBox="0 0 24 24"><path d="M20 13.5 12.5 21 3 11.5V3h8.5z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="d-i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="d-i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="d-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5M12 17h.01"/></symbol>
+  <symbol id="d-i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="d-i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+</svg>
+<header class="d-topbar"><div class="d-topbar-inner">
+  <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
+  <a href="index.html" class="d-brand" aria-label="CJOntology 文档首页">
+    <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
+  </a>
+  <span class="d-brand-doc">DOCS / CJOntology</span>
+  <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
+    <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
+  </button>
+  <div class="d-top-actions">
+    <button class="d-icon-btn" id="themeBtn" onclick="docsToggleTheme()" aria-label="切换主题"></button>
+    <a class="d-back" href="../../products/cjo.html"><svg class="icon"><use href="#d-i-ext"/></svg>产品页</a>
+  </div>
+</div></header>
+<div class="d-backdrop" id="backdrop"></div>
+<div class="d-shell">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="integration.html" href="integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>集成与部署（综合版）</span></a><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-model.html" href="guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>定义对象与关系</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-integration.html" href="guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入数据源 / 外部 API</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-completion.html" href="guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-simulation.html" href="guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>在仿真态验证变更</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-proposal.html" href="guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s4" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-deploy.html" href="guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>私有化离线部署</span><span class="d-plan-tag">规划中</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="metamodel.html" href="metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>元模型 M0–M8</span></a><a class="d-nav-item" data-page="architecture.html" href="architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="runtime.html" href="runtime.html"><svg class="icon"><use href="#d-i-file"/></svg><span>执行链</span></a><a class="d-nav-item" data-page="scopes.html" href="scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="boundary.html" href="boundary.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="api/index.html" href="api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/actions.html" href="api/actions.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 平台动作目录</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/config.html" href="api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="faq.html" href="faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="troubleshooting.html" href="troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="changelog.html" href="changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span><span class="d-plan-tag">规划中</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
+<div class="d-crumb"><a href="index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">核心概念</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>数据连接器与补全机制</b></div>
+<div class="d-eyebrow">DATA &amp; ENRICHMENT · 数据与补全</div>
+<h1>数据连接器与补全机制</h1>
+<p class="d-lead">CJOntology 有两条获取外部数据的路径：<strong>数据连接器</strong>做对象级批量采集与物化，<strong>对象数据补全引擎</strong>按当前记录定点取数、融合补全。两者粒度不同、互不替代。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-data"/></svg> 两条路径并存</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 8 分钟</span></div>
+
+
+<h2 id="two-paths">两条路径：批量采集 vs 定点补全</h2>
+<p>容易混淆的是「连接器」与「补全源」。前者把一批外部数据搬进来变成对象实例，后者只针对眼前这一条对象记录取数填缺口——补全源用的是 <strong>M5.5 系统 / 接口</strong>，不是数据连接器。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>维度</th><th>数据连接器</th><th>对象数据补全引擎</th></tr></thead><tbody><tr><td>粒度</td><td>对象级批量（整表 / 增量 / 抓取）</td><td>当前对象记录定点查询</td></tr><tr><td>数据源</td><td>连接器配置（整表 / 网页抓取 / 虚拟窗）</td><td>M5.5 系统 / 接口（补全源绑定）</td></tr><tr><td>落点</td><td>物化为对象实例（新建 / 更新）</td><td>只补空字段 / 关联对象 / 关系，或出候选待采用</td></tr><tr><td>决策</td><td>配置驱动</td><td>LLM 选源 + 确定性闸门</td></tr><tr><td>异步</td><td>立即执行 / 周期调度</td><td>通用长任务 + 状态进度反馈</td></tr></tbody></table></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>一句话区分</b><p>连接器回答「<strong>把一批数据搬进来</strong>」，补全引擎回答「<strong>把这一条的缺口补上</strong>」。补全源引用 M5.5 系统 / 接口，不跑整表 / 增量采集。</p></div></div>
+
+<h2 id="connector">数据连接器：对象级批量采集</h2>
+<p>平台数据连接器（<code>DataConnectorConfigEntity</code>）负责整表 / 增量 / 网页抓取等<strong>批量采集与物化</strong>：「立即执行」会拉全量并落 / 更新实例。它的 <code>fetchMode=virtual</code> 也只是按游标取一窗行，并非按单条记录查询——这正是补全场景不复用连接器的原因。</p>
+<div class="d-callout tip"><svg class="icon"><use href="#d-i-search"/></svg><div class="d-callout-body"><b>设计动机</b><p>旧工商补全走场景写死（场景 → 动作 → 专用执行器 → M5.5 客户端），换 / 加一个源要改种子、动作、执行器、场景与存量迁移，重复代码多；通用引擎把「选源 / 取数 / 抽取 / 融合」沉淀为平台能力。</p></div></div>
+<h3 id="datasource">平台级数据源</h3>
+<p>为打通取数口子，平台提供统一数据源注册表，三种 Kind 复用同一套<strong>单形体行集</strong>（设备 / 主体 + 指标 / 字段 + 值 + 时间），时序点压成长表，不再各写各的查询。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>Kind</th><th>含义</th><th>复用方式</th></tr></thead><tbody><tr><td><code>instance</code></td><td>对象实例行</td><td>派生规则 / 质量计算共用</td></tr><tr><td><code>series</code></td><td>时序采样行（长表）</td><td>看板 / 健康分析共用</td></tr><tr><td><code>measure</code></td><td>质量度量行</td><td>阈值判档单点复用 M7</td></tr></tbody></table></div>
+
+<h2 id="enrich">对象数据补全引擎：定点取数融合</h2>
+<p>补全引擎是平台级通用能力（对象无关）：用户只需传入诉求（如「补全【客户】的【工商数据】」），引擎自动选源、取数、抽取、融合补全。三层职责分明：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>层</th><th>职责</th><th>配置要素</th></tr></thead><tbody><tr><td>M5.5 接口</td><td>能力：可调用的外部 API</td><td>BaseUrl / 鉴权 / 入参 / 请求模板</td></tr><tr><td>补全源绑定</td><td>映射与策略：谁能补、怎么补</td><td>入参映射 / 优先级 / 写策略 / 启用开关 / 规则</td></tr><tr><td>补全引擎</td><td>匹配与融合：选源、抽取、落库</td><td>LLM 循环 / 工作区 / 闸门 / 候选</td></tr></tbody></table></div>
+<ol class="d-steps">
+  <li class="d-step"><b>M5.5 系统 / 接口 ＝ 能力</b><p>提供 BaseUrl、鉴权（<code>{{env:NAME}}</code> 全局变量）、方法、入参、请求模板、响应格式，以及连通性 / 重试 / 截断。</p></li>
+  <li class="d-step"><b>补全源绑定 ＝ 映射 / 策略</b><p>在对象上登记并启用：入参映射、优先级、写策略、确定性业务规则。绑定按项目·版本作用域，与对象定义同行生命周期。</p></li>
+  <li class="d-step"><b>补全引擎 ＝ 匹配 / 调用 / 融合</b><p>LLM 选源与抽取，确定性闸门把关，按策略落候选或写空字段。</p></li>
+</ol>
+
+<h2 id="binding">补全源绑定：登记即可选</h2>
+<p>引擎只在<strong>已登记且启用</strong>的绑定里确定性筛选；未登记的接口由「AI 建议补全源」扫描项目 M5.5 接口给出绑定建议，<strong>人工勾选确认后才落库生效</strong>。绑定不声明「可补字段」——检索类 API 事先无法知道能查出什么，字段筛选交给 LLM。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>ProjectId / VersionId / TypeCode</code></td><td>所属项目·版本作用域与目标对象类型码</td></tr><tr><td><code>SystemCode / ApiCode</code></td><td>引用的 M5.5 系统码 / 接口码</td></tr><tr><td><code>InputMappings</code></td><td>入参映射：接口参数 ← 对象字段 / 工作区 / 常量 / 模板</td></tr><tr><td><code>Priority / WritePolicy / Enabled</code></td><td>优先级（数字小者优先）/ 写策略 / 启用开关</td></tr><tr><td><code>GateRules / RelatedMappings</code></td><td>确定性规则（身份闸门 / 多候选待人工 / 查无继续）/ 关联对象与关系声明</td></tr></tbody></table></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-shield"/></svg><div class="d-callout-body"><b>静态选源规则</b><p>只允许从「当前对象 + 当前项目·版本 + <code>Enabled=true</code> + 本次未调用过」的绑定里选源；引用接口不存在 / 停用 / 入参不可满足时该源不进入可选集。同一绑定本次运行只调用一次（属选源去重，非额外限流）。</p></div></div>
+
+<h2 id="workspace">运行工作区与多步链</h2>
+<p>每次补全运行维护一个结构化「运行工作区」（运行时黑板，仅本次运行有效，随结果留痕）：已调用源摘要、LLM 抽取结果、中间标识、已写入字段 / 候选摘要。入参映射的 <code>sourceKind</code> 可取对象字段、工作区键、常量或模板。</p>
+<ol class="d-steps"><li class="d-step"><b>① 检索</b><p>天下工厂检索（名称 / 城市）→ 返回 <code>companyId</code> 或候选；名称 / 税号硬闸门，多命中转候选待人工选定，查无→继续下一源。</p></li><li class="d-step"><b>② 写入工作区</b><p>把 <code>companyId</code> 作为中间标识写入运行工作区，供后续接口复用。</p></li><li class="d-step"><b>③ 详情</b><p>以 <code>工作区.companyId</code> 调详情接口，档案字段只补空。</p></li><li class="d-step"><b>④ 电话</b><p>以 <code>工作区.companyId</code> 调电话接口，号码落匿名 Contact + 关系边。</p></li></ol>
+<p>典型多步链（天下工厂）：<code>检索</code>（名称 / 城市 → 返回 <code>companyId</code> 或候选）→ 将 <code>companyId</code> 写入工作区 → <code>详情</code>（取工作区 <code>companyId</code>）→ <code>电话</code>（取工作区 <code>companyId</code>）。调源时只传对象数据 / 工作区值，不传诉求里的目标字段。</p>
+
+<h2 id="candidate">候选协议与确定性闸门</h2>
+<p>补全产出三类统一信封候选，每条都带 <code>candidateId</code>、来源（系统 / 接口 / 调用序号）、证据（原文摘录 / JSON 路径）与闸门结论：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>候选类型</th><th>含义</th><th>主要字段</th></tr></thead><tbody><tr><td><code>field</code></td><td>目标对象字段候选</td><td><code>targetFieldCode / value / evidence / gateResult</code></td></tr><tr><td><code>related</code></td><td>关联对象（如匿名联系人）</td><td>对象类型 + 字段值 + 证据</td></tr><tr><td><code>relation</code></td><td>关系边</td><td>关系类型 + 两端标识</td></tr></tbody></table></div>
+<p>LLM 负责选源与抽取，但<strong>取值必须过确定性闸门</strong>（代码而非 LLM 拍板）：证据可追溯、类型与格式合法、关键标识一致、只补空不覆盖、幂等键判重；单源调用失败只记失败并继续下一源，不写成「查无」。补全是「尽力补全」，<strong>不设必须补全字段清单</strong>。</p>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>候选只存运行结果</b><p>候选只存补全运行（长任务）结果，<strong>不落对象字段</strong>；结果按平台保留期过期清理，过期后需重新补全。运行索引是平台内置对象 <code>CompletionRun</code>，可用 <code>QueryInstances</code> 查最近运行。</p></div></div>
+
+<h2 id="write">写策略、采纳与异步运行</h2>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>写策略</th><th>行为</th><th>适用</th></tr></thead><tbody><tr><td><code>candidate</code>（默认）</td><td>只出候选快照，人工采用</td><td>检索类 / 不确定源</td></tr><tr><td><code>auto_write_empty</code></td><td>过同一闸门后自动写空（字段 / 关联对象 / 关系）</td><td>可信结构化源</td></tr></tbody></table></div>
+<p>入口统一走平台 M2 动作，不新增页面 REST 端点；有 LLM 介入，执行走通用长任务框架（<code>object-data-completion</code>），页面与 Agent 共用同一动作。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>平台动作</th><th>作用</th><th>关键入参</th></tr></thead><tbody><tr><td><code>sys_complete_object_data</code></td><td>校验 + 建运行索引 + 入队长任务，返回 <code>taskId/runId</code></td><td>TypeCode / InstanceCode / Request</td></tr><tr><td><code>sys_apply_completion_candidates</code></td><td>一次流程落字段 + 关联对象 + 关系 + 回写运行状态</td><td>RunId / CandidateIds</td></tr><tr><td><code>sys_update_instance</code>（既有）</td><td>行为不变；用于忽略时更新 <code>CompletionRun.Decision</code></td><td>—</td></tr></tbody></table></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-clock"/></svg><div class="d-callout-body"><b>进度与状态</b><p>Running 阶段按 <code>resolving → selecting → calling → extracting → validating → writing</code> 报进度；终态 Succeeded / Failed / Canceled / Timeout，取消与重启清扫复用长任务框架。按既定口径不另加费用确认 / 预算 / 超时 / token 上限 / 运行去重。</p></div></div>
+
+<h2 id="pilot">首批试点：客户工商与电话</h2>
+<p>首批把现有「补全工商与电话」链迁到新引擎，聚合旧链本期保留原场景不动。试点绑定四条补全源：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>序号</th><th>补全源</th><th>接口</th><th>优先级 / 写策略</th></tr></thead><tbody><tr><td>1–3</td><td>天下工厂 · 检索 / 详情 / 电话</td><td><code>tdh-txgc-factory-api</code></td><td>1 / 自动写空；含匿名 Contact + <code>Contact::Customer::partof</code> 关系，按 <code>(Phone, CustomerCode)</code> 判重</td></tr><tr><td>4</td><td>博查 · 网页搜索（兜底）</td><td><code>tdh-bocha-search-api/web_search</code></td><td>2 / 只出候选；无税号 / 缺电话时兜底</td></tr></tbody></table></div>
+<div class="d-callout tip"><svg class="icon"><use href="#d-i-check"/></svg><div class="d-callout-body"><b>界面与承接</b><p>对象详情新增「补全源」页签（列表 / 启停 / 编辑 / AI 建议确认）；客户「工商信息」面板改读新引擎结果，保留原按钮改为预置诉求模板 + 「AI 补全」自由输入。旧 <code>CreditCodeStatus</code> 等状态字段继续由规则维护，<code>TxgcCandidates</code> / <code>WebCandidates</code> 不再写入、只读过渡。</p></div></div>
+
+<h2 id="status">状态与边界</h2>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>状态口径：编码完成 ≠ 验收通过</b><p>新引擎编码完成、相关工程构建 0 错误 0 警告、单元测试通过；<strong>实机端到端（宿主 + LLM + 天下工厂 / 博查真实接口 + 页面点击 / 轮询 / 采用 / 忽略）尚未执行</strong>，配套测试用例仍标注「未测试」。多候选人工承接（选定主体后自动续跑详情 / 电话）列为后续项。</p></div></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>落地范围</b><p>首批只迁移「补全工商与电话」链；聚合旧链保留原场景，切入口后冻结保留一个版本供回滚，实机验证通过后再清退。</p></div></div>
+<div class="d-cards">
+  <a class="d-card" href="integration.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-layers"/></svg></span><h4>集成与部署</h4><p>看外部系统如何接入 CJOntology，以及运行与交付基线。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
+  <a class="d-card" href="evolution.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-refresh"/></svg></span><h4>自演进机制</h4><p>补全产物如何进入本体演进闭环，审核后落地。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
+</div>
+
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="evolution.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>自演进机制</b></a><a class="next" href="boundary.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>产品边界</b></a></nav>
+</main>
+<aside class="d-toc" aria-label="本页目录">
+  <div class="d-toc-title">本页内容</div>
+  <a class="lvl-2" href="#two-paths">两条路径</a><a class="lvl-2" href="#connector">数据连接器</a><a class="lvl-3" href="#datasource">平台级数据源</a><a class="lvl-2" href="#enrich">补全引擎</a><a class="lvl-2" href="#binding">补全源绑定</a><a class="lvl-2" href="#workspace">工作区与多步链</a><a class="lvl-2" href="#candidate">候选与闸门</a><a class="lvl-2" href="#write">写策略与异步运行</a><a class="lvl-2" href="#pilot">首批试点</a><a class="lvl-2" href="#status">状态与边界</a>
+  <div class="d-toc-foot">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
+    <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
+  </div>
+</aside>
+</div>
+<div class="d-search-overlay" id="searchOverlay">
+  <div class="d-search-modal" role="dialog" aria-label="搜索文档">
+    <div class="d-search-box"><svg class="icon"><use href="#d-i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索文档标题与关键词…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="d-search-results" id="searchResults"></div>
+  </div>
+</div>
+<button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
+<script src="assets/cjo-docs.js?v=20261217f"></script>
+</body>
+</html>

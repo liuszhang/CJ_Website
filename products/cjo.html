@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CJOntology 技术架构说明：M0–M8 九维元模型、元模型/执行/场景/Agent/仿真服务分层、统一执行引擎、真实与仿真双作用域、自演进机制及集成接口。">
+<meta name="keywords" content="CJOntology,技术架构,M0-M8,元模型,统一执行引擎,仿真沙箱,双作用域,Agent,A2A,RDF,JSON-LD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="寸金 · AI Based Play">
+<meta property="og:url" content="https://aibasedplay.com/products/cjo.html">
+<meta property="og:title" content="CJOntology 技术架构与能力说明 | 寸金 AI Based Play">
+<meta property="og:description" content="面向架构师与集成方的技术参考：概念模型、服务分层、执行链、仿真护栏与外部接口。">
+<meta property="og:image" content="https://aibasedplay.com/images/og-cover-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aibasedplay.com/images/og-cover-1200x630.jpg">
+<link rel="canonical" href="https://aibasedplay.com/products/cjo.html">
+<title>CJOntology 技术架构与能力说明 | 寸金 AI Based Play</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css?v=20261212c">
+<link rel="stylesheet" href="product.css?v=20261212">
+<link rel="stylesheet" href="cjo-tech.css?v=20261208">
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-core" viewBox="0 0 24 24"><path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6L12 2z"/><circle cx="12" cy="11" r="3"/><path d="M12 5v3M12 14v3M6.5 8l2.4 1.4M15.1 12.6l2.4 1.4M17.5 8l-2.4 1.4M8.9 12.6L6.5 14"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 01-5 5 5 5 0 01-5-5V8zM12 17v4"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/><circle cx="12" cy="4" r="1.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+</svg>
+
+<!-- ===== 导航 ===== -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="brand" aria-label="寸金首页">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-text">寸金<span class="brand-en">AI Based Play</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="../index.html#core" class="active">核心产品</a>
+      <a href="../index.html#matrix">产品矩阵</a>
+      <a href="#arch">技术架构</a>
+      <a href="../index.html#solutions">解决方案</a>
+      <a href="../index.html#adoption">落地模式</a>
+      <a href="../docs/cjo/index.html">文档</a>
+      <a class="nav-cta" href="../index.html#contact">联系我们</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== 技术文档型 Hero ===== -->
+<section class="pd-hero tc-hero">
+  <div class="pd-hero-grid" aria-hidden="true"></div>
+  <div class="pd-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="pd-hero-inner">
+      <div class="pd-hero-copy">
+        <div class="pd-crumb"><a href="../index.html">首页</a><svg class="icon"><use href="#i-arrow"/></svg><a href="../index.html#matrix">产品矩阵</a><svg class="icon"><use href="#i-arrow"/></svg><b>CJOntology</b></div>
+        <div class="pd-role"><span class="pd-role-dot"></span>技术参考 / TECHNICAL REFERENCE</div>
+        <h1>CJOntology<span class="pd-gold">架构说明</span></h1>
+        <div class="pd-hero-sub">概念模型 · 服务分层 · 执行链 · 演进机制</div>
+        <p class="pd-lead">面向架构师与集成方的技术参考。从 M0–M8 元模型的语义定义，到服务分层、统一执行引擎、仿真护栏与外部接口——说明业务语义如何变成<strong>可运行、可审计、可演进</strong>的系统能力。</p>
+        <div class="pd-actions">
+          <a class="btn btn-primary" href="#concept">核心概念 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#arch">服务分层</a>
+        </div>
+        <div class="pd-proof">
+          <span><svg class="icon"><use href="#i-check"/></svg>面向架构与集成评估</span>
+          <span><svg class="icon"><use href="#i-check"/></svg>私有化离线交付</span>
+          <span><svg class="icon"><use href="#i-check"/></svg>标准格式互通</span>
+        </div>
+      </div>
+      <div class="pd-visual" aria-hidden="true">
+        <div class="pd-badge-wrap">
+          <div class="pd-ring r1"></div><div class="pd-ring r2"></div><div class="pd-ring r3"></div>
+          <div class="pd-emblem"><svg class="icon"><use href="#i-core"/></svg><span class="pd-emblem-index">CJO</span></div>
+          <div class="pd-sat s1">元模型 <b>M0–M8</b></div>
+          <div class="pd-sat s2">作用域 <b>REAL / SIM</b></div>
+          <div class="pd-sat s3">导出 <b>RDF · JSON-LD</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="container pd-metrics" style="padding-left:0;padding-right:0">
+      <div class="stat"><b>M0–M8</b><span>元模型主维</span></div>
+      <div class="stat"><b>2+2</b><span>细分维度 M1.5 / M5.5</span></div>
+      <div class="stat"><b>双作用域</b><span>真实态 / 仿真态</span></div>
+      <div class="stat"><b>5 种</b><span>标准导出格式</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页内目录 ===== -->
+<nav class="tc-toc" aria-label="页内目录">
+  <div class="container tc-toc-inner">
+    <span class="tc-toc-label">本页目录</span>
+    <a href="#concept">01 概念模型</a>
+    <a href="#metamodel">02 元模型维度</a>
+    <a href="#arch">03 服务分层</a>
+    <a href="#runtime">04 执行链</a>
+    <a href="#scope">05 双作用域</a>
+    <a href="#evolution">06 演进机制</a>
+    <a href="#integration">07 集成与部署</a>
+    <a href="#boundary">08 产品边界</a>
+  </div>
+</nav>
+
+<!-- ===== 01 概念模型 ===== -->
+<section class="section" id="concept">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">概念模型 / CONCEPTUAL MODEL</span>
+      <h2>静态语义 + 动态行为，<span class="hl">同一套本体</span></h2>
+      <p>先把现实世界的实体、关系与规则定义成可计算的语义，再让它在受控作用域中流动、触发与回写。</p>
+    </div>
+    <div class="tc-two-col">
+      <article class="tc-panel" data-reveal>
+        <div class="tc-panel-tag">STATIC · 语义元素</div>
+        <h3>定义"世界是什么"</h3>
+        <ul class="tc-list">
+          <li><b>对象类型</b><span>M1 · 实体与属性的模式定义</span></li>
+          <li><b>关系</b><span>M1.5 · 对象之间的连接与基数</span></li>
+          <li><b>动作</b><span>M2 · 允许对对象施加的变更</span></li>
+          <li><b>规则</b><span>M3 · 触发条件与校验约束</span></li>
+          <li><b>场景</b><span>M4 · 步骤、分支与人工任务编排</span></li>
+          <li><b>主体</b><span>M5 · 用户 / 部门 / 角色 / 用户组 / 权限</span></li>
+          <li><b>接口</b><span>M5.5 · 外部 API 与工具绑定</span></li>
+          <li><b>看板</b><span>M8 · 首页与数据视图的呈现定义</span></li>
+        </ul>
+      </article>
+      <article class="tc-panel tc-panel-gold" data-reveal>
+        <div class="tc-panel-tag">KINETIC · 运行元素</div>
+        <h3>定义"世界怎么变"</h3>
+        <ul class="tc-list">
+          <li><b>数据实例变更</b><span>业务数据写入即产生变更事件</span></li>
+          <li><b>规则匹配</b><span>按类型 / 变更类型 / 条件求值命中</span></li>
+          <li><b>场景推进</b><span>启动或唤醒场景实例，继续执行步骤</span></li>
+          <li><b>人工待办</b><span>需要判断的环节出列为任务</span></li>
+          <li><b>决策回传</b><span>人工结论写回本体与关联系统</span></li>
+          <li><b>作用域变更</b><span>写操作触发事件，供视图与审计订阅</span></li>
+          <li><b>演进提案</b><span>变更经仿真 diff 后提交审核落地</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="tc-compare" data-reveal>
+      <div class="tc-compare-head">与关系模型的对照<span>便于从既有系统理解本体映射</span></div>
+      <table class="tc-table">
+        <thead><tr><th>传统数据 / 流程模型</th><th>CJOntology 语义模型</th><th>差异点</th></tr></thead>
+        <tbody>
+          <tr><td>数据表 / 行 / 字段</td><td>M1 对象类型 / 数据实例 / 属性</td><td>语义随定义走，实例绑定版本，历史数据不失效</td></tr>
+          <tr><td>JOIN 关联</td><td>M1.5 关系模型</td><td>关系本身是可建模、可授权、可被图推理的一等元素</td></tr>
+          <tr><td>触发器 / 存储过程</td><td>M2 动作 + M3 规则</td><td>规则是本体资产，可版本化、可仿真、可审核后上线</td></tr>
+          <tr><td>工作流引擎</td><td>M4 场景模型</td><td>流程节点直接引用对象、规则与主体，不必二次翻译</td></tr>
+          <tr><td>ACL / 角色表</td><td>M5 主体权限</td><td>五维主体模型 + 字段级数据权限，与语义定义同层</td></tr>
+          <tr><td>报表 / BI 看板</td><td>M8 看板呈现</td><td>看板是本体里的 DSL 数据，可由 AI 构建、随包交付</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 元模型维度 ===== -->
+<section class="section section-alt" id="metamodel">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag tag-gold">元模型 / M0–M8</span>
+      <h2>九个主维，两个细分维度</h2>
+      <p>M0–M8 各司其职又相互依赖：建模人员专注实体，规则专家专注约束，流程专家专注编排；M1.5 与 M5.5 作为细分维度补齐关系与接口。</p>
+    </div>
+    <div class="tc-dim-grid" data-reveal>
+      <div class="tc-dim"><span>M0</span><b>基础数据</b><p>量纲、单位与基础字典，为上层维度提供一致词汇。</p><code>MetaModel.M0</code></div>
+      <div class="tc-dim"><span>M1</span><b>对象模型</b><p>对象类型、属性与实例的语义定义，本体建模的主入口。</p><code>MetaModel.M1</code></div>
+      <div class="tc-dim"><span>M1.5</span><b>关系模型</b><p>对象之间的连接、基数与约束，支撑关系网络与图推理。</p><code>MetaModel.M1_5</code></div>
+      <div class="tc-dim"><span>M2</span><b>行为模型</b><p>动作与算子定义，描述可以对对象施加哪些受控变更。</p><code>MetaModel.M2</code></div>
+      <div class="tc-dim"><span>M3</span><b>规则模型</b><p>触发、校验与事件规则，是执行链的判断中枢。</p><code>MetaModel.M3</code></div>
+      <div class="tc-dim"><span>M4</span><b>场景模型</b><p>步骤、分支与人工任务，把规则命中转成可推进的流程。</p><code>MetaModel.M4</code></div>
+      <div class="tc-dim"><span>M5</span><b>主体模型</b><p>用户、部门、角色、用户组、权限五维，控制可见与可操作。</p><code>MetaModel.M5</code></div>
+      <div class="tc-dim"><span>M5.5</span><b>接口模型</b><p>外部系统 API 与 MCP 工具的配置、绑定与复用。</p><code>MetaModel.M5_5</code></div>
+      <div class="tc-dim"><span>M6</span><b>异常补偿</b><p>Saga 编排与补偿动作，长事务失败时按步骤回退。</p><code>Execution / Resilience</code></div>
+      <div class="tc-dim"><span>M7</span><b>质量约束</b><p>指标、阈值与质量度量，为演进提供可计算的反馈。</p><code>MetaModel.M7</code></div>
+      <div class="tc-dim tc-dim-featured"><span>M8</span><b>看板呈现</b><p>首页与看板 DSL、数据槽、文本槽与声明式聚合；看板作为本体的呈现维度交付。</p><code>MetaModel.M8 + CJOntology.Home.M8</code></div>
+    </div>
+    <div class="arch-note"><svg class="icon"><use href="#i-spark"/></svg><span>版本口径：全站统一按源码现状写为 <b>M0–M8</b> 九维（含 M1.5 / M5.5 细分维度）。其中 AI 对话构建服务覆盖 M0–M7，M8 为呈现维度、由看板与 Home 模块单独交付。</span></div>
+  </div>
+</section>
+
+<!-- ===== 03 服务分层 ===== -->
+<section class="section" id="arch">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">服务分层 / SERVICE LAYERS</span>
+      <h2>按职责切分，<span class="hl">不把所有逻辑塞进一个进程环</span></h2>
+      <p>元模型、实例、执行、场景、Agent、仿真、图与连接器各自成层，通过明确契约协作；替换某一层的实现不影响其余层。</p>
+    </div>
+    <div class="tc-layers">
+      <div class="tc-layer" data-reveal>
+        <div class="tc-layer-name"><span>01</span><b>建模与元数据</b><small>MODEL</small></div>
+        <div class="tc-layer-body">
+          <p><code>MetaModel.Api</code> 管项目、版本、激活作用域与冻结守卫；<code>MetaData</code> 管元数据；<code>Export</code> 输出 RDF / Turtle / JSON-LD / Cypher / GraphML。</p>
+          <div class="tc-chips"><span>项目与版本隔离</span><span>激活作用域</span><span>共享对象注册</span><span>标准格式导出</span></div>
+        </div>
+      </div>
+      <div class="tc-layer" data-reveal>
+        <div class="tc-layer-name"><span>02</span><b>实例与计算</b><small>DATA</small></div>
+        <div class="tc-layer-body">
+          <p><code>DataInstance.Api</code> 承载实例读写与变更发布；<code>MetaModel.Computation</code> 提供表达式求值、过滤、分组聚合与派生字段；连接器提供多源查询与写回。</p>
+          <div class="tc-chips"><span>实例变更事件</span><span>表达式引擎</span><span>聚合 / 派生字段</span><span>多源查询</span></div>
+        </div>
+      </div>
+      <div class="tc-layer tc-layer-key" data-reveal>
+        <div class="tc-layer-name"><span>03</span><b>统一执行引擎</b><small>EXECUTION</small></div>
+        <div class="tc-layer-body">
+          <p><code>OntologyExecutionEngine</code> 是所有本体 / 实例操作的单一入口：路由操作执行器、切换作用域、先做 M3 匹配再分发事件；<code>SagaCoordinator</code> 与 <code>ActionCompensationService</code> 负责长事务补偿，<code>SnapshotService</code> / <code>DiffService</code> 负责版本快照与差异。</p>
+          <div class="tc-chips"><span>RunInScopeAsync</span><span>DispatchEventAsync</span><span>ScopeChanged</span><span>Saga 补偿</span></div>
+        </div>
+      </div>
+      <div class="tc-layer" data-reveal>
+        <div class="tc-layer-name"><span>04</span><b>场景与调度</b><small>SCENE</small></div>
+        <div class="tc-layer-body">
+          <p><code>SceneEngine</code> 订阅变更事件与时间到期任务，命中规则后启动或唤醒场景；执行器目录覆盖查询、计算、合并、人工任务、外部程序、模板渲染与根因追溯；并发闸门控制同一对象的重叠推进。</p>
+          <div class="tc-chips"><span>变更订阅</span><span>到期调度</span><span>执行器目录</span><span>并发闸门</span></div>
+        </div>
+      </div>
+      <div class="tc-layer" data-reveal>
+        <div class="tc-layer-name"><span>05</span><b>Agent 与工具</b><small>AGENT</small></div>
+        <div class="tc-layer-body">
+          <p><code>AiBuildEndpoints</code> 把对话意图分派给 M0–M7 各维度构建服务；Kernel 承担会话与工具路由；数据 Agent、演进 Agent、审计 Agent 分别负责实例操作、变更提案与审核留痕；MCP Host 对接外部工具生态。</p>
+          <div class="tc-chips"><span>对话式构建</span><span>Function Calling</span><span>演进 Agent</span><span>MCP Host</span></div>
+        </div>
+      </div>
+      <div class="tc-layer" data-reveal>
+        <div class="tc-layer-name"><span>06</span><b>仿真与图</b><small>SIM & GRAPH</small></div>
+        <div class="tc-layer-body">
+          <p><code>Simulation</code> 以独立作用域运行 What-If 推演，驱动按 Tick 注入事件；<code>Graph</code> 层同步本体与实例到图库，提供路径与关联查询；<code>Connector</code> 统一数据库 / 图连接器与权威源管理。</p>
+          <div class="tc-chips"><span>SimulationScope</span><span>场景板 Board</span><span>Neo4j 同步</span><span>权威源</span></div>
+        </div>
+      </div>
+      <div class="tc-layer" data-reveal>
+        <div class="tc-layer-name"><span>07</span><b>呈现与入口</b><small>VIEW</small></div>
+        <div class="tc-layer-body">
+          <p><code>Home.M8</code> 与 <code>M8Endpoints</code> 解析主看板、提供数据槽取数与声明式聚合；首页可按项目 HomeCode 动态解析；UI 通过 SignalR 订阅作用域变更，实时反映推演结果。</p>
+          <div class="tc-chips"><span>M8 看板 DSL</span><span>声明式聚合</span><span>动态首页解析</span><span>SignalR 推送</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 执行链 ===== -->
+<section class="section section-alt" id="runtime">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">运行时闭环 / RUNTIME FLOW</span>
+      <h2>一次业务变更，如何在系统里走完一圈</h2>
+      <p>真实态由 ChangeSubscriber 驱动 Token 推进，仿真态由 SimulationDriver 在 Tick 中注入事件；两者共用同一个执行引擎。</p>
+    </div>
+    <div class="tc-flow" data-reveal>
+      <div class="tc-step"><span>01</span><b>数据写入</b><p>实例创建或更新，发布 <code>datainstance.changed</code>。</p></div>
+      <div class="tc-step"><span>02</span><b>变更订阅</b><p><code>DataInstanceChangeSubscriber</code> 接收并加载当前激活作用域的规则。</p></div>
+      <div class="tc-step"><span>03</span><b>规则匹配</b><p>按类型 + 变更类型匹配，再求值条件；异常放行并告警留痕。</p></div>
+      <div class="tc-step"><span>04</span><b>场景推进</b><p>命中 <code>StartScene</code> 启动场景，<code>WakeScene</code> 唤醒等待中的 Token。</p></div>
+      <div class="tc-step"><span>05</span><b>人工决策</b><p>需要判断的步骤出列为待办，结论由决策服务回传。</p></div>
+      <div class="tc-step"><span>06</span><b>写回与通知</b><p>结果写回本体与外部系统，<code>ScopeChanged</code> 推送视图与审计。</p></div>
+    </div>
+    <div class="tc-driver-grid">
+      <div class="tc-driver" data-reveal><div class="tc-driver-tag">REAL · 真实态</div><h3>SceneWorkflowDriver</h3><p>订阅 <code>EventMatched</code>，按匹配结果推进 M4 场景 Token；违规规则留痕但不回写实例字段，避免"校验→写实例→再校验"的事件回环。</p></div>
+      <div class="tc-driver" data-reveal><div class="tc-driver-tag">SIM · 仿真态</div><h3>SimulationDriver</h3><p>在 Tick 循环中调用 <code>DispatchEventAsync</code> 注入事件，执行 Agent 编排；所有写入仅落到仿真私有存储，不触碰真实数据。</p></div>
+    </div>
+    <div class="arch-note"><svg class="icon"><use href="#i-spark"/></svg><span>回环熔断：规则命中且条件成立，但被判定为回环时，结果记为独立的 <code>Suppressed</code> 状态——与"规则说不归我管"的 <code>Skipped</code> 严格区分，便于排障。</span></div>
+  </div>
+</section>
+
+<!-- ===== 05 双作用域 ===== -->
+<section class="section" id="scope">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag tag-gold">作用域模型 / SCOPES</span>
+      <h2>真实态 ≡ 生产事实，仿真态 ≡ 隔离假设</h2>
+      <p>两个作用域共用同一套执行引擎与规则定义，但读写路径严格分离——这是"先推演、后落地"的技术前提。</p>
+    </div>
+    <table class="tc-table tc-scope-table" data-reveal>
+      <thead><tr><th>对比项</th><th>RealScope · 真实态</th><th>SimulationScope · 仿真态</th></tr></thead>
+      <tbody>
+        <tr><td>作用域标识</td><td><code>real</code></td><td><code>sim:{scenarioId}</code> / 实例 <code>sim-inst:{scenarioId}</code></td></tr>
+        <tr><td>读路径</td><td>直接读生产实例库与激活版本</td><td>先读仿真私有存储，未命中回退源作用域</td></tr>
+        <tr><td>写路径</td><td>写生产存储，触发审计与通知</td><td>仅写私有存储（Copy-on-Write），不污染真实数据</td></tr>
+        <tr><td>本体来源</td><td>激活项目 / 激活版本</td><td>源本体深拷贝，携带 SourceProjectId / SourceVersionId</td></tr>
+        <tr><td>事件用途</td><td>推进真实场景、留痕审计</td><td>驱动 UI 实时变更视图，支撑 What-If 观察</td></tr>
+        <tr><td>变更去向</td><td>直接形成新版本</td><td>逐维 diff → 演进提案 → 人工审核 → 版本落地</td></tr>
+      </tbody>
+    </table>
+    <div class="tc-callout" data-reveal><svg class="icon"><use href="#i-shield"/></svg><div><b>向前兼容是硬约束</b><p>每个数据实例记录绑定的本体版本；新版本上线后，旧实例仍按原版本定义解析。版本语义为 <code>Major.Minor.Patch</code>：结构变更升 Minor，规则微调升 Patch。</p></div></div>
+  </div>
+</section>
+
+<!-- ===== 06 演进机制 ===== -->
+<section class="section section-alt" id="evolution">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">自演进机制 / EVOLUTION</span>
+      <h2>本体不是一次性建模，<span class="hl">而是带护栏的生长</span></h2>
+      <p>反馈不会直接改写线上本体：先分析、再推演、经审核、按版本落地，每一步都留痕可追溯。</p>
+    </div>
+    <div class="tc-evo-wrap" data-reveal>
+      <div class="tc-evo-ring">
+        <svg class="tc-evo-track" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <marker id="evoArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#4da3ff"/>
+            </marker>
+          </defs>
+          <circle class="evo-guide" cx="480" cy="360" r="280"/>
+          <circle class="evo-guide evo-guide-inner" cx="480" cy="360" r="152"/>
+          <g class="evo-arcs">
+            <path d="M620,117.5 A280,280 0 0 1 667.3,151.9"/>
+            <path d="M753.8,418.2 A280,280 0 0 1 735.8,473.9"/>
+            <path d="M509.2,638.5 A280,280 0 0 1 450.8,638.5"/>
+            <path d="M224.2,473.9 A280,280 0 0 1 206.7,418.2"/>
+            <path d="M292.7,151.9 A280,280 0 0 1 340,117.5"/>
+          </g>
+          <g class="evo-orbit"><circle cx="480" cy="80" r="4"/></g>
+        </svg>
+        <div class="tc-evo-core">
+          <svg class="tc-evo-taiji" viewBox="0 0 200 200" role="img" aria-label="持续融合数据的太极">
+            <defs>
+              <clipPath id="evoTaijiClip"><circle cx="100" cy="100" r="82"/></clipPath>
+              <linearGradient id="evoYang" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f0c674"/><stop offset="1" stop-color="#b98632"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#d9a441" stroke-width="2" opacity=".65"/>
+            <g clip-path="url(#evoTaijiClip)">
+              <circle cx="100" cy="100" r="82" fill="url(#evoYang)"/>
+              <path d="M100,18 A82,82 0 0 0 100,182 A41,41 0 0 1 100,100 A41,41 0 0 0 100,18 Z" fill="#0b162b"/>
+              <circle cx="100" cy="59" r="13" fill="#f0c674"/>
+              <circle cx="100" cy="141" r="13" fill="#0b162b"/>
+            </g>
+          </svg>
+          <span class="tc-evo-core-cap">SELF-EVOLVING</span>
+        </div>
+        <div class="tc-evo-node evo-n1"><span>01</span><h3>实例分析</h3><p>统计字段缺失率、枚举使用频率与异常；检测语义漂移，并结合图谱分析关系密度与孤立节点。</p></div>
+        <div class="tc-evo-node evo-n2"><span>02</span><h3>变更集</h3><p>优化 Agent 基于分析报告与当前快照产出 <code>OntologyChangeSet</code>：补字段、调阈值、改路径。</p></div>
+        <div class="tc-evo-node evo-n3"><span>03</span><h3>仿真推演</h3><p>深拷贝本体到仿真作用域，注入实战事件做 What-If，结束后与基线逐维 diff。</p></div>
+        <div class="tc-evo-node evo-n4"><span>04</span><h3>提案与审核</h3><p>生成含 JSON diff 与置信度的 <code>EvolutionProposal</code>；默认需人工确认，低风险数值变更才允许自动微调。</p></div>
+        <div class="tc-evo-node evo-n5"><span>05</span><h3>版本落地</h3><p>切回真实作用域执行，生成新版本快照；演进默认"只增不删"，避免误删线上在用结构。</p></div>
+      </div>
+      <p class="tc-evo-hint">五步顺时针闭环 · 中心太极表示数据持续汇入、本体随之生长</p>
+    </div>
+    <div class="tc-lineage" data-reveal>
+      <span>血缘链</span>
+      <code>DataInstance</code><i>→</i><code>MetaObject</code><i>→</i><code>OntologyVersion</code><i>→</i><code>ChangeSet / Proposal</code><i>→</i><code>AnalysisReport</code>
+      <p>任意一次演进都能回答：因何数据、经何分析、由谁审批。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 集成与部署 ===== -->
+<section class="section" id="integration">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">集成接口 / INTEGRATION</span>
+      <h2>接入方式按场景选，<span class="hl">语义层保持不变</span></h2>
+      <p>无论是 AI 对话建模、Agent 工具调用，还是既有业务系统对接，都落在同一套本体定义上。</p>
+    </div>
+    <div class="tc-integrate">
+      <div class="tc-int-card" data-reveal><div class="tc-int-icon"><svg class="icon"><use href="#i-spark"/></svg></div><h3>对话式构建</h3><p><code>AiBuildEndpoints</code> 注入 M0–M7 各维度构建服务，结构化输出定义草稿；确认后按维度落盘，全程可追踪 LLM 调用归因。</p></div>
+      <div class="tc-int-card" data-reveal><div class="tc-int-icon"><svg class="icon"><use href="#i-agent"/></svg></div><h3>Agent 与工具</h3><p>统一工具目录 + Function Calling；MCP Host 接入外部生态；数据 / 演进 / 审计 Agent 在各自职责内调用本体能力。</p></div>
+      <div class="tc-int-card" data-reveal><div class="tc-int-icon"><svg class="icon"><use href="#i-data"/></svg></div><h3>业务系统接入</h3><p><code>ICJOntologyClient</code> 轻量接入，配合 REST 端点与连接器读写；连接器具数据库 / 图两类 Schema 探测与权威源管理。</p></div>
+      <div class="tc-int-card" data-reveal><div class="tc-int-icon"><svg class="icon"><use href="#i-globe"/></svg></div><h3>标准格式互通</h3><p>导出 RDF（Turtle）、JSON-LD、Cypher、GraphML 与 Markdown；本体快照可作为第三方系统与 LLM 的通用语。</p></div>
+    </div>
+    <div class="tc-deploy" data-reveal>
+      <div class="tc-deploy-head">运行与交付基线</div>
+      <div class="tc-deploy-grid">
+        <div><b>.NET 10</b><span>全栈运行时</span></div>
+        <div><b>PostgreSQL</b><span>关系存储 + pgvector</span></div>
+        <div><b>Neo4j</b><span>图存储（可选）</span></div>
+        <div><b>gRPC / SignalR</b><span>内部直连 / 事件推送</span></div>
+        <div><b>私有化离线</b><span>内网隔离环境</span></div>
+        <div><b>ARM64 信创</b><span>离线 tar.gz 交付</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 产品边界 ===== -->
+<section class="section section-alt" id="boundary">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag tag-gold">边界与协同 / BOUNDARY</span>
+      <h2>一套共享内核，三个明确职责</h2>
+    </div>
+    <div class="pd-related">
+      <a class="pd-rel-card is-current" href="cjo.html" aria-current="page"><span class="rel-icon"><svg class="icon"><use href="#i-core"/></svg></span><div><h4>CJOntology · 当前</h4><span>语义与决策 / 架构中枢</span></div></a>
+      <a class="pd-rel-card" href="cjplug.html"><span class="rel-icon"><svg class="icon"><use href="#i-tool"/></svg></span><div><h4>CJPlug</h4><span>接入与执行 / MCP Tool 平台</span></div></a>
+      <a class="pd-rel-card" href="cjwork.html"><span class="rel-icon"><svg class="icon"><use href="#i-agent"/></svg></span><div><h4>CJWork</h4><span>统一入口 / Agent 工作台</span></div></a>
+    </div>
+    <div class="arch-note"><svg class="icon"><use href="#i-spark"/></svg><span>CJOntology 负责"语义与决策"，CJPlug 负责"接入与执行"。规则在本体里定义，两端只对两次接口——待办出列与决策回传；Agent 通过统一工具目录消费本体能力。</span></div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="pd-cta" id="contact">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="container pd-cta-inner">
+    <span class="section-tag tag-gold">架构对齐 / GET IN TOUCH</span>
+    <h2>从元模型映射与集成边界开始</h2>
+    <p>如果你正在评估本体中枢如何接入现有系统，我们可以从维度映射、作用域边界与接口契约出发做一次技术对齐。</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="mailto:liusz@liusz.com?subject=%E9%A2%84%E7%BA%A6%E6%BC%94%E7%A4%BA%20%C2%B7%20CJOntology">预约演示 <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="../index.html#contact">联系方式</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand-text">寸金<span class="brand-en">AI Based Play</span></span><p>以 CJOntology 动态本体为核心，构建企业自己的 Agent 协作底座。</p></div>
+    <div><h4>核心产品</h4><a href="cjo.html">CJOntology</a><a href="cjplug.html">CJPlug</a><a href="cjwork.html">CJWork</a></div>
+    <div><h4>解决方案</h4><a href="../index.html#solutions">热浸镀锌</a><a href="../index.html#solutions">卫星通信</a><a href="../index.html#solutions">情报研判</a><a href="../index.html#solutions">作战任务</a></div>
+    <div><h4>资源</h4><a href="../index.html#matrix">产品矩阵</a><a href="cjplug.html">CJPlug 详情</a><a href="mailto:liusz@liusz.com">联系作者</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 成都爱贝亲玩科技有限公司 · 保留所有权利</span><span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">蜀ICP备2026046317号-2</a> · <a href="../privacy.html">隐私政策</a> · .NET 10 · A2A · Ontology Native</span></div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#i-arrow"/></svg></button>
+<script src="../js/main.js?v=20261212"></script>
+</body>
+</html>

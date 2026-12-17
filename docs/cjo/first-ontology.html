@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="第一个本体：从对象到规则 — CJOntology 技术文档，面向架构师与集成方。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aibasedplay.com/docs/cjo/first-ontology.html">
+<title>第一个本体：从对象到规则 | CJOntology 文档</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cjo-docs.css?v=20261217f">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="d-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="d-i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+  <symbol id="d-i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="d-i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="d-i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="d-i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="d-i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="d-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></symbol>
+  <symbol id="d-i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="d-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="d-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="d-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="d-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="d-i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="d-i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="d-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="d-i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="d-i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="d-i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="d-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="d-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></symbol>
+  <symbol id="d-i-tag" viewBox="0 0 24 24"><path d="M20 13.5 12.5 21 3 11.5V3h8.5z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="d-i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="d-i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="d-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5M12 17h.01"/></symbol>
+  <symbol id="d-i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="d-i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+</svg>
+<header class="d-topbar"><div class="d-topbar-inner">
+  <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
+  <a href="index.html" class="d-brand" aria-label="CJOntology 文档首页">
+    <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
+  </a>
+  <span class="d-brand-doc">DOCS / CJOntology</span>
+  <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
+    <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
+  </button>
+  <div class="d-top-actions">
+    <button class="d-icon-btn" id="themeBtn" onclick="docsToggleTheme()" aria-label="切换主题"></button>
+    <a class="d-back" href="../../products/cjo.html"><svg class="icon"><use href="#d-i-ext"/></svg>产品页</a>
+  </div>
+</div></header>
+<div class="d-backdrop" id="backdrop"></div>
+<div class="d-shell">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="integration.html" href="integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>集成与部署（综合版）</span></a><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-model.html" href="guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>定义对象与关系</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-integration.html" href="guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入数据源 / 外部 API</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-completion.html" href="guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-simulation.html" href="guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>在仿真态验证变更</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-proposal.html" href="guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s4" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-deploy.html" href="guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>私有化离线部署</span><span class="d-plan-tag">规划中</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="metamodel.html" href="metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>元模型 M0–M8</span></a><a class="d-nav-item" data-page="architecture.html" href="architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="runtime.html" href="runtime.html"><svg class="icon"><use href="#d-i-file"/></svg><span>执行链</span></a><a class="d-nav-item" data-page="scopes.html" href="scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="boundary.html" href="boundary.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="api/index.html" href="api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/actions.html" href="api/actions.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 平台动作目录</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/config.html" href="api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="faq.html" href="faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="troubleshooting.html" href="troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="changelog.html" href="changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span><span class="d-plan-tag">规划中</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
+<div class="d-crumb"><a href="index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">入门</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>第一个本体：从对象到规则</b></div>
+<div class="d-eyebrow">TUTORIAL · 入门</div>
+<h1>第一个本体：从对象到规则</h1>
+<p class="d-lead">这一节把一个真实的小模型从零搭起来：先定字典与对象，再连关系、给动作、写规则、编排场景——每一步都对应元模型里的一维，最后导入验证并落成版本。用一个「设备参数表」的例子贯穿全程。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-cube"/></svg> 6 个建模维度</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 8 分钟</span></div>
+
+
+<h2 id="order">建模顺序：从静态语义到动态行为</h2>
+<p>本体不是一张扁平的表，而是相互依赖、各自独立的维度栈。建模时按下面顺序推进，后一维引用前一维，依赖方向单向、影响面可计算：</p>
+<ol class="d-steps"><li class="d-step"><b>① M0 字典</b><p>先声明枚举取值域，供对象的枚举字段引用。</p></li><li class="d-step"><b>② M1 对象</b><p>定义核心业务实体的字段、生命周期与约束——本体建模的主入口。</p></li><li class="d-step"><b>③ M1.5 关系</b><p>声明对象之间的连接与基数，关系本身也是可建模、可授权的资产。</p></li><li class="d-step"><b>④ M2 动作</b><p>定义允许对对象施加的变更，是运行时可执行的操作。</p></li><li class="d-step"><b>⑤ M3 规则</b><p>写触发条件与校验约束，规则是本体资产，可版本化、可仿真。</p></li><li class="d-step"><b>⑥ M4 场景</b><p>把规则命中转成可推进的步骤、分支与人工任务。</p></li></ol>
+<p>这就是「分层网络式」的含义：M2 动作作用于 M1 对象、受 M3 规则约束、在 M4 流程中被编排、由 M5 主体执行——跨层依赖关系本身就构成一张可推理的语义网。各维职责详见 <a href="metamodel.html">元模型 M0–M8</a>，静态/动态两面见 <a href="concepts.html">核心概念</a>。</p>
+
+<h2 id="dict">① 先建 M0 字典</h2>
+<p>枚举字段在引用字典前，字典必须已存在，否则字段没有下拉与合法取值。以设备域为例，先声明极化方式、任务优先级、参数表状态等字典（如 <code>polarization</code>、<code>task_priority</code>、<code>param_table_status</code>），对象字段再通过 <code>DictCode</code> 指向它。字典是对象的取值域声明，不属于实例数据。</p>
+
+<h2 id="object">② 定义 M1 对象</h2>
+<p>M1 是建模主入口。一个「设备参数表」对象由四部分组成：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>组成</th><th>建模内容</th><th>真实字段 / 原语</th></tr></thead><tbody><tr><td>字段</td><td>类型化平铺的每个参数项</td><td><code>Code / Name / DataType / Required / DictCode / Aliases / Min / Max / Order</code></td></tr><tr><td>生命周期</td><td>对象的状态机（起始/结束/后继）</td><td><code>LifeCycleStates[]</code>：<code>Code / Name / IsStart / IsEnd / NextStates</code></td></tr><tr><td>约束</td><td>外键等引用完整性</td><td><code>Constraints[]</code>：<code>Type="foreignKey" / ReferencedEntity</code></td></tr><tr><td>映射</td><td>源字段到目标字段的转换</td><td><code>Mappings[]</code>：<code>SourceField / TargetField / TransformRule</code></td></tr></tbody></table></div>
+<p>几点来自源码的建模约定：</p>
+<div class="d-callout tip"><svg class="icon"><use href="#d-i-tip"/></svg><div class="d-callout-body"><b>字段类型与业务码</b><p><code>DataType</code> 取 <code>string</code> / <code>number</code> / <code>datetime</code>；枚举字段用 <code>string</code> 加 <code>DictCode</code>。每个字段有唯一 <code>Code</code>，对象也有自己的类型码；<code>Aliases</code> 用于参数名的大小写与别名归一化（如 <code>txFrequencyMHz</code> 的别名 frequency / freq / tx_freq）。类型化平铺而非通用 JSON，好处是执行器能读到完整目标 schema。</p></div></div>
+
+<h2 id="relation">③ 连 M1.5 关系</h2>
+<p>对象之间的连接不是数据库外键那么简单——关系本身可建模、可授权、可被图推理。为「设备执行任务」声明它对设备、设备参数表、卫星参数表的外键约束，就形成了对象网络：</p>
+<div class="d-code"><div class="d-code-head"><span>关系示例（来自设备域设计）</span><span>M1.5</span></div><pre><code>DeviceExecutionTask ──foreignKey──▶ GroundStation（目标设备）
+DeviceExecutionTask ──foreignKey──▶ DeviceParameterTable（设备参数表）
+DeviceExecutionTask ──foreignKey──▶ SatelliteParameterTable（卫星参数表）</code></pre></div>
+<p>关系定义要能按码解析；缺定义时关系边会静默跳过，因此先确认 M1.5 定义到位再建实例。Neo4j 图存储为可选，启用后这些关系可参与图推理。</p>
+
+<h2 id="action">④ 给 M2 动作</h2>
+<p>动作定义「允许对对象施加什么变更」。建实例、改字段、合并、通知、根因追溯等都是可注册的执行器/动作；它们作用于 M1 对象，并受 M3 规则约束。动作带产出声明（出参名清单），供场景节点桥接与静态校验使用。动作也可通过统一工具目录暴露给 Agent 调用。</p>
+
+<h2 id="rule">⑤ 写 M3 规则</h2>
+<p>规则把「什么条件下该做什么」写成可计算、可版本化的本体资产。以参数越界为例：当设备参数超出阈值，规则命中并触发预警事件；比对一致性校验则保证跨源数据一致。规则可按类型 / 变更类型 / 条件求值命中，并带优先级。</p>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>规则是资产，不是硬编码</b><p>写在 M3 的规则可以版本化、可仿真、可审核后上线——这正是它相对触发器/存储过程的优势。改动不必直接动线上：先在仿真态 diff、提交提案、审核通过再落地，详见 <a href="evolution.html">自演进机制</a>。</p></div></div>
+
+<h2 id="scene">⑥ 编排 M4 场景</h2>
+<p>规则命中产生事件，场景负责把结论转成可推进的流程。一个典型链路是：线索汇聚 → 身份落查 → 布控盯防 → 处置收网 → 扩线深挖。场景节点直接引用对象、规则与主体，不必二次翻译；执行器覆盖查询、计算、合并、人工任务、外部程序、模板渲染与根因追溯，并发闸门控制同一对象的重叠推进。</p>
+<p>需要人判断的环节出列为人工待办，结论写回本体与关联系统——这就是人工待办与决策回传。运行链细节见 <a href="runtime.html">执行链</a>。</p>
+
+<h2 id="verify">落地验证：导入、导出与版本</h2>
+<p>模型建好后，用导出/导入闭环验证并交付：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>动作</th><th>做法</th><th>要点</th></tr></thead><tbody><tr><td>导出</td><td><code>GET /api/m1/export</code> 等导出接口</td><td>看到对象、字段、生命周期、约束即建模成功</td></tr><tr><td>导入</td><td>按 <code>M1ExportData</code> 反序列化后入库</td><td>按 <code>Code</code> 幂等更新，重复导入安全</td></tr><tr><td>看板</td><td>用 M8 看板 DSL 呈现</td><td>看板是本体里的 DSL 数据，可随包交付</td></tr><tr><td>版本</td><td>语义版本号 <code>Major.Minor.Patch</code></td><td>结构变更升 Minor、规则微调升 Patch；实例绑定版本，向前兼容</td></tr></tbody></table></div>
+<p>建模也可以从自然语言开始：AI 对话构建服务覆盖 M0–M7，按维度注入构建服务、结构化输出定义草稿，确认后按维度落盘——人工审核后入库。想继续动手，进入 <a href="guide-model.html">定义对象与关系</a>；概念回顾见 <a href="concepts.html">核心概念</a>。</p>
+
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="quickstart.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>快速开始 · 5 分钟跑通</b></a><a class="next" href="guide-model.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>定义对象与关系</b></a></nav>
+</main>
+<aside class="d-toc" aria-label="本页目录">
+  <div class="d-toc-title">本页内容</div>
+  <a class="lvl-2" href="#order">建模顺序</a><a class="lvl-2" href="#dict">① 先建 M0 字典</a><a class="lvl-2" href="#object">② 定义 M1 对象</a><a class="lvl-2" href="#relation">③ 连 M1.5 关系</a><a class="lvl-2" href="#action">④ 给 M2 动作</a><a class="lvl-2" href="#rule">⑤ 写 M3 规则</a><a class="lvl-2" href="#scene">⑥ 编排 M4 场景</a><a class="lvl-2" href="#verify">落地验证与版本</a>
+  <div class="d-toc-foot">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
+    <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
+  </div>
+</aside>
+</div>
+<div class="d-search-overlay" id="searchOverlay">
+  <div class="d-search-modal" role="dialog" aria-label="搜索文档">
+    <div class="d-search-box"><svg class="icon"><use href="#d-i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索文档标题与关键词…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="d-search-results" id="searchResults"></div>
+  </div>
+</div>
+<button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
+<script src="assets/cjo-docs.js?v=20261217f"></script>
+</body>
+</html>
