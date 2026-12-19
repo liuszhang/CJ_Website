@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="推理引擎 — CJOntology 技术文档，图结构推理的统一引擎。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aibasedplay.com/docs/cjo/inference.html">
+<title>推理引擎 | 寸金AI原生自进化动态本体（CJOntology）文档</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cjo-docs.css?v=20261219b">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="d-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="d-i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+  <symbol id="d-i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="d-i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="d-i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="d-i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="d-i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="d-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></symbol>
+  <symbol id="d-i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="d-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="d-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="d-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="d-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="d-i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="d-i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="d-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="d-i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="d-i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="d-i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="d-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="d-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></symbol>
+  <symbol id="d-i-tag" viewBox="0 0 24 24"><path d="M20 13.5 12.5 21 3 11.5V3h8.5z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="d-i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="d-i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="d-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5M12 17h.01"/></symbol>
+  <symbol id="d-i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="d-i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+</svg>
+<header class="d-topbar"><div class="d-topbar-inner">
+  <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
+  <a href="index.html" class="d-brand" aria-label="寸金AI原生自进化动态本体（CJOntology）文档首页">
+    <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
+  </a>
+  <span class="d-brand-doc">DOCS / 寸金AI原生自进化动态本体（CJOntology）</span>
+  <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
+    <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
+  </button>
+  <div class="d-top-actions">
+    <button class="d-icon-btn" id="themeBtn" onclick="docsToggleTheme()" aria-label="切换主题"></button>
+    <a class="d-back" href="../../products/cjo.html"><svg class="icon"><use href="#d-i-ext"/></svg>产品页</a>
+  </div>
+</div></header>
+<div class="d-backdrop" id="backdrop"></div>
+<div class="d-shell">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s0" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-model.html" href="guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>建模总览</span></a><a class="d-nav-item" data-page="guide-m0.html" href="guide-m0.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M0 · 基础数据</span></a><a class="d-nav-item" data-page="guide-m1.html" href="guide-m1.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1 · 对象模型</span></a><a class="d-nav-item" data-page="guide-m15.html" href="guide-m15.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1.5 · 关系模型</span></a><a class="d-nav-item" data-page="guide-m2.html" href="guide-m2.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 · 行为模型</span></a><a class="d-nav-item" data-page="guide-m3.html" href="guide-m3.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M3 · 规则模型</span></a><a class="d-nav-item" data-page="guide-m4.html" href="guide-m4.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M4 · 场景模型</span></a><a class="d-nav-item" data-page="guide-m5.html" href="guide-m5.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5 · 主体模型</span></a><a class="d-nav-item" data-page="guide-m55.html" href="guide-m55.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5.5 · 接口模型</span></a><a class="d-nav-item" data-page="guide-m6.html" href="guide-m6.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M6 · 异常补偿</span></a><a class="d-nav-item" data-page="guide-m7.html" href="guide-m7.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M7 · 质量约束</span></a><a class="d-nav-item" data-page="guide-m8.html" href="guide-m8.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M8 · 看板呈现</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-integration.html" href="guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入总览</span></a><a class="d-nav-item" data-page="guide-connector.html" href="guide-connector.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置数据连接器</span></a><a class="d-nav-item" data-page="guide-inbound.html" href="guide-inbound.html"><svg class="icon"><use href="#d-i-file"/></svg><span>入站配置与连接测试</span></a><a class="d-nav-item" data-page="guide-external-api.html" href="guide-external-api.html"><svg class="icon"><use href="#d-i-file"/></svg><span>调用对外数据接口</span></a><a class="d-nav-item" data-page="guide-completion.html" href="guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-simulation.html" href="guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>仿真验证总览</span></a><a class="d-nav-item" data-page="guide-reality.html" href="guide-reality.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现实状态与起跳推演</span></a><a class="d-nav-item" data-page="guide-kpi.html" href="guide-kpi.html"><svg class="icon"><use href="#d-i-file"/></svg><span>指标定义与阈值</span></a><a class="d-nav-item" data-page="guide-proposal.html" href="guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-deploy.html" href="guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>离线部署总览</span></a><a class="d-nav-item" data-page="guide-seedpack.html" href="guide-seedpack.html"><svg class="icon"><use href="#d-i-file"/></svg><span>制作本体数据包</span></a><a class="d-nav-item" data-page="guide-acceptance.html" href="guide-acceptance.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现场验收清单</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="metamodel.html" href="metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>本体维度M0-M8</span></a><a class="d-nav-item" data-page="trigger-execution.html" href="trigger-execution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>规格触发与执行</span></a><a class="d-nav-item" data-page="action-executor.html" href="action-executor.html"><svg class="icon"><use href="#d-i-file"/></svg><span>动作与执行器</span></a><a class="d-nav-item" data-page="inference.html" href="inference.html"><svg class="icon"><use href="#d-i-file"/></svg><span>推理引擎</span></a><a class="d-nav-item" data-page="architecture.html" href="architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="scopes.html" href="scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="integration.html" href="integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界与集成部署</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="api/index.html" href="api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span></a><a class="d-nav-item" data-page="api/config.html" href="api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="faq.html" href="faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span></a><a class="d-nav-item" data-page="troubleshooting.html" href="troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span></a><a class="d-nav-item" data-page="changelog.html" href="changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
+<div class="d-crumb"><a href="index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">核心概念</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>推理引擎</b></div>
+<div class="d-eyebrow">INFERENCE · 推理引擎</div>
+<h1>推理引擎</h1>
+<p class="d-lead">当问题变成「这些实例之间有什么关联」「异常的根因在哪」「一处改动会波及谁」，逐表查询或手写遍历都不够。推理引擎把这类图结构推理收敛到一处：以关系边为通路，用可编排的策略在图上取数、打分、择优、出结论。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-flow"/></svg> 图结构推理 · 纯计算</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 8 分钟</span></div>
+
+<h2 id="overview">定位与整体架构</h2>
+<div class="d-figure">
+<svg viewBox="0 0 760 452" role="img" aria-label="推理引擎整体架构分层图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="inArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </path></marker>
+  </defs>
+  <g font-size="12" fill="var(--fg)" style="font-family:var(--font)">
+    <!-- 调用方层 -->
+    <rect x="16" y="14" width="728" height="70" rx="10" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="30" y="34" font-size="11" font-weight="700" fill="var(--fg-muted)">调用方 · CONSUMERS</text>
+    <g font-size="11.5" text-anchor="middle">
+      <rect x="30" y="44" width="108" height="30" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="84" y="64">页面 · 数据图谱</text>
+      <rect x="148" y="44" width="108" height="30" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="202" y="64">M2 平台动作</text>
+      <rect x="266" y="44" width="108" height="30" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="320" y="64">M4 场景节点</text>
+      <rect x="384" y="44" width="108" height="30" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="438" y="64">M3 触发器</text>
+      <rect x="502" y="44" width="108" height="30" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="556" y="64">Agent 工具</text>
+      <rect x="620" y="44" width="110" height="30" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="675" y="64">REST api/run</text>
+    </g>
+    <!-- 箭头 -->
+    <path d="M380 84 L380 106" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#inArrow)"/>
+    <text x="392" y="99" font-size="10.5" fill="var(--fg-muted)">RunAsync(strategy, ctx, inputs)</text>
+    <!-- 引擎内核 -->
+    <rect x="16" y="108" width="728" height="118" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="30" y="128" font-size="11" font-weight="700" fill="var(--accent)">引擎内核 · CJOntology.Inference（纯计算，不写库）</text>
+    <rect x="30" y="138" width="220" height="76" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="140" y="158" text-anchor="middle" font-weight="700">策略来源</text>
+    <text x="140" y="177" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">项目 M3 Inference 规则</text>
+    <text x="140" y="193" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">→ 未命中回落内置 3 条</text>
+    <text x="140" y="208" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">按 Code 查</text>
+    <rect x="262" y="138" width="220" height="76" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="372" y="158" text-anchor="middle" font-weight="700">阶段执行器</text>
+    <text x="372" y="177" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">共享 InferenceContext</text>
+    <text x="372" y="193" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Scope / Project / Allowed</text>
+    <text x="372" y="208" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">预算 · 截断 · 失败显式</text>
+    <rect x="494" y="138" width="236" height="76" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="612" y="158" text-anchor="middle" font-weight="700">InferenceResult</text>
+    <text x="612" y="177" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Nodes / Edges / Paths / Candidates</text>
+    <text x="612" y="193" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Conclusion / Confidence / Truncated</text>
+    <text x="612" y="208" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Failure(stage,reason) / VisitedCount</text>
+    <path d="M250 176 L260 176" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#inArrow)"/>
+    <path d="M482 176 L492 176" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#inArrow)"/>
+    <!-- 算子 SPI 层 -->
+    <path d="M380 226 L380 248" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#inArrow)"/>
+    <rect x="16" y="250" width="728" height="72" rx="10" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="30" y="270" font-size="11" font-weight="700" fill="var(--fg-muted)">算子 SPI · IOperator（8 个，C# 注册；数据映射 / 权重 / 阈值写在 DSL）</text>
+    <g font-size="11" text-anchor="middle" fill="var(--fg)">
+      <rect x="30" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="69" y="300">seed</text>
+      <rect x="116" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="155" y="300">expand</text>
+      <rect x="202" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="241" y="300">filter</text>
+      <rect x="288" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="327" y="300">score</text>
+      <rect x="374" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="413" y="300">prune</text>
+      <rect x="460" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="499" y="300">select</text>
+      <rect x="546" y="280" width="78" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="585" y="300">conclude</text>
+      <rect x="632" y="280" width="98" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="681" y="300">emit</text>
+    </g>
+    <!-- 取数与物化 -->
+    <path d="M380 322 L380 344" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#inArrow)"/>
+    <rect x="16" y="346" width="352" height="62" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="192" y="368" text-anchor="middle" font-weight="700">取数与权限</text>
+    <text x="192" y="388" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">IInstanceRelationRepository · 按层批量取边 · 只走关系边</text>
+    <rect x="392" y="346" width="352" height="62" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="568" y="368" text-anchor="middle" font-weight="700">结果契约与物化</text>
+    <text x="568" y="388" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">shape=subgraph/path/impacted · 物化由调用方执行器</text>
+    <text x="380" y="432" text-anchor="middle" font-size="10.5" fill="var(--accent)">依赖方向：Inference.* → MetaModel.Models + DataInstance；不依赖 Agent / Visualization / SceneEngine（它们反向依赖引擎）</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 1 · 整体架构（archify 架构图）：调用方从页面 / 动作 / 场景 / 触发器 / Agent 汇入引擎内核，策略来源优先项目 M3 规则、回落内置；8 个算子经 SPI 注册，取数只走关系边，引擎纯计算、物化交给调用方。</div>
+</div>
+<p>引擎<strong>只做图结构推理</strong>——M3 字段条件求值、M4 场景引擎与 LLM 成文都不动，只作为调用方接入。一次切换、删旧实现、不留双轨：原来的实例关系 BFS 取数内核与反向多跳回溯两套实现，能力统一迁入引擎。</p>
+<div class="d-callout info"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>与「关系定义推理」区分</b><p>平台另有 M1.5 关系定义推理（按字段匹配推断关系定义，<code>RelationInferenceWorker</code>）。本章讲的是运行在<strong>实例关系图</strong>上的图推理引擎，代码与文档统一以 “Inference engine (graph inference)” 指代，避免混淆。</p></div></div>
+
+<h2 id="boundary">管辖边界</h2>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>管辖 · 图结构推理</th><th>不管辖 · 仍由原模块负责</th></tr></thead><tbody><tr><td>实例关系图上的邻居展开、多跳路径、影响面计算</td><td>M3 字段条件求值（校验 / 派生 / 动作规则）</td></tr><tr><td>证据打分、分支剪枝、全局择优、结论合成</td><td>M4 场景引擎的步骤推进与人工任务</td></tr><tr><td>统一结果契约与可选物化说明</td><td>LLM 兜底与归因成文（引擎只提供证据，不做判断）</td></tr></tbody></table></div>
+
+<h2 id="pipeline">算子与阶段管道</h2>
+<p>引擎 = <strong>算子（C# SPI）</strong>+ <strong>策略 DSL（有序阶段管道）</strong>：算子只写算法，数据映射 / 权重 / 阈值写在 DSL 里，所有阶段共享同一份推理上下文。一条策略就是一段可版本化、可导入导出的编排；新算子需注册，内置策略本身也只是三条 DSL 常量，不是硬编码流程。</p>
+<div class="d-figure">
+<svg viewBox="0 0 760 330" role="img" aria-label="推理策略阶段管道流程图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="inArrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </path></marker>
+  </defs>
+  <g font-size="12" fill="var(--fg)" style="font-family:var(--font)">
+    <text x="380" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg-muted)">一条策略 = 有序阶段管道，所有阶段共享同一份 InferenceContext</text>
+    <!-- 第一行 4 个 -->
+    <rect x="30" y="46" width="150" height="62" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="105" y="70" text-anchor="middle" font-weight="700">1 · seed</text>
+    <text x="105" y="90" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">定位种子端点</text>
+    <rect x="210" y="46" width="150" height="62" rx="9" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="285" y="70" text-anchor="middle" font-weight="700">2 · expand</text>
+    <text x="285" y="90" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">按层批量取边</text>
+    <rect x="390" y="46" width="150" height="62" rx="9" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="465" y="70" text-anchor="middle" font-weight="700">3 · filter</text>
+    <text x="465" y="90" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">过滤节点 / 边</text>
+    <rect x="570" y="46" width="150" height="62" rx="9" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="645" y="70" text-anchor="middle" font-weight="700">4 · score</text>
+    <text x="645" y="90" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">DSL 评分表加权</text>
+    <g stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#inArrow2)">
+      <path d="M180 77 L208 77"/><path d="M360 77 L388 77"/><path d="M540 77 L568 77"/>
+      <path d="M645 108 L645 130 Q645 142 633 142 L127 142 Q115 142 115 154 L115 172"/>
+    </g>
+    <!-- 第二行 4 个（反向） -->
+    <rect x="30" y="174" width="150" height="62" rx="9" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="105" y="198" text-anchor="middle" font-weight="700">5 · prune</text>
+    <text x="105" y="218" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">阈值剪枝 → Eliminated</text>
+    <rect x="210" y="174" width="150" height="62" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="285" y="198" text-anchor="middle" font-weight="700">6 · select</text>
+    <text x="285" y="218" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">全局择优</text>
+    <rect x="390" y="174" width="150" height="62" rx="9" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="465" y="198" text-anchor="middle" font-weight="700">7 · conclude</text>
+    <text x="465" y="218" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">结论合成</text>
+    <rect x="570" y="174" width="150" height="62" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="645" y="198" text-anchor="middle" font-weight="700">8 · emit</text>
+    <text x="645" y="218" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">按契约产出</text>
+    <g stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#inArrow2)">
+      <path d="M180 205 L208 205"/><path d="M360 205 L388 205"/><path d="M540 205 L568 205"/>
+      <path d="M645 236 L645 264"/>
+    </g>
+    <!-- 结果三形态 -->
+    <rect x="470" y="266" width="90" height="38" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="515" y="290" text-anchor="middle" font-size="11">subgraph</text>
+    <rect x="572" y="266" width="90" height="38" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="617" y="290" text-anchor="middle" font-size="11">path</text>
+    <rect x="674" y="266" width="76" height="38" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="712" y="290" text-anchor="middle" font-size="11">impacted</text>
+    <text x="278" y="290" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">输出形态由结果契约 shape 声明</text>
+    <text x="380" y="322" text-anchor="middle" font-size="10.5" fill="var(--accent)">主链路高亮（青色）：seed → select → emit；prune 淘汰分支计入 Eliminated，不以空结果冒充成功</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 2 · 阶段管道（archify 流程图）：8 个算子按序执行，青色为主链路；score / prune 证据筛选后由 select 做全局最优（取代 BFS 首见即定），emit 按结果契约产出三种形态。</div>
+</div>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>算子</th><th>作用</th><th>关键参数 / 产出</th></tr></thead><tbody><tr><td><code>seed</code></td><td>从触发实例或调用输入定位种子端点</td><td><code>typeCode</code> / <code>from</code> → ctx.Seeds</td></tr><tr><td><code>expand</code></td><td>图扩展（BFS / 最优扩展），统筹过滤与预算</td><td><code>direction</code> / <code>relationTypes</code> / <code>maxHops</code> / <code>maxNodes</code> → Nodes·Edges·Paths</td></tr><tr><td><code>filter</code></td><td>按条件过滤节点 / 边</td><td><code>when</code> → 同上</td></tr><tr><td><code>score</code></td><td>证据 / 节点加权打分</td><td><code>table</code>（类型→字段 / 权重 / 归一化）→ Scores</td></tr><tr><td><code>prune</code></td><td>低于阈值的分支排除并记录</td><td><code>threshold</code> → Eliminated</td></tr><tr><td><code>select</code></td><td>按目标函数在已展开子图上求最优</td><td><code>objective</code>（如 <code>maxProduct(pathConfidence)</code>）→ Selected</td></tr><tr><td><code>conclude</code></td><td>结论合成与类型映射</td><td><code>rootCandidateTypes</code> / <code>fallback</code> → Conclusion</td></tr><tr><td><code>emit</code></td><td>按结果契约产出</td><td><code>artifact</code>（subgraph / path / impacted）→ Result</td></tr></tbody></table></div>
+
+<h2 id="strategies">三条内置策略</h2>
+<div class="d-figure">
+<svg viewBox="0 0 760 358" role="img" aria-label="三条内置策略分叉图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="inArrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </path></marker>
+  </defs>
+  <g font-size="12" fill="var(--fg)" style="font-family:var(--font)">
+    <rect x="270" y="14" width="220" height="46" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="35" text-anchor="middle" font-weight="700">seed · 统一种子入口</text>
+    <text x="380" y="51" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">现象 / 传感器 / 工单 / 对象码</text>
+    <g stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#inArrow3)">
+      <path d="M380 60 L380 84 Q380 96 368 96 L130 96 Q118 96 118 108 L118 128"/>
+      <path d="M380 60 L380 128"/>
+      <path d="M380 60 L380 84 Q380 96 392 96 L630 96 Q642 96 642 108 L642 128"/>
+    </g>
+    <!-- 子图 -->
+    <rect x="18" y="130" width="200" height="152" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="118" y="152" text-anchor="middle" font-weight="700">① builtin.subgraph</text>
+    <text x="118" y="170" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">子图</text>
+    <text x="34" y="194" font-size="10.5" fill="var(--fg-muted)">seed → expand</text>
+    <text x="34" y="212" font-size="10.5" fill="var(--fg-muted)">双向 · 全部关系</text>
+    <text x="34" y="230" font-size="10.5" fill="var(--fg-muted)">→ emit(subgraph)</text>
+    <text x="34" y="256" font-size="10.5">消费：数据图谱</text>
+    <text x="34" y="272" font-size="10.5" fill="var(--fg-muted)">QueryGraph / OGA</text>
+    <!-- 根因 -->
+    <rect x="280" y="130" width="200" height="152" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="152" text-anchor="middle" font-weight="700">② root_cause_trace</text>
+    <text x="380" y="170" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">根因溯源（主链路）</text>
+    <text x="296" y="194" font-size="10.5" fill="var(--fg-muted)">expand 入向因果</text>
+    <text x="296" y="212" font-size="10.5" fill="var(--fg-muted)">score → prune(0.3)</text>
+    <text x="296" y="230" font-size="10.5" fill="var(--fg-muted)">→ select(全局最优)</text>
+    <text x="296" y="246" font-size="10.5" fill="var(--fg-muted)">→ conclude → emit(path)</text>
+    <text x="296" y="268" font-size="10.5">消费：根因 API</text>
+    <!-- 影响 -->
+    <rect x="542" y="130" width="200" height="152" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="642" y="152" text-anchor="middle" font-weight="700">③ impact_propagation</text>
+    <text x="642" y="170" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">影响传导</text>
+    <text x="558" y="194" font-size="10.5" fill="var(--fg-muted)">expand 出向</text>
+    <text x="558" y="212" font-size="10.5" fill="var(--fg-muted)">影响类关系白名单</text>
+    <text x="558" y="230" font-size="10.5" fill="var(--fg-muted)">深度默认 3</text>
+    <text x="558" y="248" font-size="10.5" fill="var(--fg-muted)">→ emit(impacted)</text>
+    <text x="558" y="270" font-size="10.5">消费：AnalyzeImpact</text>
+    <!-- 底部：项目覆盖 -->
+    <rect x="18" y="300" width="724" height="44" rx="9" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="380" y="320" text-anchor="middle" font-size="11" fill="var(--fg)">策略查找顺序：项目 M3 Inference 规则（按 Code，Status=Active）→ 未命中回落内置常量</text>
+    <text x="380" y="336" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">项目要改语义 / 权重 / 阈值 → 复制一条 Inference 策略改 DSL，不改内置常量</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 3 · 三条内置策略（archify 架构图）：同一 seed 入口分出子图 / 根因溯源 / 影响传导三条管道，青色为根因主链路；项目自定义策略优先、内置回落。</div>
+</div>
+<p>平台内置三条策略（代码常量，不进 M3 库）；项目可建 <code>Kind=Inference</code> 的 M3 规则按 Code 覆盖，查不到时回落到内置——内置是默认，自定义是显式覆盖。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>内置策略</th><th>阶段管道</th><th>主要消费方</th></tr></thead><tbody><tr><td><code>builtin.subgraph</code><br>子图</td><td><code>seed → expand</code>（双向 / 全部关系）→ <code>emit(subgraph)</code></td><td>数据图谱、Agent 关联查询 / 图谱查询、OEM 影响分析</td></tr><tr><td><code>builtin.root_cause_trace</code><br>根因溯源</td><td><code>seed → expand</code>（入向 / 因果语义）→ <code>score → prune → select</code>（全局最优）→ <code>conclude → emit(path)</code></td><td>根因溯源 API、<code>sys_trace_root_cause</code> 执行器 / 场景</td></tr><tr><td><code>builtin.impact_propagation</code><br>影响传导</td><td><code>seed → expand</code>（出向 / 影响类关系，深度默认 3）→ <code>filter → emit(impacted)</code></td><td><code>AnalyzeImpact</code> 工具</td></tr></tbody></table></div>
+
+<h2 id="contract">承载、触发与结果契约</h2>
+<p>策略以 <strong>M3 规则的新种类 <code>Inference</code></strong> 承载（清单字标「策」），因此和校验 / 动作规则一样可版本化、可触发、可复制、可导入导出；<strong>条件树 = 触发门槛</strong>，<code>Outcome</code> 留空不用。触发有两类：事件 / 时间 / 数据变更经 M3 触发器命中，或由页面、M2 动作、M4 场景节点、Agent 工具主动调用。</p>
+<p><strong>引擎纯计算，不写库</strong>：结果契约声明输出形态（<code>subgraph</code> / <code>path</code> / <code>impacted</code>）与可选物化配置（目标对象类型、字段映射、幂等键），落库由调用方执行器完成，页面与 Agent 只读调用不物化。取数统一走关系边（2026-10-08 铁律），按 <code>ScopeId</code> / <code>ProjectCode</code> / <code>AllowedObjectCodes</code> 做权限过滤；超预算显式给出截断原因，<strong>绝不以空结果冒充成功</strong>。</p>
+<div class="d-callout tip"><svg class="icon"><use href="#d-i-tip"/></svg><div class="d-callout-body"><b>为什么用「全局最优」替代首见即定</b><p>早期回溯 BFS 首见即定，短的低置信路径会挤掉长的高置信路径。现在 <code>select</code> 用目标函数（如 <code>maxProduct(pathConfidence)</code>）在已展开子图上择优——结果可能更准，也可能与主路径不同，属预期语义变化。</p></div></div>
+
+<h2 id="example">应用示例：锌耗归因的关系链证据</h2>
+<p>通达惠锌耗 AI 归因的「关系链证据」就是一条项目自定义策略 <code>tdh_zinc_attribution</code>：从计划工单种子出发 <code>seed → expand → emit(subgraph)</code>，不打分、不出置信度，把「种子 → … → 节点」的关联链喂给 AI 核对与引用。实机一次跑出种子 5 → 节点 372 / 边 632 的证据，在抽屉按种子折叠展示；无种子或策略停用时证据降级为不可用并给出原因，归因其余内容照常。</p>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>有关联 ≠ 有因果</b><p>证据只回答「有没有关联、关联到谁」，不能由相连推出因果，也不替代数值判定；截断一律明示「不完整」，不可把截断后的空读成「没有关联」。</p></div></div>
+
+<h2 id="interactive">交互式架构图</h2>
+<p>下图是<strong>直接内嵌在本页</strong>的交互式架构图（基于 archify 方法论，与正文共用同一套明暗主题）：可搜索节点、高亮主链路、导出 PNG/SVG。需要独立大画布时可直接在页面内查看与导出。</p>
+<div class="d-ix">
+<div class="d-ix-toolbar">
+  <input id="ixSearch" type="text" placeholder="搜索节点（如 expand / root_cause / emit）…" aria-label="搜索图中节点">
+  <button id="ixPathBtn" type="button">高亮主链路</button>
+  <button id="ixExportSvg" type="button">导出 SVG</button>
+  <button id="ixExportPng" type="button">导出 PNG</button>
+</div>
+<div class="d-ix-canvas">
+  <div class="d-ix-legend"><span><i style="background:var(--accent-color)"></i>引擎内核 / 算子</span><span><i style="background:var(--path-color)"></i>主链路</span><span><i style="background:var(--highlight-color)"></i>搜索命中</span><span style="margin-left:auto">节点 = 组件 · 箭头 = 调用/数据流 · 虚线框 = 分层边界</span></div>
+<svg id="diagram" viewBox="0 0 1080 720" width="100%" role="img" aria-label="推理引擎交互式架构图" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--border-color)"/>
+        </marker>
+        <marker id="arwP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--path-color)"/>
+        </marker>
+      </defs>
+      <g font-size="13" fill="var(--text-color)">
+        <!-- 调用方层 -->
+        <rect x="20" y="16" width="1040" height="86" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="38" font-size="12" font-weight="700" fill="var(--muted)">调用方 CONSUMERS</text>
+        <g class="node" data-name="页面 数据图谱"><rect x="40" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="115" y="74" text-anchor="middle">页面 · 数据图谱</text></g>
+        <g class="node" data-name="M2 平台动作"><rect x="204" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="279" y="74" text-anchor="middle">M2 平台动作</text></g>
+        <g class="node primary" data-name="M4 场景节点"><rect x="368" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="443" y="74" text-anchor="middle">M4 场景节点</text></g>
+        <g class="node primary" data-name="M3 触发器"><rect x="532" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="607" y="74" text-anchor="middle">M3 触发器</text></g>
+        <g class="node" data-name="Agent 工具"><rect x="696" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="771" y="74" text-anchor="middle">Agent 工具</text></g>
+        <g class="node" data-name="REST api inference run"><rect x="860" y="50" width="180" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="950" y="74" text-anchor="middle">REST api/inference/run</text></g>
+        <!-- 入口箭头 -->
+        <line class="edge primary" x1="540" y1="102" x2="540" y2="132" marker-end="url(#arwP)"/>
+        <text x="552" y="122" font-size="11" fill="var(--muted)">RunAsync(strategy, ctx, inputs)</text>
+        <!-- 引擎内核 -->
+        <rect x="20" y="134" width="1040" height="150" rx="12" fill="var(--group-bg)" stroke="var(--accent-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="156" font-size="12" font-weight="700" fill="var(--accent-color)">引擎内核 CJOntology.Inference · 纯计算不写库</text>
+        <g class="node" data-name="策略来源 M3 Inference 规则 内置回落"><rect x="40" y="170" width="300" height="96" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="190" y="194" text-anchor="middle" font-weight="700">策略来源</text><text x="190" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">项目 M3 Inference 规则（Status=Active）</text><text x="190" y="236" text-anchor="middle" font-size="11.5" fill="var(--muted)">按 Code 查 → 未命中回落内置 3 条</text><text x="190" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">项目改语义 = 复制策略改 DSL</text></g>
+        <g class="node" data-name="阶段执行器 InferenceContext"><rect x="356" y="170" width="320" height="96" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="516" y="194" text-anchor="middle" font-weight="700">阶段执行器 · InferenceContext</text><text x="516" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">ScopeId / ProjectCode / AllowedObjectCodes</text><text x="516" y="236" text-anchor="middle" font-size="11.5" fill="var(--muted)">maxNodes / maxEdges 预算 · 截断原因</text><text x="516" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">Failure(stage,reason) · 不以空结果冒充成功</text></g>
+        <g class="node primary" data-name="InferenceResult 结果"><rect x="692" y="170" width="348" height="96" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="866" y="194" text-anchor="middle" font-weight="700">InferenceResult</text><text x="866" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">Nodes / Edges / Paths / Candidates / Conclusion</text><text x="866" y="236" text-anchor="middle" font-size="11.5" fill="var(--muted)">Confidence / Eliminated / Truncated(+Reason)</text><text x="866" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">Failure / VisitedCount</text></g>
+        <line class="edge" x1="340" y1="218" x2="354" y2="218" marker-end="url(#arw)"/>
+        <line class="edge" x1="676" y1="218" x2="690" y2="218" marker-end="url(#arw)"/>
+        <!-- 算子层 -->
+        <rect x="20" y="296" width="1040" height="86" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="318" font-size="12" font-weight="700" fill="var(--muted)">算子 SPI · IOperator（8 个，C# 注册 · 数据映射/权重/阈值写在 DSL）</text>
+        <g class="node primary" data-name="seed"><rect x="40" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="92" y="354" text-anchor="middle">seed</text></g>
+        <g class="node primary" data-name="expand"><rect x="152" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="204" y="354" text-anchor="middle">expand</text></g>
+        <g class="node" data-name="filter"><rect x="264" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="316" y="354" text-anchor="middle">filter</text></g>
+        <g class="node" data-name="score"><rect x="376" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="428" y="354" text-anchor="middle">score</text></g>
+        <g class="node" data-name="prune"><rect x="488" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="540" y="354" text-anchor="middle">prune</text></g>
+        <g class="node primary" data-name="select 全局最优"><rect x="600" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="652" y="354" text-anchor="middle">select</text></g>
+        <g class="node" data-name="conclude"><rect x="712" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="764" y="354" text-anchor="middle">conclude</text></g>
+        <g class="node primary" data-name="emit"><rect x="824" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="876" y="354" text-anchor="middle">emit</text></g>
+        <g stroke="var(--border-color)" stroke-width="1.5" fill="none" marker-end="url(#arw)">
+          <path d="M144 349 L150 349"/><path d="M256 349 L262 349"/><path d="M368 349 L374 349"/>
+          <path d="M480 349 L486 486" opacity="0"/><path d="M480 349 L486 349"/><path d="M592 349 L598 349"/><path d="M704 349 L710 710"/>
+        </g>
+        <line class="edge primary" x1="144" y1="349" x2="150" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="256" y1="349" x2="262" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="704" y1="349" x2="710" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="600" y1="349" x2="606" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="824" y1="349" x2="830" y2="349" marker-end="url(#arwP)"/>
+        <!-- 取数 / 物化 -->
+        <rect x="20" y="398" width="510" height="96" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="420" font-size="12" font-weight="700" fill="var(--muted)">取数与权限</text>
+        <g class="node" data-name="关系边仓储 只走关系边"><rect x="40" y="432" width="220" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="150" y="452" text-anchor="middle" font-size="11.5">IInstanceRelationRepository</text><text x="150" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">按层批量取边 · 只走关系边</text></g>
+        <g class="node" data-name="权限过滤 Scope Allowed"><rect x="272" y="432" width="242" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="393" y="452" text-anchor="middle" font-size="11.5">权限过滤（与策略无关）</text><text x="393" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">ScopeId / Project / Allowed 统一执行</text></g>
+        <rect x="550" y="398" width="510" height="96" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="566" y="420" font-size="12" font-weight="700" fill="var(--muted)">结果契约与物化</text>
+        <g class="node" data-name="shape subgraph path impacted"><rect x="566" y="432" width="220" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="676" y="452" text-anchor="middle" font-size="11.5">shape: subgraph/path/impacted</text><text x="676" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">页面/Agent 只读不物化</text></g>
+        <g class="node" data-name="物化 调用方执行器 幂等键"><rect x="798" y="432" width="246" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="921" y="452" text-anchor="middle" font-size="11.5">物化由调用方执行器</text><text x="921" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">字段映射 · 幂等键 ChainCode</text></g>
+        <!-- 三条策略 -->
+        <text x="36" y="528" font-size="12" font-weight="700" fill="var(--muted)">三条内置策略（项目 Inference 规则可覆盖）</text>
+        <g class="node" data-name="builtin subgraph 子图"><rect x="40" y="544" width="316" height="72" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="198" y="568" text-anchor="middle" font-weight="700" font-size="12">builtin.subgraph · 子图</text><text x="198" y="590" text-anchor="middle" font-size="10.5" fill="var(--muted)">seed → expand(双向/全部关系) → emit(subgraph)</text><text x="198" y="606" text-anchor="middle" font-size="10.5" fill="var(--muted)">数据图谱 / QueryGraph / OGA</text></g>
+        <g class="node primary" data-name="builtin root cause trace 根因溯源"><rect x="376" y="544" width="316" height="72" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="534" y="568" text-anchor="middle" font-weight="700" font-size="12">builtin.root_cause_trace · 根因溯源</text><text x="534" y="590" text-anchor="middle" font-size="10.5" fill="var(--muted)">expand(入向因果) → score → prune(0.3) → select(全局最优)</text><text x="534" y="606" text-anchor="middle" font-size="10.5" fill="var(--muted)">→ conclude → emit(path) · 根因 API / 执行器</text></g>
+        <g class="node" data-name="builtin impact propagation 影响传导"><rect x="712" y="544" width="316" height="72" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="870" y="568" text-anchor="middle" font-weight="700" font-size="12">builtin.impact_propagation · 影响传导</text><text x="870" y="590" text-anchor="middle" font-size="10.5" fill="var(--muted)">expand(出向/影响类白名单, 深度 3) → filter</text><text x="870" y="606" text-anchor="middle" font-size="10.5" fill="var(--muted)">→ emit(impacted) · AnalyzeImpact</text></g>
+        <!-- 应用示例 -->
+        <rect x="20" y="636" width="1040" height="66" rx="10" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="658" font-size="12" font-weight="700" fill="var(--muted)">应用示例 · 通达惠锌耗归因 tdh_zinc_attribution</text>
+        <text x="36" y="680" font-size="11.5" fill="var(--muted)">seed(计划工单) → expand(全图) → emit(subgraph) · 不打分不出置信度 · 实机 种子 5 → 节点 372 / 边 632</text>
+        <text x="36" y="696" font-size="11.5" fill="var(--highlight-color)">纪律：有关联 ≠ 有因果；截断明示「不完整」，不得由相连推出因果或新算数字</text>
+      </g>
+    </svg>
+  <div class="d-ix-hint">提示：图中节点可 hover 查看轮廓；「高亮主链路」用青色标出 seed → expand → select → emit 的主路径。导出基于当前 SVG 与本站主题。</div>
+</div>
+</div>
+<script>
+(function () {
+  var wrap = document.querySelector('.d-ix');
+  if (!wrap) return;
+  var svg = wrap.querySelector('#diagram');
+  var search = wrap.querySelector('#ixSearch');
+  var pathBtn = wrap.querySelector('#ixPathBtn');
+
+  search.addEventListener('input', function () {
+    var q = search.value.trim().toLowerCase();
+    svg.querySelectorAll('.node').forEach(function (node) {
+      var hay = (node.getAttribute('data-name') || '') + ' ' + node.textContent;
+      node.classList.toggle('highlighted', !!q && hay.toLowerCase().indexOf(q) >= 0);
+    });
+  });
+
+  pathBtn.addEventListener('click', function () {
+    var on = pathBtn.classList.toggle('on');
+    svg.querySelectorAll('.node.primary rect').forEach(function (r) {
+      r.setAttribute('stroke-width', on ? '3.5' : '1.5');
+      r.style.filter = on ? 'drop-shadow(0 0 8px var(--path-color))' : '';
+    });
+    svg.querySelectorAll('.node:not(.primary)').forEach(function (n) {
+      n.style.opacity = on ? '0.45' : '1';
+    });
+  });
+
+  function cssText() {
+    var cs = getComputedStyle(wrap);
+    var vars = ['--card-bg','--border-color','--text-color','--accent-color','--muted','--path-color','--group-bg','--highlight-color'];
+    return 'text{font-family:sans-serif}.edge{stroke:var(--border-color);stroke-width:1.5;fill:none}'
+         + '.edge.primary{stroke:var(--path-color);stroke-width:2.4}.node.primary rect{stroke:var(--path-color)}'
+         + vars.map(function (v) { return v + ':' + cs.getPropertyValue(v).trim() + ';'; }).join('');
+  }
+  function cloned() {
+    var s = svg.cloneNode(true);
+    s.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var st = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    st.textContent = cssText();
+    var defs = s.querySelector('defs');
+    if (defs) defs.appendChild(st); else s.insertBefore(st, s.firstChild);
+    return s;
+  }
+  function download(href, name) {
+    var a = document.createElement('a'); a.href = href; a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  wrap.querySelector('#ixExportSvg').addEventListener('click', function () {
+    var blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n', new XMLSerializer().serializeToString(cloned())], { type: 'image/svg+xml;charset=utf-8' });
+    download(URL.createObjectURL(blob), 'inference-architecture.svg');
+  });
+  wrap.querySelector('#ixExportPng').addEventListener('click', function () {
+    var xml = new XMLSerializer().serializeToString(cloned());
+    var img = new Image();
+    var url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+    img.onload = function () {
+      var cv = document.createElement('canvas'); cv.width = 2160; cv.height = 1440;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = getComputedStyle(wrap).getPropertyValue('--card-bg').trim();
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      cv.toBlob(function (b) { download(URL.createObjectURL(b), 'inference-architecture.png'); });
+    };
+    img.src = url;
+  });
+})();
+</script>
+
+<h2 id="more">延伸阅读</h2>
+<a class="d-card" href="concepts.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-cube"/></svg></span><h4>核心概念</h4><p>静态语义 + 动态行为 + 图推理的整体心智模型。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="evolution.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-refresh"/></svg></span><h4>自演进机制</h4><p>仿真 diff 到提案落地的安全边界，与推理结果回写本体。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="metamodel.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-layers"/></svg></span><h4>本体维度M0-M8</h4><p>M3 规则种类与推理策略的承载维度。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="action-executor.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>动作与执行器</b></a><a class="next" href="architecture.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>服务分层</b></a></nav>
+</main>
+<aside class="d-toc" aria-label="本页目录">
+  <div class="d-toc-title">本页内容</div>
+  <a class="lvl-2" href="#overview">定位与整体架构</a><a class="lvl-2" href="#boundary">管辖边界</a><a class="lvl-2" href="#pipeline">算子与阶段管道</a><a class="lvl-2" href="#strategies">三条内置策略</a><a class="lvl-2" href="#contract">承载、触发与结果契约</a><a class="lvl-2" href="#example">应用示例：锌耗归因</a><a class="lvl-2" href="#interactive">交互式架构图</a><a class="lvl-2" href="#more">延伸阅读</a>
+  <div class="d-toc-foot">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
+    <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
+  </div>
+</aside>
+</div>
+<div class="d-search-overlay" id="searchOverlay">
+  <div class="d-search-modal" role="dialog" aria-label="搜索文档">
+    <div class="d-search-box"><svg class="icon"><use href="#d-i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索文档标题与关键词…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="d-search-results" id="searchResults"></div>
+  </div>
+</div>
+<button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
+<script src="assets/cjo-docs.js?v=20261219b"></script>
+</body>
+</html>

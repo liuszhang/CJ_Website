@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="规格触发与执行 — CJOntology 核心概念：事件与实例变更如何命中 M3 规则规格，并经条件门控派发到 M4 场景与 M2 动作。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aibasedplay.com/docs/cjo/trigger-execution.html">
+<title>规格触发与执行 | 寸金AI原生自进化动态本体（CJOntology）文档</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cjo-docs.css?v=20261219b">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="d-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="d-i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+  <symbol id="d-i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="d-i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="d-i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="d-i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="d-i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="d-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></symbol>
+  <symbol id="d-i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="d-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="d-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="d-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="d-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="d-i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="d-i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="d-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="d-i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="d-i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="d-i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="d-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="d-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></symbol>
+  <symbol id="d-i-tag" viewBox="0 0 24 24"><path d="M20 13.5 12.5 21 3 11.5V3h8.5z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="d-i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="d-i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="d-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5M12 17h.01"/></symbol>
+  <symbol id="d-i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="d-i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+</svg>
+<header class="d-topbar"><div class="d-topbar-inner">
+  <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
+  <a href="index.html" class="d-brand" aria-label="寸金AI原生自进化动态本体（CJOntology）文档首页">
+    <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
+  </a>
+  <span class="d-brand-doc">DOCS / 寸金AI原生自进化动态本体（CJOntology）</span>
+  <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
+    <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
+  </button>
+  <div class="d-top-actions">
+    <button class="d-icon-btn" id="themeBtn" onclick="docsToggleTheme()" aria-label="切换主题"></button>
+    <a class="d-back" href="../../products/cjo.html"><svg class="icon"><use href="#d-i-ext"/></svg>产品页</a>
+  </div>
+</div></header>
+<div class="d-backdrop" id="backdrop"></div>
+<div class="d-shell">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s0" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-model.html" href="guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>建模总览</span></a><a class="d-nav-item" data-page="guide-m0.html" href="guide-m0.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M0 · 基础数据</span></a><a class="d-nav-item" data-page="guide-m1.html" href="guide-m1.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1 · 对象模型</span></a><a class="d-nav-item" data-page="guide-m15.html" href="guide-m15.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1.5 · 关系模型</span></a><a class="d-nav-item" data-page="guide-m2.html" href="guide-m2.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 · 行为模型</span></a><a class="d-nav-item" data-page="guide-m3.html" href="guide-m3.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M3 · 规则模型</span></a><a class="d-nav-item" data-page="guide-m4.html" href="guide-m4.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M4 · 场景模型</span></a><a class="d-nav-item" data-page="guide-m5.html" href="guide-m5.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5 · 主体模型</span></a><a class="d-nav-item" data-page="guide-m55.html" href="guide-m55.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5.5 · 接口模型</span></a><a class="d-nav-item" data-page="guide-m6.html" href="guide-m6.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M6 · 异常补偿</span></a><a class="d-nav-item" data-page="guide-m7.html" href="guide-m7.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M7 · 质量约束</span></a><a class="d-nav-item" data-page="guide-m8.html" href="guide-m8.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M8 · 看板呈现</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-integration.html" href="guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入总览</span></a><a class="d-nav-item" data-page="guide-connector.html" href="guide-connector.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置数据连接器</span></a><a class="d-nav-item" data-page="guide-inbound.html" href="guide-inbound.html"><svg class="icon"><use href="#d-i-file"/></svg><span>入站配置与连接测试</span></a><a class="d-nav-item" data-page="guide-external-api.html" href="guide-external-api.html"><svg class="icon"><use href="#d-i-file"/></svg><span>调用对外数据接口</span></a><a class="d-nav-item" data-page="guide-completion.html" href="guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-simulation.html" href="guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>仿真验证总览</span></a><a class="d-nav-item" data-page="guide-reality.html" href="guide-reality.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现实状态与起跳推演</span></a><a class="d-nav-item" data-page="guide-kpi.html" href="guide-kpi.html"><svg class="icon"><use href="#d-i-file"/></svg><span>指标定义与阈值</span></a><a class="d-nav-item" data-page="guide-proposal.html" href="guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-deploy.html" href="guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>离线部署总览</span></a><a class="d-nav-item" data-page="guide-seedpack.html" href="guide-seedpack.html"><svg class="icon"><use href="#d-i-file"/></svg><span>制作本体数据包</span></a><a class="d-nav-item" data-page="guide-acceptance.html" href="guide-acceptance.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现场验收清单</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="metamodel.html" href="metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>本体维度M0-M8</span></a><a class="d-nav-item" data-page="trigger-execution.html" href="trigger-execution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>规格触发与执行</span></a><a class="d-nav-item" data-page="action-executor.html" href="action-executor.html"><svg class="icon"><use href="#d-i-file"/></svg><span>动作与执行器</span></a><a class="d-nav-item" data-page="inference.html" href="inference.html"><svg class="icon"><use href="#d-i-file"/></svg><span>推理引擎</span></a><a class="d-nav-item" data-page="architecture.html" href="architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="scopes.html" href="scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="integration.html" href="integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界与集成部署</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="api/index.html" href="api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span></a><a class="d-nav-item" data-page="api/config.html" href="api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="faq.html" href="faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span></a><a class="d-nav-item" data-page="troubleshooting.html" href="troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span></a><a class="d-nav-item" data-page="changelog.html" href="changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
+<div class="d-crumb"><a href="index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">核心概念</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>规格触发与执行</b></div>
+<div class="d-eyebrow">SPEC · TRIGGER &amp; EXECUTION · 核心概念</div>
+<h1>规格触发与执行</h1>
+<p class="d-lead">本体把「什么时候响应」写成可版本化的规则规格，把「响应什么」交给动作与场景。事件或实例变化进来后，平台不是直接跑流程，而是先命中 M3 规则、再判条件、最后按动作类型分派——这就是 CJOntology 的核心响应链路。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-flow"/></svg> 3 类入口 + 4 条落点 + 1 套记录</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 12 分钟</span></div>
+
+<h2 id="spec">规格是什么：M3 规则三段式</h2>
+<p>这里说的<strong>规格</strong>，不是新模块，而是 M3 的 <code>M3RuleDefinition</code>：一份可持久化、可导入导出、可仿真验证的声明。它由三段构成——<strong>Trigger</strong>（何时触发）、<strong>Condition</strong>（是否真的触发）、<strong>Outcome.Action</strong>（触发后做什么）。另有 <code>Status</code>、<code>Priority</code>、<code>Kind</code> 控制生效与排序。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>规格字段</th><th>取值 / 结构</th><th>运行期作用</th></tr></thead><tbody><tr><td><code>Trigger.Kind</code></td><td><code>Event</code> / <code>DataInstanceChange</code> / <code>Time</code></td><td>决定走哪条入口；默认 Event 以兼容存量规则</td></tr><tr><td><code>Trigger.EventCode</code></td><td>事件码字符串，或尾部单个 <code>*</code> 模式</td><td>Kind=Event 时匹配本体事件；纯 <code>*</code> 拒绝，旧 <code>.*</code> 形态不兼容</td></tr><tr><td><code>Trigger.Instance</code></td><td><code>TypeCode</code> + <code>ChangeKind</code> 集合</td><td>Kind=DataInstanceChange 时匹配实例新建 / 更新；集合为空永不命中</td></tr><tr><td><code>Trigger.Time</code></td><td>interval / daily / weekly / monthly / cron 五档计划</td><td>Kind=Time 时由调度器到点执行本规则动作，不经事件码二次分发</td></tr><tr><td><code>Condition</code></td><td><code>M3ConditionGroup</code> 条件树</td><td>触发器命中后的门槛；空条件恒真</td></tr><tr><td><code>Outcome.Action</code></td><td><code>Type</code> + <code>Target</code> / <code>ActionRef</code> / 绑定表</td><td>决定落到场景、动作、通知还是日志</td></tr></tbody></table></div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>触发权威在 M3，不在 M4</b><p>M4 场景上的 <code>Trigger.EventCode</code> 自场景直连下线后<strong>仅作展示</strong>，不参与任何派发匹配。把「需求新建 → 启动场景」写成 <code>Requirement.Created</code> 事件码，是历史展示串混入下拉的口径错误；权威写法是 M3 的一条 <code>Kind=DataInstanceChange</code> 规则。</p></div></div>
+<div class="d-figure">
+<svg viewBox="0 0 760 310" role="img" aria-label="规格触发与执行总览" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="trArrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </marker>
+  </defs>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="24" y="24" width="196" height="58" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="122" y="47" font-weight="700">本体事件</text><text x="122" y="65" fill="var(--fg-muted)">ITriggerChannel · Event</text>
+
+    <rect x="282" y="24" width="196" height="58" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="380" y="47" font-weight="700">数据实例变更</text><text x="380" y="65" fill="var(--fg-muted)">Created / Updated</text>
+
+    <rect x="540" y="24" width="196" height="58" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="638" y="47" font-weight="700">时间到点</text><text x="638" y="65" fill="var(--fg-muted)">Cron / 五档计划</text>
+
+    <path d="M122 82 L340 122" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow1)"/>
+    <path d="M380 82 L380 122" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow1)"/>
+    <path d="M638 82 L420 122" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow1)"/>
+
+    <rect x="168" y="124" width="424" height="78" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="147" font-weight="700" fill="var(--accent)">M3 规则规格（唯一权威触发定义）</text>
+    <text x="380" y="168">Trigger 匹配 → Condition 门控 → Outcome.Action 派发</text>
+    <text x="380" y="187" font-size="10" fill="var(--fg-muted)">Status=Active · 当前激活项目 / 版本 · Priority 升序</text>
+
+    <path d="M380 202 L380 226" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow1)"/>
+    <path d="M380 226 L122 246 M380 226 L292 246 M380 226 L468 246 M380 226 L638 246"
+          stroke="var(--line-strong)" stroke-width="1.4" fill="none" marker-end="url(#trArrow1)"/>
+
+    <rect x="24" y="248" width="196" height="46" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="122" y="276">StartScene → M4 场景</text>
+    <rect x="194" y="248" width="196" height="46" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="292" y="276">WakeScene → 等待 token</text>
+    <rect x="370" y="248" width="196" height="46" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="468" y="276">InvokeAction → M2 动作</text>
+    <rect x="540" y="248" width="196" height="46" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="638" y="276">Notify / Log / Measure</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 1 · 三类入口汇入同一份 M3 规则规格，再按动作类型分派。命中即落触发记录；M4 场景自身的 <code>Trigger.EventCode</code> 只作展示，不参与匹配。</div>
+</div>
+
+<h2 id="entry">入口：三类触发，两条主链</h2>
+<p>绝大多数自动化响应走<strong>本体事件</strong>与<strong>数据实例变更</strong>两条链；时间触发是第三条独立入口。三者都只读取<strong>当前激活项目 / 版本</strong>中 <code>Status=Active</code> 的规则，未激活时规则读不到——这是「看着配了却没触发」最常见的原因。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>入口</th><th>通道 / 发布方</th><th>匹配口径</th><th>关键边界</th></tr></thead><tbody><tr><td>本体事件（Kind=Event）</td><td><code>ITriggerChannel</code> 的 <code>ontology.event.raised</code>；来源可为 Agent、M7 测量、调度器、手工事件 API</td><td>先精确匹配 <code>EventCode</code>，再尾部 <code>*</code> 通配；命中多条时逐条派发，第一条产出即消费</td><td>无规则 / 全未命中 / Action 未产出 ⇒ 不启动任何场景；不再回退 M4 场景直连</td></tr><tr><td>实例变更（Kind=DataInstanceChange）</td><td><code>DataInstanceService.CreateAsync / UpdateAsync</code> 发布的 <code>datainstance.changed</code></td><td><code>TypeCode</code>（忽略大小写）+ <code>ChangeKind</code> 集合任一命中；按 <code>Priority</code> 升序派发</td><td>只有 Created / Updated 两态参与命中；遗留 <code>StatusTo</code> 仅告警不命中，「变到某态」改写在 Condition</td></tr><tr><td>时间（Kind=Time）</td><td>平台调度器到点触发</td><td>五档计划直接执行本规则动作</td><td>当前只落地 Cron 形态与结构化计划；Absolute / Delay 未在本波范围</td></tr></tbody></table></div>
+<div class="d-figure">
+<svg viewBox="0 0 760 262" role="img" aria-label="触发器匹配与条件门控" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="trArrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </marker>
+  </defs>
+  <g font-size="10">
+    <rect x="16" y="20" width="214" height="86" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="28" y="42" font-weight="700">事件入口</text>
+    <text x="28" y="62">精确 EventCode 优先</text>
+    <text x="28" y="79">再尾部 * 通配（纯 * 拒绝）</text>
+    <text x="28" y="96" fill="var(--fg-muted)">判据 = 事件载荷 &gt; 源实例</text>
+
+    <rect x="16" y="138" width="214" height="86" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="28" y="160" font-weight="700">实例变更入口</text>
+    <text x="28" y="180">TypeCode + ChangeKind 集合</text>
+    <text x="28" y="197">Created / Updated（legacy 不命中）</text>
+    <text x="28" y="214" fill="var(--fg-muted)">判据 = 实例 RawData</text>
+
+    <path d="M230 63 L322 104" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow2)"/>
+    <path d="M230 181 L322 140" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow2)"/>
+
+    <rect x="324" y="72" width="176" height="100" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="412" y="98" text-anchor="middle" font-weight="700" fill="var(--accent)">RuleEngine</text>
+    <text x="412" y="120" text-anchor="middle">空条件 ⇒ 恒真</text>
+    <text x="412" y="140" text-anchor="middle">false ⇒ 不派发</text>
+    <text x="412" y="160" text-anchor="middle">异常/缺字段 ⇒ 放行+告警</text>
+
+    <path d="M500 122 L552 122" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#trArrow2)"/>
+    <rect x="554" y="24" width="190" height="50" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="649" y="45" text-anchor="middle" font-weight="700">Passed / NotApplicable</text><text x="649" y="62" text-anchor="middle" fill="var(--fg-muted)">进入统一派发</text>
+    <rect x="554" y="94" width="190" height="50" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="649" y="115" text-anchor="middle" font-weight="700">GatedOut</text><text x="649" y="132" text-anchor="middle" fill="var(--fg-muted)">条件不成立 · Skipped</text>
+    <rect x="554" y="164" width="190" height="50" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="649" y="185" text-anchor="middle" font-weight="700">Unknown</text><text x="649" y="202" text-anchor="middle" fill="var(--fg-muted)">放行 + Warning 留痕</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 2 · 两条主链的触发器匹配口径不同，但条件判定复用同一个 <code>IRuleEngine</code>；三态结论都会进触发记录，排障时先看这一列。</div>
+</div>
+<p>事件链与实例链虽然匹配方式不同，但命中后都进入同一个条件判定与派发模型；规则自身的 <code>Priority</code> 决定同一轮里的执行顺序，避免依赖存储顺序造成日志漂移。</p>
+
+<h2 id="condition">条件门控：三态，而不是简单真假</h2>
+<p>触发器匹配只回答「这条规则归不归这次事件管」。是否真的产出动作，还要由 <code>IRuleEngine</code> 对 <code>Condition</code> 求值。平台刻意采用<strong>三态</strong>语义：条件不成立不执行，但配置 / 数据问题不停业务链路，只留可查的告警。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>判定</th><th>含义</th><th>触发记录</th></tr></thead><tbody><tr><td><code>NotApplicable</code></td><td>规则没配条件（或判据不适用）</td><td>条件不适用，按动作正常派发</td></tr><tr><td><code>Passed</code></td><td>条件求值结果 true</td><td>进入派发</td></tr><tr><td><code>GatedOut</code></td><td>条件求值结果 false</td><td>Skipped：「触发条件不成立 ⇒ 未派发」</td></tr><tr><td><code>Unknown</code></td><td>取不到判据数据 / 求值异常</td><td>放行 + Warning；记录标 Unknown，便于回查</td></tr></tbody></table></div>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>事件判据与实例判据的来源不同</b><p>事件链优先拿<strong>事件载荷 <code>evt.Data</code></strong>作判据（如 M7 发布的 <code>severity</code> 只存在载荷里），载荷不可用时才回落事件源实例的 RawData；实例链直接用<strong>触发实例 RawData</strong>。<code>Measure</code> 动作跳过派发前条件求值——它的判据是测量结论，前置拿不到，强求会把好规则静默判死。</p></div></div>
+
+<h2 id="dispatch">派发：动作与场景如何落地</h2>
+<p>条件通过后，<code>Outcome.Action</code> 进入统一派发。实例链支持 StartScene / WakeScene / Notify / Log / Measure / InvokeAction；事件链支持 StartScene / Notify / Log / InvokeAction，以及时间触发专属的定时 Measure。Webhook / Method 保留在 UI 但运行期未实现，会记 WARN 并落触发记录，不静默吞掉。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>Action.Type</th><th>运行期行为</th><th>边界</th></tr></thead><tbody><tr><td><code>StartScene</code></td><td>按 <code>Action.Target</code> 找 M4 场景码，构造初始黑板后 <code>StartSceneAsync</code></td><td>目标场景不存在 ⇒ Skipped；不再回退场景直连</td></tr><tr><td><code>WakeScene</code></td><td>按触发实例 Id 找等待 token，<code>AdvanceAsync</code> 推进挂起节点</td><td>没有等待 token ⇒ 无场景可推进；不新建场景</td></tr><tr><td><code>InvokeAction</code></td><td>按 <code>ActionRef.ActionCode</code> 现解析一个 M2 动作，走完整闸门与 <code>ActionExecutionService</code></td><td>一条规则 = 一个动作；多动作 / 分支仍走 M4 场景</td></tr><tr><td><code>Notify</code> / <code>Log</code></td><td>通知待办 / CJLog 留痕，事件链视为已消费</td><td>条件成立即执行</td></tr><tr><td><code>Measure</code></td><td>实例链由 <code>MeasureTriggerRunner</code> 测量并发 <code>evt_metricbreach</code>；定时链由 <code>ScheduledMeasureRunner</code> 承接</td><td>测量动作跳过派发前条件求值（判据是测量结论）</td></tr><tr><td><code>Webhook</code> / <code>Method</code></td><td>运行期未实现 ⇒ WARN + 留痕</td><td>UI 保留选项但不产出，不静默</td></tr></tbody></table></div>
+<div class="d-figure">
+<svg viewBox="0 0 760 330" role="img" aria-label="动作派发落点" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="trArrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </marker>
+  </defs>
+  <g font-size="10">
+    <rect x="238" y="16" width="284" height="56" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="39" text-anchor="middle" font-weight="700" fill="var(--accent)">统一派发 · Outcome.Action</text>
+    <text x="380" y="58" text-anchor="middle" font-size="9.5">先记 Dispatching → 执行 → Backfill</text>
+
+    <path d="M380 72 L124 100 M380 72 L300 100 M380 72 L476 100 M380 72 L652 100"
+          stroke="var(--line-strong)" stroke-width="1.4" fill="none" marker-end="url(#trArrow3)"/>
+
+    <rect x="20" y="102" width="208" height="60" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="124" y="125" text-anchor="middle" font-weight="700">StartScene</text>
+    <text x="124" y="145" text-anchor="middle" font-size="9.5">Target 按 M4 场景码解析</text>
+
+    <rect x="196" y="102" width="208" height="60" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="300" y="125" text-anchor="middle" font-weight="700">WakeScene</text>
+    <text x="300" y="145" text-anchor="middle" font-size="9.5">按实例找等待 token 并推进</text>
+
+    <rect x="372" y="102" width="208" height="60" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="476" y="125" text-anchor="middle" font-weight="700">InvokeAction</text>
+    <text x="476" y="145" text-anchor="middle" font-size="9.5">按码解析一个 M2 动作</text>
+
+    <rect x="548" y="102" width="192" height="60" rx="8" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="644" y="125" text-anchor="middle" font-weight="700">Notify / Log / Measure</text>
+    <text x="644" y="145" text-anchor="middle" font-size="9.5">留痕 / 待办 / 测量</text>
+
+    <path d="M124 162 L124 192 M300 162 L300 192 M476 162 L476 192"
+          stroke="var(--line-strong)" stroke-width="1.4" fill="none" marker-end="url(#trArrow3)"/>
+
+    <rect x="20" y="194" width="208" height="52" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="124" y="215" text-anchor="middle" font-size="9.5">黑板：SceneFieldMapper /</text><text x="124" y="231" text-anchor="middle" font-size="9.5">EventBlackboardBuilder</text>
+    <rect x="196" y="194" width="208" height="52" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="300" y="215" text-anchor="middle" font-size="9.5">GetWaitingTokensByInstanceAsync</text><text x="300" y="231" text-anchor="middle" font-size="9.5">→ engine.AdvanceAsync</text>
+    <rect x="372" y="194" width="208" height="52" rx="7" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="476" y="215" text-anchor="middle" font-size="9.5">权限 / 断言 / 守卫</text><text x="476" y="231" text-anchor="middle" font-size="9.5">→ ActionExecutionService</text>
+
+    <rect x="16" y="272" width="724" height="42" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="290" text-anchor="middle" font-size="10" fill="var(--accent)">护栏：场景内部写入 suppressTrigger=true · 事件回环熔断（Suppressed）· 动作出参只进触发记录、不回写实例</text>
+    <text x="380" y="306" text-anchor="middle" font-size="9.5" fill="var(--fg-muted)">Webhook / Method 运行期未实现 ⇒ WARN + 留痕，不静默</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 3 · 四条落点共用一个派发口；场景路径与动作直连路径都不写回触发实例，避免「规则 → 写实例 → 再触发规则」的回环。</div>
+</div>
+<h3 id="startscene">StartScene：启动一个新的场景实例</h3>
+<p>引擎按 <code>Action.Target</code> 调 <code>IM4SceneService.GetByCodeAsync</code> 找场景码——所以必须<strong>两头都配</strong>：M3 规则的 Target 指向它，M4 里也确实存在这个场景；只建规则不建场景 ⇒ Skipped。初始黑板由触发载荷或实例 RawData 经 <code>SceneFieldMapper</code> / <code>EventBlackboardBuilder</code> 映射，并注入 <code>__triggerCode</code>（及兼容别名 <code>commTaskCode</code>）；触发实例没有业务码时，按码消费入口实例的场景节点会失败。</p>
+
+<h3 id="wakescene">WakeScene：推进已经挂起的场景</h3>
+<p>不是再启动一个场景，而是按触发实例 Id 查 <code>GetWaitingTokensByInstanceAsync</code>，对每个等待 token 调 <code>AdvanceAsync</code> 推进。ManualTask 确认 / 驳回、EventWait 等挂起节点都走这条链；生产与仿真共用 <code>IInstanceChangeDispatcher</code> 同一段启动 / 唤醒代码，差别只在仿真侧不改写全局激活作用域、不回写外部系统。</p>
+
+<h3 id="invokeaction">InvokeAction：命中即执行一个 M2 动作</h3>
+<p>一条规则 = 一个动作 = 命中执行一次。动作按业务码 <code>ActionRef.ActionCode</code> 现解析，不落 <code>ActionId</code> / <code>OperationType</code> 快照；入参按执行器声明的 <code>InputSchema</code> 做同名自动绑定与显式覆盖，再按归属人身份过业务权限门禁、前置断言、业务守卫，最后交给 <code>ActionExecutionService</code> 唯一执行管道。多动作、分支与黑板传值仍归 M4 场景。</p>
+<ol class="d-steps"><li class="d-step"><b>01 解析动作</b><p>IActionCatalog.ResolveAsync(ActionCode, ModelCode)；解析不到或同名多码无法消歧 ⇒ Skipped。</p></li><li class="d-step"><b>02 装配入参</b><p>显式绑定覆盖同名默认；对象角色按声明表默认取触发对象整体；复用场景节点同一份 NodeDataBinder。</p></li><li class="d-step"><b>03 过三道闸门</b><p>业务权限门禁 → 前置断言（无 HTTP 时角色算子 Fail-Close）→ IActionGuard；任一拒绝都写明原因。</p></li><li class="d-step"><b>04 唯一管道执行</b><p>变量展开 / 默认值补位 / 键名归一 / 必填检查后，交 ActionExecutionService 分派唯一执行器。</p></li><li class="d-step"><b>05 只记不回写</b><p>出参摘要进触发记录 Message，taskId / sceneInstanceId 回填记录字段；不写回触发实例。</p></li></ol>
+
+<h2 id="record">触发记录与护栏</h2>
+<p>平台对每次「命中」都留痕，而不只记成功派发：先写一条 <code>Dispatching</code>，派发返回后按 Id 回填结论；派发卡住或进程中途退出，触发记录里仍保留「确实命中过」的证据。条件判定、熔断拦截、动作未配置等情况也都有可筛的状态。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>记录维度</th><th>取值</th><th>排障含义</th></tr></thead><tbody><tr><td><code>OutcomeType</code></td><td>StartScene / WakeScene / InvokeAction / Notify / Log / Measure / None / Unimplemented</td><td>这次准备走哪条动作路径</td></tr><tr><td><code>OutcomeStatus</code></td><td>Dispatching / Succeeded / Failed / Skipped / Suppressed</td><td>Suppressed 是平台回环熔断，不是规则自己跳过</td></tr><tr><td><code>ConditionVerdict</code></td><td>NotApplicable / Passed / GatedOut / Unknown</td><td>定位「没触发」到底卡在匹配还是条件</td></tr></tbody></table></div>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>护栏</th><th>机制</th><th>失败语义</th></tr></thead><tbody><tr><td>递归防护</td><td><code>DataInstanceService.CreateAsync / UpdateAsync</code> 的 <code>suppressTrigger</code>；场景内部写入传 true</td><td>不发 InstanceChanged 消息，规则不会被自己写的数据再次触发</td></tr><tr><td>回环熔断</td><td><code>IM3DispatchStormGuard</code> 按「实例/来源 + 规则」分桶限速</td><td>命中写 <code>Suppressed</code>；guard 缺失或判定异常一律 fail-open</td></tr><tr><td>出参不回写</td><td>动作出参只进 Message / DetailJson 摘要，关键 Id 回填记录字段</td><td>避免规则直接改回触发实例形成事件回环</td></tr><tr><td>去重</td><td>引擎层不做去抖</td><td>高频变更会重复命中；去重靠动作幂等键 / 前置断言 / 业务守卫，或改走 M4 节流节点</td></tr></tbody></table></div>
+
+<h2 id="config">可配与写死的分界</h2>
+<p>新增一条响应链，大多数时候只改 M3 / M4 / M7 的配置，不需要写 C#；真正写死的是命名约定、匹配算法和闸门顺序。理解这条分界，才知道什么时候该配规则、什么时候必须改代码。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>层</th><th>可配项（页面 / 种子）</th><th>写死项（改需重编译）</th></tr></thead><tbody><tr><td>M3 规则规格</td><td>Trigger 种类与字段、Condition 条件树、Action.Type / Target / ActionRef / 绑定表、Status / Priority</td><td>触发器匹配算法、条件三态语义、动作类型派发表</td></tr><tr><td>M4 场景</td><td>场景码、节点图、ContextSchema（FromTrigger）、网关条件</td><td>按场景码解析（<code>GetByCodeAsync</code>）、黑板注入键名</td></tr><tr><td>M2 动作 / M7 测量</td><td>动作声明与执行器、指标 / 阈值 / 违规规则、Measure 动作自持 MetricCodes</td><td>事件码格式、payload 键名、闸门顺序</td></tr></tbody></table></div>
+
+<h2 id="troubleshoot">排障清单</h2>
+<p>遇到「规则没生效」，按下面的顺序自证，不要先看日志里有没有「收到事件」——收到不等于命中，命中不等于产出。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>现象</th><th>常见根因</th><th>先查什么</th></tr></thead><tbody><tr><td>实例改了，场景没启动</td><td>项目 / 版本未激活；规则 Status≠Active；ChangeKind 未勾选</td><td>先看日志里的「当前激活作用域下无 M3 规则」排查顺序；再核对 TypeCode + 变更类型集合</td></tr><tr><td>事件发了，场景没启动</td><td>规则 Kind≠Event；EventCode 不匹配；M4 展示串当真事件码</td><td>事件链只认 M3 Kind=Event；<code>Trigger.EventCode</code> 在 M4 上只展示；通配只支持尾部单个 *</td></tr><tr><td>规则命中但没动作</td><td>触发条件不成立</td><td>看触发记录的 <code>ConditionVerdict=GatedOut</code>；对比实例 RawData / 事件载荷字段</td></tr><tr><td>条件明明不满足却还是执行</td><td>判据取不到或求值异常</td><td>设计如此：放行 + Warning；看 <code>Unknown</code> 与 CJLog 告警</td></tr><tr><td>规则配了 StartScene 仍不启动</td><td>Action.Target 场景码不存在</td><td>引擎按 <code>GetByCodeAsync</code> 找场景，找不到即 Skipped，不回退</td></tr><tr><td>动作执行被拒</td><td>归属人无权限 / 断言失败 / 守卫拒绝</td><td>触发记录 Message 写明拒绝原因；事件链恒按系统身份，实例链按归属人</td></tr><tr><td>记录里出现 Suppressed</td><td>事件回环熔断拦下</td><td>区分 Suppressed（平台刹车）与 Skipped（规则自己不产出），不要按同一种失败处理</td></tr></tbody></table></div>
+
+<h2 id="more">延伸阅读</h2>
+<a class="d-card" href="metamodel.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-layers"/></svg></span><h4>本体维度M0-M8</h4><p>M3 规则与 M4 场景在九维元模型中的位置与职责。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="action-executor.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-flow"/></svg></span><h4>动作与执行器</h4><p>InvokeAction 最终落到的执行器契约与唯一执行管道。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="inference.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-flow"/></svg></span><h4>推理引擎</h4><p>Kind=Inference 规则命中后调用的纯计算推理引擎。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="guide-m3.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-cube"/></svg></span><h4>M3 · 规则模型</h4><p>在界面上配置触发器、条件与动作的逐步操作手册。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="guide-m4.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-flow"/></svg></span><h4>M4 · 场景模型</h4><p>StartScene 目标场景的画布、上下文契约与节点编排。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="metamodel.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>本体维度M0-M8</b></a><a class="next" href="action-executor.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>动作与执行器</b></a></nav>
+</main>
+<aside class="d-toc" aria-label="本页目录">
+  <div class="d-toc-title">本页内容</div>
+  <a class="lvl-2" href="#spec">规格：M3 规则三段式</a><a class="lvl-2" href="#entry">入口：三类触发</a><a class="lvl-2" href="#condition">条件门控：三态</a><a class="lvl-2" href="#dispatch">派发：动作与场景</a><a class="lvl-3" href="#startscene">StartScene</a><a class="lvl-3" href="#wakescene">WakeScene</a><a class="lvl-3" href="#invokeaction">InvokeAction</a><a class="lvl-2" href="#record">触发记录与护栏</a><a class="lvl-2" href="#config">可配与写死</a><a class="lvl-2" href="#troubleshoot">排障清单</a><a class="lvl-2" href="#more">延伸阅读</a>
+  <div class="d-toc-foot">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
+    <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
+  </div>
+</aside>
+</div>
+<div class="d-search-overlay" id="searchOverlay">
+  <div class="d-search-modal" role="dialog" aria-label="搜索文档">
+    <div class="d-search-box"><svg class="icon"><use href="#d-i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索文档标题与关键词…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="d-search-results" id="searchResults"></div>
+  </div>
+</div>
+<button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
+<script src="assets/cjo-docs.js?v=20261219b"></script>
+</body>
+</html>

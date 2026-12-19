@@ -1,0 +1,71 @@
+<svg id="diagram" viewBox="0 0 1080 720" width="100%" role="img" aria-label="推理引擎交互式架构图" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--border-color)"/>
+        </marker>
+        <marker id="arwP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--path-color)"/>
+        </marker>
+      </defs>
+      <g font-size="13" fill="var(--text-color)">
+        <!-- 调用方层 -->
+        <rect x="20" y="16" width="1040" height="86" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="38" font-size="12" font-weight="700" fill="var(--muted)">调用方 CONSUMERS</text>
+        <g class="node" data-name="页面 数据图谱"><rect x="40" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="115" y="74" text-anchor="middle">页面 · 数据图谱</text></g>
+        <g class="node" data-name="M2 平台动作"><rect x="204" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="279" y="74" text-anchor="middle">M2 平台动作</text></g>
+        <g class="node primary" data-name="M4 场景节点"><rect x="368" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="443" y="74" text-anchor="middle">M4 场景节点</text></g>
+        <g class="node primary" data-name="M3 触发器"><rect x="532" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="607" y="74" text-anchor="middle">M3 触发器</text></g>
+        <g class="node" data-name="Agent 工具"><rect x="696" y="50" width="150" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="771" y="74" text-anchor="middle">Agent 工具</text></g>
+        <g class="node" data-name="REST api inference run"><rect x="860" y="50" width="180" height="38" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="950" y="74" text-anchor="middle">REST api/inference/run</text></g>
+        <!-- 入口箭头 -->
+        <line class="edge primary" x1="540" y1="102" x2="540" y2="132" marker-end="url(#arwP)"/>
+        <text x="552" y="122" font-size="11" fill="var(--muted)">RunAsync(strategy, ctx, inputs)</text>
+        <!-- 引擎内核 -->
+        <rect x="20" y="134" width="1040" height="150" rx="12" fill="var(--group-bg)" stroke="var(--accent-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="156" font-size="12" font-weight="700" fill="var(--accent-color)">引擎内核 CJOntology.Inference · 纯计算不写库</text>
+        <g class="node" data-name="策略来源 M3 Inference 规则 内置回落"><rect x="40" y="170" width="300" height="96" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="190" y="194" text-anchor="middle" font-weight="700">策略来源</text><text x="190" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">项目 M3 Inference 规则（Status=Active）</text><text x="190" y="236" text-anchor="middle" font-size="11.5" fill="var(--muted)">按 Code 查 → 未命中回落内置 3 条</text><text x="190" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">项目改语义 = 复制策略改 DSL</text></g>
+        <g class="node" data-name="阶段执行器 InferenceContext"><rect x="356" y="170" width="320" height="96" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="516" y="194" text-anchor="middle" font-weight="700">阶段执行器 · InferenceContext</text><text x="516" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">ScopeId / ProjectCode / AllowedObjectCodes</text><text x="516" y="236" text-anchor="middle" font-size="11.5" fill="var(--muted)">maxNodes / maxEdges 预算 · 截断原因</text><text x="516" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">Failure(stage,reason) · 不以空结果冒充成功</text></g>
+        <g class="node primary" data-name="InferenceResult 结果"><rect x="692" y="170" width="348" height="96" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="866" y="194" text-anchor="middle" font-weight="700">InferenceResult</text><text x="866" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">Nodes / Edges / Paths / Candidates / Conclusion</text><text x="866" y="236" text-anchor="middle" font-size="11.5" fill="var(--muted)">Confidence / Eliminated / Truncated(+Reason)</text><text x="866" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">Failure / VisitedCount</text></g>
+        <line class="edge" x1="340" y1="218" x2="354" y2="218" marker-end="url(#arw)"/>
+        <line class="edge" x1="676" y1="218" x2="690" y2="218" marker-end="url(#arw)"/>
+        <!-- 算子层 -->
+        <rect x="20" y="296" width="1040" height="86" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="318" font-size="12" font-weight="700" fill="var(--muted)">算子 SPI · IOperator（8 个，C# 注册 · 数据映射/权重/阈值写在 DSL）</text>
+        <g class="node primary" data-name="seed"><rect x="40" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="92" y="354" text-anchor="middle">seed</text></g>
+        <g class="node primary" data-name="expand"><rect x="152" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="204" y="354" text-anchor="middle">expand</text></g>
+        <g class="node" data-name="filter"><rect x="264" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="316" y="354" text-anchor="middle">filter</text></g>
+        <g class="node" data-name="score"><rect x="376" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="428" y="354" text-anchor="middle">score</text></g>
+        <g class="node" data-name="prune"><rect x="488" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="540" y="354" text-anchor="middle">prune</text></g>
+        <g class="node primary" data-name="select 全局最优"><rect x="600" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="652" y="354" text-anchor="middle">select</text></g>
+        <g class="node" data-name="conclude"><rect x="712" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="764" y="354" text-anchor="middle">conclude</text></g>
+        <g class="node primary" data-name="emit"><rect x="824" y="330" width="104" height="38" rx="7" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="876" y="354" text-anchor="middle">emit</text></g>
+        <g stroke="var(--border-color)" stroke-width="1.5" fill="none" marker-end="url(#arw)">
+          <path d="M144 349 L150 349"/><path d="M256 349 L262 349"/><path d="M368 349 L374 349"/>
+          <path d="M480 349 L486 486" opacity="0"/><path d="M480 349 L486 349"/><path d="M592 349 L598 349"/><path d="M704 349 L710 710"/>
+        </g>
+        <line class="edge primary" x1="144" y1="349" x2="150" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="256" y1="349" x2="262" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="704" y1="349" x2="710" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="600" y1="349" x2="606" y2="349" marker-end="url(#arwP)"/>
+        <line class="edge primary" x1="824" y1="349" x2="830" y2="349" marker-end="url(#arwP)"/>
+        <!-- 取数 / 物化 -->
+        <rect x="20" y="398" width="510" height="96" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="420" font-size="12" font-weight="700" fill="var(--muted)">取数与权限</text>
+        <g class="node" data-name="关系边仓储 只走关系边"><rect x="40" y="432" width="220" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="150" y="452" text-anchor="middle" font-size="11.5">IInstanceRelationRepository</text><text x="150" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">按层批量取边 · 只走关系边</text></g>
+        <g class="node" data-name="权限过滤 Scope Allowed"><rect x="272" y="432" width="242" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="393" y="452" text-anchor="middle" font-size="11.5">权限过滤（与策略无关）</text><text x="393" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">ScopeId / Project / Allowed 统一执行</text></g>
+        <rect x="550" y="398" width="510" height="96" rx="12" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="566" y="420" font-size="12" font-weight="700" fill="var(--muted)">结果契约与物化</text>
+        <g class="node" data-name="shape subgraph path impacted"><rect x="566" y="432" width="220" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="676" y="452" text-anchor="middle" font-size="11.5">shape: subgraph/path/impacted</text><text x="676" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">页面/Agent 只读不物化</text></g>
+        <g class="node" data-name="物化 调用方执行器 幂等键"><rect x="798" y="432" width="246" height="46" rx="8" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="921" y="452" text-anchor="middle" font-size="11.5">物化由调用方执行器</text><text x="921" y="468" text-anchor="middle" font-size="10.5" fill="var(--muted)">字段映射 · 幂等键 ChainCode</text></g>
+        <!-- 三条策略 -->
+        <text x="36" y="528" font-size="12" font-weight="700" fill="var(--muted)">三条内置策略（项目 Inference 规则可覆盖）</text>
+        <g class="node" data-name="builtin subgraph 子图"><rect x="40" y="544" width="316" height="72" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="198" y="568" text-anchor="middle" font-weight="700" font-size="12">builtin.subgraph · 子图</text><text x="198" y="590" text-anchor="middle" font-size="10.5" fill="var(--muted)">seed → expand(双向/全部关系) → emit(subgraph)</text><text x="198" y="606" text-anchor="middle" font-size="10.5" fill="var(--muted)">数据图谱 / QueryGraph / OGA</text></g>
+        <g class="node primary" data-name="builtin root cause trace 根因溯源"><rect x="376" y="544" width="316" height="72" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="534" y="568" text-anchor="middle" font-weight="700" font-size="12">builtin.root_cause_trace · 根因溯源</text><text x="534" y="590" text-anchor="middle" font-size="10.5" fill="var(--muted)">expand(入向因果) → score → prune(0.3) → select(全局最优)</text><text x="534" y="606" text-anchor="middle" font-size="10.5" fill="var(--muted)">→ conclude → emit(path) · 根因 API / 执行器</text></g>
+        <g class="node" data-name="builtin impact propagation 影响传导"><rect x="712" y="544" width="316" height="72" rx="9" fill="var(--card-bg)" stroke="var(--border-color)"/><text x="870" y="568" text-anchor="middle" font-weight="700" font-size="12">builtin.impact_propagation · 影响传导</text><text x="870" y="590" text-anchor="middle" font-size="10.5" fill="var(--muted)">expand(出向/影响类白名单, 深度 3) → filter</text><text x="870" y="606" text-anchor="middle" font-size="10.5" fill="var(--muted)">→ emit(impacted) · AnalyzeImpact</text></g>
+        <!-- 应用示例 -->
+        <rect x="20" y="636" width="1040" height="66" rx="10" fill="var(--group-bg)" stroke="var(--border-color)" stroke-dasharray="6 4"/>
+        <text x="36" y="658" font-size="12" font-weight="700" fill="var(--muted)">应用示例 · 通达惠锌耗归因 tdh_zinc_attribution</text>
+        <text x="36" y="680" font-size="11.5" fill="var(--muted)">seed(计划工单) → expand(全图) → emit(subgraph) · 不打分不出置信度 · 实机 种子 5 → 节点 372 / 边 632</text>
+        <text x="36" y="696" font-size="11.5" fill="var(--highlight-color)">纪律：有关联 ≠ 有因果；截断明示「不完整」，不得由相连推出因果或新算数字</text>
+      </g>
+    </svg>

@@ -68,13 +68,19 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://aibasedplay.com/docs/cjo/architecture.html</loc>
+        <loc>https://aibasedplay.com/docs/cjo/trigger-execution.html</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/inference.html</loc>
         <lastmod>2026-12-17</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://aibasedplay.com/docs/cjo/runtime.html</loc>
+        <loc>https://aibasedplay.com/docs/cjo/architecture.html</loc>
         <lastmod>2026-12-17</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -93,13 +99,7 @@
     </url>
     <url>
         <loc>https://aibasedplay.com/docs/cjo/integration.html</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://aibasedplay.com/docs/cjo/boundary.html</loc>
-        <lastmod>2026-12-17</lastmod>
+        <lastmod>2026-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -108,5 +108,147 @@
         <lastmod>2026-12-17</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/api/index.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/api/config.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/faq.html</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/troubleshooting.html</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/changelog.html</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-model.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-integration.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-completion.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-simulation.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-proposal.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-deploy.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m0.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m1.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m15.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m2.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m3.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m4.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m5.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m55.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m6.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m7.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-m8.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-connector.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-inbound.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-external-api.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-reality.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-kpi.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-seedpack.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/guide-acceptance.html</loc>
+        <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://aibasedplay.com/docs/cjo/action-executor.html</loc>
+        <lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
     </url>
 </urlset>

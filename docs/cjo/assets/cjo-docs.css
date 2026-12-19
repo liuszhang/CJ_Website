@@ -248,6 +248,36 @@ code { font-family: var(--mono); font-size: .88em; }
 .d-figure { margin: 24px 0 28px; padding: 18px 12px 12px; background: var(--bg-subtle); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
 .d-figure svg { display: block; width: 100%; height: auto; min-width: 620px; }
 .d-figure-cap { margin-top: 10px; padding: 0 10px 4px; font-size: 12px; line-height: 1.6; color: var(--fg-faint); text-align: center; }
+/* 实机操作截图（JPEG，宽度自适应，限制最大高度） */
+.d-shot { text-align: center; }
+.d-shot img { display: block; width: 100%; height: auto; max-width: 1200px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-elevated); }
+
+/* 交互式架构图：直接内联在正文，变量作用域限定，共用文档站明暗主题 */
+.d-ix { --card-bg: var(--bg-elevated); --text-color: var(--fg); --muted: var(--fg-muted);
+        --accent-color: var(--accent); --border-color: var(--line-strong);
+        --highlight-color: var(--gold-ink); --path-color: #0f766e; --group-bg: var(--accent-soft);
+        margin: 18px 0 26px; font-family: var(--font); }
+html[data-theme="dark"] .d-ix { --path-color: #2dd4bf; }
+.d-ix-toolbar { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; flex-wrap: wrap; }
+.d-ix-toolbar input[type=text] { padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color);
+  background: var(--card-bg); color: var(--text-color); min-width: 220px; font-size: 13px; }
+.d-ix-toolbar button { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-color);
+  background: var(--card-bg); color: var(--text-color); cursor: pointer; font-weight: 600; font-size: 12.5px; }
+.d-ix-toolbar button:hover { border-color: var(--accent-color); color: var(--accent-color); }
+.d-ix-toolbar button.on { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+.d-ix-canvas { border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg); padding: 20px; overflow: auto; }
+.d-ix-legend { display: flex; gap: 18px; margin-bottom: 14px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.d-ix-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
+.d-ix-canvas > svg { display: block; width: 100%; height: auto; min-width: 620px; }
+.d-ix svg text { font-family: inherit; }
+.d-ix .node rect { transition: all .2s ease; cursor: pointer; }
+.d-ix .node:hover rect { stroke-width: 2.5; }
+.d-ix .node.highlighted rect { stroke: var(--highlight-color) !important; stroke-width: 3 !important;
+  filter: drop-shadow(0 0 8px var(--highlight-color)); }
+.d-ix .node.primary rect { stroke: var(--path-color); }
+.d-ix .edge { stroke: var(--border-color); stroke-width: 1.5; fill: none; }
+.d-ix .edge.primary { stroke: var(--path-color); stroke-width: 2.4; }
+.d-ix-hint { color: var(--muted); font-size: 11.5px; margin-top: 12px; }
 
 .d-code {
   position: relative; background: var(--code-bg); color: var(--code-fg);
@@ -315,6 +345,29 @@ html[data-theme="dark"] .d-callout.warn { --callout-ink: #e8c46a; }
 .d-card-more { margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: 5px; }
 .d-card-more .icon { width: 13px; height: 13px; }
 
+/* FAQ 手风琴 */
+.d-faq { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-elevated); overflow: hidden; }
+.d-faq > summary {
+  position: relative; list-style: none; cursor: pointer; padding: 13px 18px 13px 42px;
+  font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.55;
+}
+.d-faq > summary::-webkit-details-marker { display: none; }
+.d-faq > summary::before {
+  content: ''; position: absolute; left: 17px; top: 19px; width: 7px; height: 7px;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg); transition: transform .18s ease;
+}
+.d-faq[open] > summary::before { transform: rotate(45deg); }
+.d-faq > summary:hover { background: var(--bg-subtle); }
+.d-faq-a {
+  padding: 2px 18px 16px 42px; font-size: 13.5px; color: var(--fg-muted); line-height: 1.75;
+  border-top: 1px solid var(--line);
+}
+.d-faq-a p { margin: 10px 0 0; }
+.d-faq-a a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+.d-faq-a a:hover { border-bottom-color: var(--accent); }
+.d-faq-a code { background: var(--code-bg); color: var(--code-fg); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
 /* 步骤流 */
 .d-steps { counter-reset: step; margin: 22px 0 28px; border-left: 2px solid var(--line); padding-left: 0; list-style: none; }
 .d-step { position: relative; padding: 0 0 22px 38px; }
@@ -328,6 +381,7 @@ html[data-theme="dark"] .d-callout.warn { --callout-ink: #e8c46a; }
 }
 .d-step b { display: block; color: var(--fg); font-size: 14.5px; margin-bottom: 4px; }
 .d-step p { margin: 0; font-size: 13.5px; color: var(--fg-muted); }
+.d-step-res { display: block; margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--accent); color: var(--fg); font-size: 12.5px; }
 
 /* 术语标签 chip */
 .d-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }

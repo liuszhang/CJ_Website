@@ -276,3 +276,12 @@ DOCS / CJOntology
 - **内容**：concepts 3 章→4 章，新增 h2#inference + 5 个 h3 子节（管辖边界 / 算子+策略 DSL / 三条内置策略 / 承载触发与结果契约 / 应用示例锌耗归因），6 表 3 callout；lead 补「推理」、meta 5→7 分钟、术语表补 3 条。TOC 首次引入三级（lvl-3，CSS 已支持、connectors 有先例）。
 - **改造点**：`gen_cjo_docs_part1.py` 定义 `INFERENCE_SECTION`（字面串+helper 拼接、独立常量不碰原 % 参数元组），concepts_body 第二段加一个 %s 占位并在参数元组第二位插入该常量，concepts_toc 扩为 9 项（4×lvl2 + 5×lvl3）。NAV / sitemap 未变（concepts 早已正式且 URL 未动）。
 - **状态**：已发布上线（17:55），仅重传 concepts.html 1 文件，md5 OK，备份 `.bak-inference-20261217175527`；CSS/JS 未改、版本号 `20261217f`。真实域名 200/27223B、推理章在、4 h2/5 h3、TOC 4 lvl2 + 5 lvl3、关键口径全命中、既有页回归正常；线上 CDP 6 表/3 callout、三级锚点跳转正常、表格文字色随主题 `rgb(27,36,52)`→`rgb(231,237,247)`、0 溢出/0 错误。
+- **后续调整（18:03）**：用户反馈「没看到新章节」（其实打开的是文档中心首页、且推理章在页内非侧栏项）后，要求改为侧栏独立项并多用图——推理引擎已从 concepts 抽出为独立正式页 `inference.html`，concepts 保留摘要 + 卡片链接；详见 §15。
+
+## 15. 推理引擎独立页 + 安装 Archify（18:03）
+
+- 用户两项要求：①「推理引擎」侧栏独立成项；②安装 archify 技能、页面多用架构图 / 流程图。
+- **技能**：安装 `archify-visualizer`（Archify 交互式架构图生成器，基于开源 Archify Agent Skill 规范）。其方法论：提取节点 / 分组边界 / 链路 / 主路径 / 分支 → 选图型（architecture / workflow / sequence / data-flow / lifecycle）→ 生成无外部 CDN 依赖的交互式单文件 HTML（节点搜索 / 主题切换 / 主链路高亮 / 导出 PNG·SVG）。装后当前会话未自动加载，直接读 `~/.workbuddy/skills/archify-visualizer/SKILL.md` 用地方法论即可。
+- **页面**：新建独立正式页 `inference.html`（8 h2 / 8 TOC / 3 表 / 3 callout / 4 卡片），含 **3 张按 archify 方法论设计的内嵌 SVG 图**（整体架构分层图 / 8 算子阶段管道流程图 / 三条内置策略分叉图），沿用文档站 CSS 变量自动跟随明暗主题、零外链；另产出 **1 份 Archify 交互式 HTML 图** `assets/inference-archify.html`（24 节点 / 8 边，可搜索 / 切主题 / 高亮主链路 / 导出），页面卡片链接。concepts 页的推理章缩为 1 段摘要 + 卡片，避免重复。
+- **改造点**：`cjo_docs_common.py` NAV 在「核心概念」板块 metamodel 后加 `("inference.html","推理引擎",False)`；`gen_cjo_docs_part1.py` 的 `INFERENCE_SECTION` 缩为摘要 + card、concepts_toc 回退为 4 项；新建 `gen_cjo_docs_part5.py`（import part1 helper）生成 inference.html（prev 元模型、next 执行链）；sitemap 补 inference（18→19 条）。CSS/JS 未改、版本号仍 `20261217f`。
+- **状态**：已发布上线（18:03），`D:/tmp/deploy-inference-page.py` 传 28 文件（26 HTML + 交互图 + sitemap），md5 28/28 OK，备份 `.bak-inference-page-20261217180359`。真实域名 inference 200/40888B、8 h2/3 SVG 图、交互图 200/20404B、sitemap 19 条含 inference、既有页回归正常；线上 CDP——侧栏独立项「推理引擎」flag=False（无规划中角标）、3 图 725px 渲染、SVG 文字随主题 `rgb(91,104,121)`→`rgb(163,176,196)`、pager 正确；交互图 24 节点/8 边、搜索高亮 4、主链路高亮、主题切换、0 溢出 0 错误。

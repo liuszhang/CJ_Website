@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="动作与执行器 — CJOntology 核心概念：动作声明与执行器实现的关系、三类执行器与平台内置清单。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aibasedplay.com/docs/cjo/action-executor.html">
+<title>动作与执行器 | 寸金AI原生自进化动态本体（CJOntology）文档</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cjo-docs.css?v=20261219b">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="d-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="d-i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+  <symbol id="d-i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="d-i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="d-i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="d-i-flow" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M7 12h2.5M14.5 12H17M12 8V5.5M12 16v2.5"/></symbol>
+  <symbol id="d-i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="d-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></symbol>
+  <symbol id="d-i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="d-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="d-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="d-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="d-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="d-i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="d-i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="d-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="d-i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="d-i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="d-i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="d-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="d-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></symbol>
+  <symbol id="d-i-tag" viewBox="0 0 24 24"><path d="M20 13.5 12.5 21 3 11.5V3h8.5z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="d-i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="d-i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="d-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5M12 17h.01"/></symbol>
+  <symbol id="d-i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="d-i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+</svg>
+<header class="d-topbar"><div class="d-topbar-inner">
+  <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
+  <a href="index.html" class="d-brand" aria-label="寸金AI原生自进化动态本体（CJOntology）文档首页">
+    <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
+  </a>
+  <span class="d-brand-doc">DOCS / 寸金AI原生自进化动态本体（CJOntology）</span>
+  <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
+    <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
+  </button>
+  <div class="d-top-actions">
+    <button class="d-icon-btn" id="themeBtn" onclick="docsToggleTheme()" aria-label="切换主题"></button>
+    <a class="d-back" href="../../products/cjo.html"><svg class="icon"><use href="#d-i-ext"/></svg>产品页</a>
+  </div>
+</div></header>
+<div class="d-backdrop" id="backdrop"></div>
+<div class="d-shell">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s0" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-model.html" href="guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>建模总览</span></a><a class="d-nav-item" data-page="guide-m0.html" href="guide-m0.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M0 · 基础数据</span></a><a class="d-nav-item" data-page="guide-m1.html" href="guide-m1.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1 · 对象模型</span></a><a class="d-nav-item" data-page="guide-m15.html" href="guide-m15.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1.5 · 关系模型</span></a><a class="d-nav-item" data-page="guide-m2.html" href="guide-m2.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 · 行为模型</span></a><a class="d-nav-item" data-page="guide-m3.html" href="guide-m3.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M3 · 规则模型</span></a><a class="d-nav-item" data-page="guide-m4.html" href="guide-m4.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M4 · 场景模型</span></a><a class="d-nav-item" data-page="guide-m5.html" href="guide-m5.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5 · 主体模型</span></a><a class="d-nav-item" data-page="guide-m55.html" href="guide-m55.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5.5 · 接口模型</span></a><a class="d-nav-item" data-page="guide-m6.html" href="guide-m6.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M6 · 异常补偿</span></a><a class="d-nav-item" data-page="guide-m7.html" href="guide-m7.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M7 · 质量约束</span></a><a class="d-nav-item" data-page="guide-m8.html" href="guide-m8.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M8 · 看板呈现</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-integration.html" href="guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入总览</span></a><a class="d-nav-item" data-page="guide-connector.html" href="guide-connector.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置数据连接器</span></a><a class="d-nav-item" data-page="guide-inbound.html" href="guide-inbound.html"><svg class="icon"><use href="#d-i-file"/></svg><span>入站配置与连接测试</span></a><a class="d-nav-item" data-page="guide-external-api.html" href="guide-external-api.html"><svg class="icon"><use href="#d-i-file"/></svg><span>调用对外数据接口</span></a><a class="d-nav-item" data-page="guide-completion.html" href="guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-simulation.html" href="guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>仿真验证总览</span></a><a class="d-nav-item" data-page="guide-reality.html" href="guide-reality.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现实状态与起跳推演</span></a><a class="d-nav-item" data-page="guide-kpi.html" href="guide-kpi.html"><svg class="icon"><use href="#d-i-file"/></svg><span>指标定义与阈值</span></a><a class="d-nav-item" data-page="guide-proposal.html" href="guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-deploy.html" href="guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>离线部署总览</span></a><a class="d-nav-item" data-page="guide-seedpack.html" href="guide-seedpack.html"><svg class="icon"><use href="#d-i-file"/></svg><span>制作本体数据包</span></a><a class="d-nav-item" data-page="guide-acceptance.html" href="guide-acceptance.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现场验收清单</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="metamodel.html" href="metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>本体维度M0-M8</span></a><a class="d-nav-item" data-page="trigger-execution.html" href="trigger-execution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>规格触发与执行</span></a><a class="d-nav-item" data-page="action-executor.html" href="action-executor.html"><svg class="icon"><use href="#d-i-file"/></svg><span>动作与执行器</span></a><a class="d-nav-item" data-page="inference.html" href="inference.html"><svg class="icon"><use href="#d-i-file"/></svg><span>推理引擎</span></a><a class="d-nav-item" data-page="architecture.html" href="architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="scopes.html" href="scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="integration.html" href="integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界与集成部署</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="api/index.html" href="api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span></a><a class="d-nav-item" data-page="api/config.html" href="api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="faq.html" href="faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span></a><a class="d-nav-item" data-page="troubleshooting.html" href="troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span></a><a class="d-nav-item" data-page="changelog.html" href="changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
+<div class="d-crumb"><a href="index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">核心概念</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>动作与执行器</b></div>
+<div class="d-eyebrow">ACTION &amp; EXECUTOR · 核心概念</div>
+<h1>动作与执行器</h1>
+<p class="d-lead">动作是本体里「允许做什么」的声明，执行器是运行期「怎么把它做出来」的实现。两者一对一绑定：调用方只看见动作的参数，执行器只负责把参数变成结果——这是 CJOntology 把「建模」与「执行」解耦的核心机制。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-flow"/></svg> 一条关系 + 三类执行器 + 33 条内置</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 10 分钟</span></div>
+
+<h2 id="relation">一句话关系：动作声明，执行器实现</h2>
+<p>M2 的<strong>动作</strong>（<code>M2ActionDetailDto</code>）是一份建模声明：它定义名字、所属对象、入参 / 出参、前置断言，以及一个必填的 <code>ExecutorType</code>。<strong>执行器</strong>（实现 <code>IM2ActionExecutor</code>）是运行期真正干活的实现：按 <code>Supports</code> 注册、按 <code>InputSchema</code> 声明入参契约、按 <code>ExecuteAsync</code> 执行并返回 <code>M2ActionResult</code>。</p>
+<p>两者的绑定关系是<strong>严格一对一</strong>：一个动作恰好绑定一个执行器，值就是已注册执行器的 <code>Supports</code> 字面量。注册表按这个键解析，<strong>未注册则显式失败，不猜、不降级</strong>。调用方（M4 场景节点 / M3 规则 / HTTP / Agent / 看板按钮 / M6 Saga）只看见动作参数，看不到也改不了执行器类型。</p>
+<div class="d-figure">
+<svg viewBox="0 0 760 400" role="img" aria-label="动作与执行器关系图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="aeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/></marker>
+  </defs>
+  <g font-size="12" fill="var(--fg)" style="font-family:var(--font)">
+    <rect x="16" y="14" width="300" height="150" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="30" y="34" font-size="11" font-weight="700" fill="var(--accent)">动作 · M2（声明「做什么」）</text>
+    <text x="30" y="56" font-size="10.5" fill="var(--fg-muted)">M2ActionDetailDto</text>
+    <text x="30" y="78" font-size="10.5">· Code / Name / ModelId</text>
+    <text x="30" y="98" font-size="10.5">· InputParams / OutputParams</text>
+    <text x="30" y="118" font-size="10.5" font-weight="700">· ExecutorType → 指向唯一执行器</text>
+    <text x="30" y="138" font-size="10.5">· ExecutorKind / RunnableOutsideScene</text>
+    <text x="30" y="156" font-size="10.5">· GuardGroups 前置断言</text>
+
+    <rect x="444" y="14" width="300" height="150" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="458" y="34" font-size="11" font-weight="700" fill="var(--fg-muted)">执行器（实现「怎么做」）</text>
+    <text x="458" y="56" font-size="10.5" fill="var(--fg-muted)">IM2ActionExecutor</text>
+    <text x="458" y="78" font-size="10.5">· Supports = 注册键（全局唯一）</text>
+    <text x="458" y="98" font-size="10.5">· InputSchema = 入参契约</text>
+    <text x="458" y="118" font-size="10.5">· FieldPolicy = 业务字段策略</text>
+    <text x="458" y="138" font-size="10.5">· ExecuteAsync(action, inputs, ct)</text>
+    <text x="458" y="156" font-size="10.5">→ M2ActionResult(Ok/Outputs/Error)</text>
+
+    <path d="M316 88 L442 88" stroke="var(--line-strong)" stroke-width="1.8" fill="none" marker-end="url(#aeArrow)"/>
+    <text x="380" y="78" text-anchor="middle" font-size="10" fill="var(--accent)">按 ExecutorType 解析</text>
+    <path d="M442 118 L316 118" stroke="var(--line-strong)" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#aeArrow)"/>
+    <text x="380" y="136" text-anchor="middle" font-size="9.5" fill="var(--fg-muted)">契约反向约束</text>
+
+    <rect x="16" y="196" width="728" height="86" rx="10" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="30" y="216" font-size="11" font-weight="700" fill="var(--fg-muted)">调用方 · 只看见动作参数，看不见执行器</text>
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="30" y="228" width="106" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="83" y="250">M4 场景节点</text>
+      <rect x="146" y="228" width="106" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="199" y="250">M3 规则派发</text>
+      <rect x="262" y="228" width="106" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="315" y="250">HTTP 回环</text>
+      <rect x="378" y="228" width="106" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="431" y="250">Agent 工具</text>
+      <rect x="494" y="228" width="106" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="547" y="250">看板按钮</text>
+      <rect x="610" y="228" width="120" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--line-strong)"/><text x="670" y="250">M6 Saga 步骤</text>
+    </g>
+    <path d="M380 196 L380 170" stroke="var(--line-strong)" stroke-width="1.6" fill="none" marker-end="url(#aeArrow)"/>
+    <path d="M380 164 L380 196" stroke="var(--line-strong)" stroke-width="1.6" fill="none" marker-end="url(#aeArrow)"/>
+
+    <rect x="16" y="306" width="728" height="78" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="30" y="326" font-size="11" font-weight="700" fill="var(--accent)">唯一执行管道 · ActionExecutionService</text>
+    <text x="380" y="348" font-size="10.5" text-anchor="middle">默认值补位 → 键归一 → 变量展开 → 必填 → 前置断言 → 业务守卫 → 脱场景许可 → 唯一执行器分派</text>
+    <text x="380" y="370" font-size="10" text-anchor="middle" fill="var(--fg-muted)">四条链路不得自行增减；调用方只负责装配上下文，动作级逻辑一律走这里</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 1 · 动作与执行器的分工：动作是建模声明，执行器是运行实现，通过 ExecutorType 一对一绑定；执行器的 InputSchema 反向约束动作该声明哪些参数。所有调用方经统一执行管道进入。</div>
+</div>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>契约是双向约束</b><p>执行器通过 <code>InputSchema</code> 声明「我按哪些键读」，动作通过 <code>InputParams</code> 提供「这次调用给什么值」。键名是执行器的实现事实，由执行器自己声明、平台动作 spec 派生，<strong>不集中维护一张会漂移的表</strong>。执行器真拿不到的必填项，保存动作时就被拒绝——避免过去「动作声明 code/status、执行器读 InstanceCode/DataStatus」必然失败却无提示的坑。</p></div></div>
+
+<h2 id="contract">统一契约：IM2ActionExecutor</h2>
+<p>所有执行器实现同一个接口，注册表由依赖注入收集全部实例，按 <code>Supports</code> 建映射：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>成员</th><th>含义</th><th>约束</th></tr></thead><tbody><tr><td><code>Supports</code></td><td>执行器类型注册键，全局唯一；动作的 ExecutorType 指向它</td><td>必填，注册表按此解析</td></tr><tr><td><code>DisplayName</code></td><td>界面显示名（执行器下拉、动作列表标签），默认取 Supports</td><td>可覆盖</td></tr><tr><td><code>InputSchema</code></td><td>入参契约：每个键的名字 / 类型 / 必填 / 默认值 / 候选来源</td><td><code>null</code> = 未声明 = 不可用（保存拒绝、启动告警）；空数组 = 已声明且无需入参</td></tr><tr><td><code>FieldPolicy</code></td><td>业务字段策略：<code>None</code> 只改状态/算一次；<code>DeclaredParams</code> 把未占控制面的动作参数并入写入</td><td>默认 None</td></tr><tr><td><code>ExecuteAsync</code></td><td>执行一次动作，返回 <code>M2ActionResult(Ok, Outputs, Error)</code></td><td>失败要显式返回 Error，Warnings 走成功路径留痕</td></tr></tbody></table></div>
+<p>入参声明 <code>ExecutorInputField</code> 还带两个来源开关：<code>ExecutorInputSource.Param</code>（值由每次调用的动作参数提供）与 <code>Const</code>（建模时定死，调用方看不到也改不了）；候选来源 <code>CandidateSource</code> 决定下拉从哪来（静态值 / 对象 / 接口 / 状态），<code>AllowApiParamBinding</code> 声明该接口参数是否允许逐项绑定——默认 false，避免「配了绑定却无人读取」的静默丢配置。</p>
+
+<h2 id="pipeline">唯一执行管道：一次动作怎么跑完</h2>
+<p>所有调用方都汇入同一个 <code>ActionExecutionService</code>。管道顺序写死，四条链路不得自行增减：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>步骤</th><th>做什么</th><th>失败行为</th></tr></thead><tbody><tr><td>1 · 默认值补位</td><td>调用方没给的入参才补，null 默认值不补</td><td>—</td></tr><tr><td>2 · 键名归一</td><td>大小写不敏感匹配到声明名；声明外键原样保留</td><td>—</td></tr><tr><td>3 · 上下文变量展开</td><td>展开 {{变量}}；未知变量 / 无值即整次失败</td><td>绝不把 {{foo}} 写进数据</td></tr><tr><td>4 · 必填检查</td><td>空串、空数组都算没给</td><td>一次性列出所有缺失必填</td></tr><tr><td>5 · 前置断言</td><td>按 GuardGroups 求值：组间 OR、组内 AND，读实例当前值</td><td>拒绝并返回原因</td></tr><tr><td>6 · 业务守卫</td><td>域注册的 IActionGuard；零注册零影响</td><td>拒绝并返回原因</td></tr><tr><td>7 · 脱场景许可</td><td>按动作级 <code>ActionExecutability</code> 判定能否脱离场景执行</td><td>不可脱离场景的仅允许 Scene 链路</td></tr><tr><td>8 · 唯一执行器分派</td><td>按 ExecutorType 解析唯一执行器，交出 inputs</td><td>执行器未注册 / 未声明契约即失败</td></tr></tbody></table></div>
+<p>执行前还有一道 <code>ExecutorInputBinder</code>：按执行器 <code>InputSchema</code> 把入参<strong>裁剪</strong>成「契约声明的键 + <code>__</code> 系统键 + 业务字段（按 FieldPolicy）」。执行器拿到 inputs 后可以放心按名直读——拿不到就是契约或绑定配错，不需要自己兜底。</p>
+
+<h2 id="kinds">三类执行器：Platform / Code / Algorithm</h2>
+<p>执行器类型被提升为一个<strong>独立维度</strong> <code>M2ExecutorKind</code>，而不是「多注册一种执行器」。原因是代码执行器的入参契约是<strong>动作级动态</strong>的（等于动作自己的 InputParams），而平台执行器的 <code>InputSchema</code> 是执行器级静态属性——靠多加一种类型根本表达不了，必须先把这层区分出来。</p>
+<div class="d-figure">
+<svg viewBox="0 0 760 330" role="img" aria-label="三类执行器分叉图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="akArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/></marker>
+  </defs>
+  <g font-size="12" fill="var(--fg)" style="font-family:var(--font)">
+    <rect x="270" y="14" width="220" height="46" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="380" y="43" text-anchor="middle" font-weight="700">M2ExecutorKind（执行器类型维度）</text>
+
+    <path d="M380 60 L130 96 M380 60 L380 96 M380 60 L630 96" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#akArrow)"/>
+
+    <rect x="16" y="98" width="228" height="212" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="30" y="118" font-weight="700" fill="var(--accent)">Platform = 0（缺省）</text>
+    <text x="30" y="140" font-size="10.5">平台预置，编译期注册</text>
+    <text x="30" y="160" font-size="10.5">ExecutorType 指向 Supports</text>
+    <text x="30" y="184" font-size="10.5" fill="var(--fg-muted)">· 33 条平台内置动作</text>
+    <text x="30" y="202" font-size="10.5" fill="var(--fg-muted)">· 领域项目执行器</text>
+    <text x="30" y="220" font-size="10.5" fill="var(--fg-muted)">· Agent / 场景执行器</text>
+    <text x="30" y="248" font-size="10.5">入参契约 = 静态属性</text>
+    <text x="30" y="268" font-size="10.5">（执行器级 InputSchema）</text>
+    <text x="30" y="294" font-size="10" fill="var(--fg-muted)">null 缺省 ⇒ 零迁移</text>
+
+    <rect x="266" y="98" width="228" height="212" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="280" y="118" font-weight="700" fill="var(--accent)">Code = 1</text>
+    <text x="280" y="140" font-size="10.5">客户写代码，常驻外进程</text>
+    <text x="280" y="160" font-size="10.5">ExecutorType = RunExternalProgram</text>
+    <text x="280" y="184" font-size="10.5" fill="var(--fg-muted)">· inline 在线编辑单文件</text>
+    <text x="280" y="202" font-size="10.5" fill="var(--fg-muted)">· package 上传程序包</text>
+    <text x="280" y="226" font-size="10.5">JSON-RPC 握手 + invoke</text>
+    <text x="280" y="246" font-size="10.5">默认超时 30s（可配）</text>
+    <text x="280" y="270" font-size="10.5">入参契约 = 动作级动态</text>
+    <text x="280" y="294" font-size="10" fill="var(--fg-muted)">协议版本 1</text>
+
+    <rect x="516" y="98" width="228" height="212" rx="10" fill="var(--bg-subtle)" stroke="var(--line-strong)"/>
+    <text x="530" y="118" font-weight="700" fill="var(--accent)">Algorithm = 2</text>
+    <text x="530" y="140" font-size="10.5">外部算法，黑盒协议</text>
+    <text x="530" y="160" font-size="10.5">ExecutorType = RunExternalAlgorithm</text>
+    <text x="530" y="184" font-size="10.5" fill="var(--fg-muted)">· 上传程序 input.json/output.json</text>
+    <text x="530" y="202" font-size="10.5" fill="var(--fg-muted)">· 一次 M5.5 接口调用</text>
+    <text x="530" y="226" font-size="10.5">接不了协议的程序也能跑</text>
+    <text x="530" y="250" font-size="10.5">与 Code 的区别 = 协议</text>
+    <text x="530" y="274" font-size="10.5">非「多一种执行器类型」</text>
+    <text x="530" y="298" font-size="10" fill="var(--fg-muted)">2026-12-06 增补</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 2 · 三类执行器：独立成「维度」而非多一种类型，因为代码执行器的入参契约是动作级动态的，执行器级静态 InputSchema 表达不了。缺省 Platform 是硬要求，保证存量零迁移。</div>
+</div>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>维度</th><th>ExecutorType</th><th>运行形态</th><th>入参契约</th></tr></thead><tbody><tr><td><code>Platform = 0</code>（缺省）</td><td>指向已注册 Supports</td><td>平台预置 / 项目自建 / 领域执行器，进程内执行</td><td>执行器级静态 InputSchema</td></tr><tr><td><code>Code = 1</code></td><td>恒为 <code>RunExternalProgram</code></td><td>客户写代码，常驻外进程，JSON-RPC 握手 + invoke</td><td>动作级动态（动作 InputParams）</td></tr><tr><td><code>Algorithm = 2</code></td><td>恒为 <code>RunExternalAlgorithm</code></td><td>黑盒程序（input.json / output.json）或一次 M5.5 接口调用</td><td>按算法规格 / 接口入参</td></tr></tbody></table></div>
+<p><strong>缺省 Platform 是硬要求</strong>：存量 42 个执行器、数百个动作、旧导入包都没有这个字段，反序列化必须落到 Platform 才能零迁移。<code>ExecutorKind</code> 在保存载荷里<strong>可空且 null 有语义</strong>——null 表示「本次没带这个字段」，服务端保留现有值；若非空枚举误把代码动作打回 Platform，会被「执行器未声明入参契约」拒绝。</p>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>代码执行器 vs 外部算法</b><p>两者的区别<strong>不在「是不是我方代码」，而在协议</strong>：代码执行器要求常驻 + JSON-RPC 握手（在线 inline 编辑或上传 package，默认超时 30s 可在系统配置覆盖，协议版本 1）；外部算法是黑盒程序或一次 M5.5 接口调用，接不了协议的程序也能直接跑。不要把外部算法理解成「代码执行器的一种」。</p></div></div>
+
+<h2 id="catalog">平台内置执行器清单（33 条）</h2>
+<p>下表是 <code>PlatformActionCatalog</code> 的平台内置动作——它们运行期<strong>不读所属对象</strong>（两端 / 目标由入参给出），零配置即可在画布上使用，清单随平台升级、不落任何库。Code 固定 <code>sys_&lt;type下划线&gt;</code> 前缀；Id 由 <code>Platform.Action.&lt;code&gt;</code> 确定性派生，跨安装 / 跨版本稳定，可被 M4 节点与 M6 Saga 步骤直接引用。</p>
+<div class="d-callout note"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>「平台动作」不等于「全部执行器」</b><p>本节列的是<strong>平台内置动作目录（33 条）</strong>。此外还有领域项目自建执行器（如通达惠工商四件套、卫星健康评估等，按「领域专用不进平台目录」的判据退回项目动作）、Agent 工具执行器、以及上文的 Code / Algorithm 两类。操作类型下拉以「服务端执行器注册表实测 ∪ 兜底清单」为准：登记表里没有的死类型会被移除，避免出现「选了必报执行器不存在」。</p></div></div>
+<h3 id="cat-instancelifecycle">实例生命周期 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（6 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>创建实例</b><br><code>sys_create_instance</code></td><td>纯创建：先按 MatchMode 匹配已有实例 —— 命中即不建、不写任何字段，只回传业务码；未命中即创建。MatchMode 四选一（必填、无缺省）：ByCode 按业务码（显式码，或四级链：M1 业务码字段 → RawData 兜底键 → 平台派生码）；Ladder 按 MatchFields 逐级归一化比对（某一级全等即复用）；All 联合自然键（所有非空键同时相等，且先按显式业务码命中一次）；Recall 先召回候选、再按保守阈值（top1≥0.95 且领先 0.10）裁定。Ladder/All 的匹配键归一化后全空 ⇒ outcome=Skipped、不建任何实例（由画布空值网关分流）。命中已软删除的同码行 ⇒ 节点失败，并提示去「数据实例 → 已删除」恢复或永久删除后重跑（绝不静默当成功）。⚠ 命中后不改任何字段：要补空 / 追加 / 覆盖时效字段的链路，请在其后接「更新实例」节点。</td></tr><tr><td><b>更新实例</b><br><code>sys_update_instance</code></td><td>按定位键（InstanceCode + TypeCode）打补丁更新一个已存在实例：定位键与 PublishChange 之外的入参逐项合并进实例数据。⚠ 2026-10-02《全平台实例引用统一按业务码方案》枝0/枝4：定位只认业务码（实例 Id 入参已下线）。⚠ 变更通知默认抑制（防场景自递归）—— 要让下游 M3 动作规则看见阶段推进，必须显式声明 PublishChange=true。</td></tr><tr><td><b>删除实例</b><br><code>sys_delete_instance</code></td><td>按定位键（TypeCode + InstanceCode）删除一个已存在实例；定位只认业务码（实例 Id 定位已于 2026-10-02 下线）。⚠ 不可逆：实例从数据实例表移除。若业务上只是「不通过要留证据」，请改用「更新实例」写业务态字段，而不是删行。</td></tr><tr><td><b>变更审核态</b><br><code>sys_change_data_status</code></td><td>按定位键（TypeCode + InstanceCode）把一条实例的审核态（DataStatus）改成目标值：Pending（待审核）/ Approved（审核通过）/ Rejected（审核不通过）/ Summarized（已归纳）。入参接受英文枚举名、0–3 数字或中文别名（未审核/已审核/审核不通过/已归纳）。⚠ 只动审核态，业务字段原样保留；变更通知缺省抑制（要下游看见请显式 PublishChange=true）。</td></tr><tr><td><b>变更对象状态</b><br><code>sys_change_object_status</code></td><td>按定位键（TypeCode + InstanceCode）把实例的业务状态列改到目标状态：状态列由 M1 的 IsStateField 判定，合法跃迁由 M1 生命周期（NextStates）校验 —— 当前态不在状态表 / 目标态不可达 / 对象没有状态机，一律显式失败，绝不猜一个状态写进去。⚠ 只改状态一个字段，其余 RawData 原样保留；变更链由落库层自动追加。</td></tr><tr><td><b>合并实例</b><br><code>sys_merge_instances</code></td><td>把一条实例（被并）并入另一条（主）：主实例保留 → 被并实例的值按 FieldPolicy 并入（逐字段 FieldRules 可声明 sum/min/max/concat） → 全平台指向被并实例的引用改指主实例（M1 对象引用字段 + ReferenceFields 声明的字符串外键 + 关系边） → 被并实例按 DeletePolicy 归档（缺省软删，可在「数据实例 → 已删除」恢复）。⚠ 不可逆（软删可恢复，但引用回搬需用撤销）；正式执行前必须先用 DryRun=true 预览。⚠ 平台不判断“这两条是不是同一物” —— KeepCode/DropCodes 由调用方给定。</td></tr></tbody></table></div>
+<h3 id="cat-instanceensureandquery">取数与查重 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（1 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>取数</b><br><code>sys_query_instances</code></td><td>按「数据源档 + 主体 + 窗口 + 过滤」取行集；Mode=stats 时再折叠成标量/分组行。显式传结构化 Filter（+FieldTypes）时走通用业务字段 SQL 下推（不支持自动回退内存），批量数据查询不再整类读；出参恒定为 8 个键（`Rows`/`Row`/`Count`/`codes`/`firstCode`/`WindowCount`/`MatchedCount`/`Warnings`），折叠结果也是行集（`{key,value,text,count,values}`，多指标别名同时摊平到行顶层）。数据源三档：`instance`（缺省，M1 数据实例）/ `series`（遥测时序采样，窗口单位是分钟） / `measure`（M7 测量结果）。主体：instance=对象类型码（`TypeCode`）、series=参数码、measure=指标码（`Subject`）。折叠函数：Count / Exists / First / Sum / Avg / Min / Max / Median / Mode / StdDev；`Metrics` 可一次算多列，不配 `GroupByPath` 时出 1 行（替代已删除的 `SourceFields`）。⚠ 空集口径：合法空集成功出 0 行（Count/Exists/Sum 例外：1 行 value=0）；Avg/Min/Max/Median/Mode/StdDev 在空集上无定义 ⇒ 明确失败（不伪造 0）；形态错（命中 N&gt;0 但无一可数值化）同样失败。</td></tr></tbody></table></div>
+<h3 id="cat-relation">关系与建边 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（1 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>建立数据关系</b><br><code>sys_link_instances</code></td><td>把两条已存在的实例按某个关系连起来（显式建边）：输入两端业务码＋关系编码，类型按码自动反查、无需填写；边已存在则幂等跳过；关系未在激活版本 M1.5 中定义、或任一端按码命中不到 ⇒ 直接失败并留痕（fail-fast，不静默）。</td></tr></tbody></table></div>
+<h3 id="cat-genericatomic">通用原子动作 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（6 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>派生计算</b><br><code>sys_compute_field</code></td><td>按节点级 M3 转换规则（MappingRuleCode，Kind=Derivation）从黑板/入参求值，结果写入黑板；没有绑定规则时直接放行（不算错）；规则配错只降级留痕（__deriveError），不阻断场景。入参由所选规则的「输入契约」动态提供（2026-10-04 起）：平台动作自身不声明入参，节点配置里会按规则声明的输入列出绑定行（见「规则输入契约」区，可一键自动绑定）。</td></tr><tr><td><b>创建人工任务</b><br><code>sys_create_task</code></td><td>创建一条人工待办（标题取 Title，处理角色取 AssigneeRole/Assignee），产出 taskId；未注册任务创建服务时降级为只记日志、不阻断场景。⚠ 无场景上下文时会丢失「关联到场景实例」这层信息 ⇒ Agent/Saga 链路显式拒绝，不静默降级。</td></tr><tr><td><b>发送通知</b><br><code>sys_notify</code></td><td>按内容与渠道发通知（当前实现：写日志 + 落一条 TaskKind=Notification 的待办，未接真实推送渠道）。⚠ 与 CreateTask 同因 —— 无场景上下文时会丢失场景关联 ⇒ Agent/Saga 链路显式拒绝，不静默降级。</td></tr><tr><td><b>调用外部接口</b><br><code>sys_call_external_api</code></td><td>按 M5.5「外部系统 + 接口」调一次，协议由 System.Protocol 决定（REST/SOAP/GraphQL/gRPC/UDP/MQTT/TCP/SERIAL/DATABASE/MCP）。⚠ 接口参数由 ApiParams 显式传入（对象，键名 = 接口参数名）—— 不读动作级绑定表，所以每个参数都看得见。对端错误/超时不置节点失败：用出参 ok / error / statusCode 交回场景分流；配置类问题（缺系统、缺接口、缺必填参数、接口停用）才硬失败。</td></tr><tr><td><b>根因溯源</b><br><code>sys_trace_root_cause</code></td><td>读取溯源起点（现象 / 传感器），调用动态溯源引擎做反向多跳回溯，把链路物化为一条 RootCauseChain 实例。链路内容（PathJson / 分支淘汰 / 置信度 / 故障模式）落在实例数据里，出参只回传链码与结论摘要。⚠ 起点至少给一个（PhenomenonRef 或 SensorRef），两个都空 ⇒ 显式失败。</td></tr><tr><td><b>运行推理策略</b><br><code>sys_run_inference</code></td><td>按策略码调用统一推理引擎（纯计算，不物化）；支持传入起点种子与命名输入/参数，返回结论与计数摘要。</td></tr></tbody></table></div>
+<h3 id="cat-fileandmedia">文件与媒体 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（3 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>解析文件</b><br><code>sys_parse_file</code></td><td>把平台内文件（多模态上传的定位符 /api/filemanager/download/{code}，或纯文件编号）解析为纯文本并写回黑板，供下游 LLM 节点消费。多文件按入参顺序拼接（默认上限 3 个、每段带 [文件 i/n：文件名] 来源标记）；默认截断 20000 字符（可配，0 = 不截断）；取不到文本默认 Faulted 阻断（可显式 AllowEmpty 放行并输出 TextAvailable=false）。只出文本、不做结构化抽取（结构化交给 LLM 节点的输出块）。外链请先用「转存外链文件」转存为平台文件。若文件其实是扫描件/照片（或解析出的文本过短，见出参 SuspectScanned / SuspectScannedFileRef），可改走图片通道：把出参 SuspectScannedFileRef 绑给多模态 LLM 节点的图片输入，由模型直接读图（平台无 OCR）。</td></tr><tr><td><b>转存外链</b><br><code>sys_fetch_remote</code></td><td>把外链（http/https）抓成平台产物，产物形态由 OutputMode 决定：file = 只产平台文件（fetch- 命名空间，给「解析文件」供料，不进附件库）；media = 产媒体实例 + 平台文件（att- 命名空间，进附件库，可按 hasmedia 读到）。宽口径：任何 http/https 都取，命中 M5.5 已登记系统前缀时自动注入其鉴权；可选「附件抓取域名白名单」（系统配置 → 执行参数配置 → 附件抓取配置）默认空 = 不限，填了即 fail-closed；单文件 50MB 上限、单次最多 5 个、同一 URL 幂等（已存在即复用，不重复下载；跨模式各自幂等）。⚠ 失败默认放行（AllowEmpty=true：抓取失败一律放行并逐条留痕，不阻断主链）；空入参恒放行（无附件是常态，不算失败）。本动作不进 LLM 只读工具白名单 —— 模型不得自主触发抓取。</td></tr><tr><td><b>下载文件</b><br><code>sys_download_file</code></td><td>把平台文件码（数据知识库文件条目列表里的「文件码」，或 /api/filemanager/download/{code} 定位符）解析成平台内可下载地址，产出 DownloadUrl / FileName / FileSize，供看板按钮、表单按钮取件。只解析与校验、不返回字节（真正的字节流由 /api/filemanager/download/{code} 下发）。只认平台文件库：外链、盘符、相对路径一律拒绝；文件码不存在 ⇒ Faulted 并点名该码。</td></tr></tbody></table></div>
+<h3 id="cat-document">文档生成 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（1 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>生成文件</b><br><code>sys_gen_file</code></td><td>把数据按模板生成一份可下载文件（xlsx / docx / pdf），产物进「个人文件库 → 我的导出」，出参给 DownloadUrl / FileCode / FileName / FileSize / RowCount / MissingKeys，取件复用「下载文件」。取数两种：Query = 查询规格（对象 + 过滤表达式 + 列映射 + 排序 + 上限，服务端取数，行数据不进模型上下文）；Rows = 行数据（≤2000 行 / ≤2MB）。模板两种：TemplateCode = 知识库「报表版式库」里的版式码（docx/pdf 只走这条）；TemplateFileCode = 上传的 .xlsx 模板（只能产出 xlsx，无 LibreOffice 不做 Excel→PDF）。xlsx 模板占位：标量 {{字段}}；表格行用标记行 —— 在模板一行里写 {{#rows}}，引擎按数据行克隆整行。缺值默认留空并在 MissingKeys 列出；对外正式文件建议 MissingPolicy=Fail（宁可失败，不留 {{客户名}}）。</td></tr></tbody></table></div>
+<h3 id="cat-statsandmerge">统计与合并 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（2 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>字段合并</b><br><code>sys_merge_fields</code></td><td>按目标对象的 M1 字段清单逐字段，在有序来源里取第一个有值的项 —— 「文件值 &gt; 快照 &gt; 历史统计 &gt; 台账」这类多来源补全的确定性写法（不靠 LLM 拼、不靠表达式嵌套）。字段匹配大小写不敏感并消费 M1 字段别名；空串/null 视为无值，数值 0 与布尔 false 视为有值。产出合并结果 + 逐字段来源标记 + 质量三态（complete / completed_from_history / partial）。⚠ ContextFields 列的是不属于目标对象但要回黑板的字段（如卫星轨道参数），它们不进 Merged。</td></tr><tr><td><b>渲染模板</b><br><code>sys_render_template</code></td><td>把模板串里的 {{键}} 用给定字典代入，输出结果串（纯函数、不读库）。缺值的处理可配：Keep（保留占位符，默认）/ Empty（替空串）/ Fail（明确失败）。⚠ 任何 &lt;b&gt;值计算&lt;/b&gt;都不在这里做 —— 算术/派生请用「派生计算」，本动作只做字符串代入。</td></tr></tbody></table></div>
+<h3 id="cat-textandrecall">文本与候选召回 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（3 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>文本分块</b><br><code>sys_split_text</code></td><td>把一段长文本按语义边界（段落 → 句子 → 定长）切成若干块，输出 ForEach 可直接迭代的集合与「块号 → 块正文」映射。纯函数：不读文件、不调模型、不写库。默认 30,000 字符/块、重叠 1,000、最多 10 块；块数超上限时只取前 N 块并把丢弃字符数如实写进 DroppedChars/Dropped（绝不静默丢正文）。子场景用动态路径 ChunkText.{{itemSeq}} 取本块正文。</td></tr><tr><td><b>JSON 合并</b><br><code>sys_merge_json</code></td><td>把 N 个来源的 JSON 对象按块键合并成一份：对象块逐字段「先到先得」（来源顺序即优先级），数组按键去重后拼接，标量取第一个非空；冲突不覆盖但要留痕（Conflicts 带路径与两侧值）。来源可以是「查询实例」的 Rows，也可以是任意 JSON 数组；ItemJsonField 指定「每行取哪个字段再解析」。纯内存计算：不查库、不调模型。</td></tr><tr><td><b>候选召回</b><br><code>sys_recall_candidates</code></td><td>按「对象类型 + 关键字」在已有实例里检索可能相同的候选（纯检索，只出结果）：内部对关键字做 规范化 → 切片（前缀 / bigram / 拼音首字母）→ 多路召回 → 规则打分排序，返回按分数降序的候选（带分数、命中规则、可读依据）。只读：不写库、不调模型、不判断「是不是同一家」——判定与落地归调用方。支持批量（一次传多组关键字，输出按 ref 分组），一次索引扫描服务整单；作用域缺省按当前激活项目（与业务码唯一索引同域），跨项目需显式 ProjectScope=All。</td></tr></tbody></table></div>
+<h3 id="cat-rulecallcarrier">规则调用载具 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（5 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>行集落地</b><br><code>sys_apply_rows</code></td><td>按节点级 M3 规则（MappingRuleCode，Kind=Derivation 且行集非空）把黑板里的键值逐行摊开，一次落地 N 条实例：引用行只定位已有实例（不创建）、构造行幂等建实例（业务码 &lt;code&gt;{批次}#{行键}&lt;/code&gt;）。产出 appliedRows / appliedCount / batchKey（+ 跳过清单 skipped）。⚠ 本动作由「规则调用」节点自动挂载；不绑定规则码时逐字节退回既有语义（在全部行集规则里按 Condition 求值、Priority 取首条）。</td></tr><tr><td><b>校验规则求值</b><br><code>sys_validate_rule</code></td><td>按节点级 M3 规则（MappingRuleCode，Kind=Validation）对当前场景黑板求值一次，产出判定：passed（是否通过）/ violationMessage（仅违规时）/ ruleSeverity（严重级）。⚠ 只出判定、不阻断流程、不回写实例字段（延续 M3 违规消费点的既有口径：留痕不回写，否则「校验 → 写实例 → 再校验」会形成事件回环）。要按判定分流，请在节点出边上挂条件（passed / HardBlock 等）。</td></tr><tr><td><b>动作规则派发</b><br><code>sys_dispatch_rule</code></td><td>按节点级 M3 规则（MappingRuleCode，Kind=Action）派发其 Outcome.Action：StartScene（起一个场景实例）/ WakeScene（唤醒挂起 token）/ Notify（落通知待办）/ Log（只留痕）；⚠ Measure（探测指标测量）在此路径下如实跳过（该动作只有「数据实例变更」触发链这个入口 —— 场景内没有「变了哪个实例」的上下文），跳过原因写进 Message；其余动作类型运行期未实现 ⇒ 记 WARN + 留痕，不静默。⚠ 与既有「实例变更触发」路径同语义，但本动作由场景内显式调用驱动、以当前场景黑板为判据来源。</td></tr><tr><td><b>外部算法调用</b><br><code>sys_run_algorithm</code></td><td>按节点级 M3 规则（MappingRuleCode，Kind=Derivation 且结果形态=外部算法调用）调一个 M5.5 接口，把响应按规则声明的输出映射表写进黑板。入参按规则「输入契约」与接口参数同名自动取；⚠ 失败不阻断：成功才写映射键，失败只写 algorithmOk=false + algorithmError，由下游网关按 algorithmOk 分流（绝不把错误文本写进业务字段）。⚠ 调用只走 M5.5 出站通道（鉴权/超时/重试/截断都在那一层），本动作不重试、不缓存。</td></tr><tr><td><b>派生字段</b><br><code>sys_derive_fields</code></td><td>按节点级 M3 规则（RuleCode，Kind=Derivation 且形态=整表字段映射）对入参求值，把整行字段作为一个对象写进黑板（fieldSet = 目标字段码 → 值）；只算不写库 —— 落库由下游建/改实例用 ObjectSource=对象摊平 完成。⚠ 入参按规则「输入契约」（Sources）绑定；规则没声明输入契约时面板无行可绑（先补契约）。</td></tr></tbody></table></div>
+<h3 id="cat-businessnumber">业务编号 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（1 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>生成业务编号</b><br><code>sys_next_business_no</code></td><td>按「项目 + 对象」从号池取一个业务编号（规则见「系统 → 业务编号规则」）；输出 businessCode / scopeKey / usedValue。未配规则、规则停用、缺客户编号简称或父单号时节点失败（不静默给空号 —— 空号会让两张单撞成同一个业务码）。</td></tr></tbody></table></div>
+<h3 id="cat-outbound">出站投递 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（1 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>数据投递</b><br><code>sys_deliver_document</code></td><td>把一张业务单据投到一个目标系统，一次调用完成三件事：按 SyncNo 幂等建台账 → 投递（读台账判幂等 → 按链路映射组装载荷 → 调通道 HTTP/中间表/直写库 → 回写台账结果）→ 成功后立即回查并记结果。多目标系统 = 场景里多条并行分支，每条分支一个本动作节点、ChannelCode 写该分支的绑定码；加系统 = 加一条分支。已成功的台账再次调用只回放 + 再查一次，绝不重投（延迟复查就是画布 EventWait 后再调一次本动作）。投递失败时本动作仍成功，用出参 delivered / terminal 表达业务结果；死信 / 人工已接管是终态，也不重复投。链路不存在 / 已停用 / 该绑定不适用于本源类型 ⇒ 返回 skipped（不建台账、不外呼、不拖红场景）。</td></tr></tbody></table></div>
+<h3 id="cat-saga">异常补偿编排 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（1 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>执行 Saga 编排</b><br><code>sys_run_saga</code></td><td>按 Saga 编码执行一条多步编排：顺序执行各步动作，任一步最终失败则逆序补偿已执行步骤，并返回实例 Id / 状态 / 成功步数 / 补偿步数。Saga 定义在 M6 → Saga 定义里维护；本动作只负责发起，不承载任何业务参数（业务入参走 InputsJson，各步动作按自己的 InputParams 取名）。Saga 未成功完成 ⇒ 本动作失败（场景节点 Faulted / 规则记录 Failed），不做静默降级。</td></tr></tbody></table></div>
+<h3 id="cat-completion">对象数据补全 <span style="color:var(--fg-faint);font-size:12px;font-weight:400">（2 条）</span></h3>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th style="width:190px">动作 / Code</th><th>说明与用法</th></tr></thead><tbody><tr><td><b>补全对象数据</b><br><code>sys_complete_object_data</code></td><td>按对象实例 + 诉求文本启动一次对象数据补全：引擎在对象已启用补全源中由 LLM 选源、按记录定点调用 M5.5 接口、抽取候选并过确定性闸门；运行索引 = 系统内置对象 CompletionRun；异步走通用长任务，立即返回 taskId / runCode。候选（字段 / 关联对象 / 关系）存长任务结果，不落对象字段；可信结构化源可配自动写空。页面与 Agent 共用本动作（不新增页面 REST 端点）。</td></tr><tr><td><b>采用补全候选</b><br><code>sys_apply_completion_candidates</code></td><td>按 RunId + 候选 id 采纳一次补全运行的候选（不接收字段值）：服务端读长任务结果，校验运行归属、终态、有效期、闸门与候选状态后，在同一流程内落字段（只补空，复用 UpdateInstance 写实例逻辑）、按幂等键确保关联对象、建关系边，并回写 CompletionRun.Decision=adopted；返回逐项采用结果。相同 Run 重放幂等。</td></tr></tbody></table></div>
+
+<h2 id="usage">怎么用：从建模到执行</h2>
+<ol class="d-steps"><li class="d-step"><b>01 选动作</b><p>在 M2 动作库或画布「动作引用」下拉里选。平台动作无需挂对象、无需配操作编排；项目动作需指定所属模型。</p></li><li class="d-step"><b>02 绑参数</b><p>在参数配置页签按执行器 InputSchema 逐行绑定：来源选「动作参数」或「常量」，类型要与契约一致；必填项留空会被拒。</p></li><li class="d-step"><b>03 配守卫</b><p>需要前置校验的，在条件与标签页签配 GuardGroups（组间 OR、组内 AND）。PreCondition 只是给人看的自由文本，不参与校验。</p></li><li class="d-step"><b>04 挂到链路</b><p>在 M4 场景节点 / M3 规则 / Agent 工具 / 看板按钮里引用该动作 Code。调用方只装配上下文，不改执行器类型。</p></li><li class="d-step"><b>05 跑与验</b><p>执行后看 M2ActionResult：Ok=false 时读 Error；成功路径若有隐患读 Warnings（会并进 ActionSucceeded.detail.bindingIssues）。</p></li></ol>
+<p><strong>常见失败与对策</strong></p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>保存动作报「执行器未声明入参契约」</td><td>执行器 InputSchema=null（未声明 = 不可用）；或代码动作被误判回 Platform</td><td>补声明 InputSchema；检查 ExecutorKind 保存载荷是否漏带导致回落</td></tr><tr><td>运行期报执行器不存在</td><td>ExecutorType 指向的 Supports 未注册（死类型 / 执行器未装配）</td><td>换用注册表中的类型，或补装执行器；不要靠别名猜</td></tr><tr><td>动作必填校验失败</td><td>参数名大小写 / 键名与契约不一致，或变量无值</td><td>按 InputSchema 核对键名；检查 {{变量}} 是否在上下文里有值</td></tr><tr><td>前置断言拒绝</td><td>GuardGroups 不满足（读的是实例当前值）</td><td>查看实例当前状态与断言条件，修正数据或放宽断言</td></tr><tr><td>执行成功但字段没写进去</td><td>执行器 FieldPolicy=None（只改状态 / 只算一次），或字段被控制面占用</td><td>改用 FieldPolicy=DeclaredParams 的执行器，或在其后接「更新实例」节点</td></tr></tbody></table></div>
+
+<h2 id="more">延伸阅读</h2>
+<a class="d-card" href="metamodel.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-layers"/></svg></span><h4>本体维度M0-M8</h4><p>M2 行为模型在九个维度中的位置与职责。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="trigger-execution.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-flow"/></svg></span><h4>规格触发与执行</h4><p>事件触发规则、规则执行动作与场景的响应链路。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="guide-m2.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-cube"/></svg></span><h4>M2 · 行为模型</h4><p>动作定义与执行器的界面操作手册。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="inference.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-flow"/></svg></span><h4>推理引擎</h4><p>「运行推理策略」内置动作背后的纯计算引擎。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="trigger-execution.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>规格触发与执行</b></a><a class="next" href="inference.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>推理引擎</b></a></nav>
+</main>
+<aside class="d-toc" aria-label="本页目录">
+  <div class="d-toc-title">本页内容</div>
+  <a class="lvl-2" href="#relation">动作与执行器的关系</a><a class="lvl-2" href="#contract">统一契约</a><a class="lvl-2" href="#pipeline">唯一执行管道</a><a class="lvl-2" href="#kinds">三类执行器</a><a class="lvl-2" href="#catalog">平台内置执行器清单</a><a class="lvl-3" href="#cat-instancelifecycle">实例生命周期</a><a class="lvl-3" href="#cat-instanceensureandquery">取数与查重</a><a class="lvl-3" href="#cat-relation">关系与建边</a><a class="lvl-3" href="#cat-genericatomic">通用原子动作</a><a class="lvl-3" href="#cat-fileandmedia">文件与媒体</a><a class="lvl-3" href="#cat-document">文档生成</a><a class="lvl-3" href="#cat-statsandmerge">统计与合并</a><a class="lvl-3" href="#cat-textandrecall">文本与候选召回</a><a class="lvl-3" href="#cat-rulecallcarrier">规则调用载具</a><a class="lvl-3" href="#cat-businessnumber">业务编号</a><a class="lvl-3" href="#cat-outbound">出站投递</a><a class="lvl-3" href="#cat-saga">异常补偿编排</a><a class="lvl-3" href="#cat-completion">对象数据补全</a><a class="lvl-2" href="#usage">怎么用：从建模到执行</a><a class="lvl-2" href="#more">延伸阅读</a>
+  <div class="d-toc-foot">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
+    <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
+  </div>
+</aside>
+</div>
+<div class="d-search-overlay" id="searchOverlay">
+  <div class="d-search-modal" role="dialog" aria-label="搜索文档">
+    <div class="d-search-box"><svg class="icon"><use href="#d-i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索文档标题与关键词…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="d-search-results" id="searchResults"></div>
+  </div>
+</div>
+<button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
+<script src="assets/cjo-docs.js?v=20261219b"></script>
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="API 参考首页（规划中）— CJOntology 文档占位页，提供现有页替代阅读入口。">
+<meta name="description" content="API 参考 — CJOntology 对外数据接口、默认接口清单与调用约定。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aibasedplay.com/docs/cjo/api/index.html">
-<title>API 参考首页 | CJOntology 文档</title>
+<title>API 参考首页 | 寸金AI原生自进化动态本体（CJOntology）文档</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M12 40L24 20l10 16 8-12 10 16' fill='none' stroke='%234da3ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='20' r='4' fill='%23e8c46a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/cjo-docs.css?v=20261217f">
+<link rel="stylesheet" href="../assets/cjo-docs.css?v=20261219b">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -42,11 +42,11 @@
 </svg>
 <header class="d-topbar"><div class="d-topbar-inner">
   <button class="d-icon-btn d-menu-btn" onclick="docsToggleMenu()" aria-label="打开导航"><svg class="icon"><use href="#d-i-menu"/></svg></button>
-  <a href="../index.html" class="d-brand" aria-label="CJOntology 文档首页">
+  <a href="../index.html" class="d-brand" aria-label="寸金AI原生自进化动态本体（CJOntology）文档首页">
     <span class="d-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="d-brand-txt">寸金<small>AI BASED PLAY</small></span>
   </a>
-  <span class="d-brand-doc">DOCS / CJOntology</span>
+  <span class="d-brand-doc">DOCS / 寸金AI原生自进化动态本体（CJOntology）</span>
   <button class="d-search" onclick="docsOpenSearch()" aria-label="搜索文档">
     <svg class="icon"><use href="#d-i-search"/></svg><span>搜索文档…</span><kbd>⌘ K</kbd>
   </button>
@@ -57,23 +57,134 @@
 </div></header>
 <div class="d-backdrop" id="backdrop"></div>
 <div class="d-shell">
-<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="../overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="../quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="../first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="integration.html" href="../integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>集成与部署（综合版）</span></a><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-model.html" href="../guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>定义对象与关系</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-integration.html" href="../guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入数据源 / 外部 API</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-completion.html" href="../guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-simulation.html" href="../guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>在仿真态验证变更</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="guide-proposal.html" href="../guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s4" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item planned" data-page="guide-deploy.html" href="../guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>私有化离线部署</span><span class="d-plan-tag">规划中</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="../concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="overview.html" href="../overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="metamodel.html" href="../metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>元模型 M0–M8</span></a><a class="d-nav-item" data-page="architecture.html" href="../architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="runtime.html" href="../runtime.html"><svg class="icon"><use href="#d-i-file"/></svg><span>执行链</span></a><a class="d-nav-item" data-page="scopes.html" href="../scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="../evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="../connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="boundary.html" href="../boundary.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="api/index.html" href="../api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/actions.html" href="../api/actions.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 平台动作目录</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="api/config.html" href="../api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span><span class="d-plan-tag">规划中</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item planned" data-page="faq.html" href="../faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="troubleshooting.html" href="../troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span><span class="d-plan-tag">规划中</span></a><a class="d-nav-item planned" data-page="changelog.html" href="../changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span><span class="d-plan-tag">规划中</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
-<main class="d-main d-page-planned">
+<aside class="d-sidebar" id="sidebar"><nav aria-label="文档导航"><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g0" aria-expanded="true"><svg class="icon"><use href="#d-i-home"/></svg><span>入门</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="overview.html" href="../overview.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品概览</span></a><a class="d-nav-item" data-page="quickstart.html" href="../quickstart.html"><svg class="icon"><use href="#d-i-file"/></svg><span>快速开始 · 5 分钟跑通</span></a><a class="d-nav-item" data-page="first-ontology.html" href="../first-ontology.html"><svg class="icon"><use href="#d-i-file"/></svg><span>第一个本体：从对象到规则</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g1" aria-expanded="true"><svg class="icon"><use href="#d-i-compass"/></svg><span>使用指南</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s0" aria-expanded="true"><span>建模与元模型</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-model.html" href="../guide-model.html"><svg class="icon"><use href="#d-i-file"/></svg><span>建模总览</span></a><a class="d-nav-item" data-page="guide-m0.html" href="../guide-m0.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M0 · 基础数据</span></a><a class="d-nav-item" data-page="guide-m1.html" href="../guide-m1.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1 · 对象模型</span></a><a class="d-nav-item" data-page="guide-m15.html" href="../guide-m15.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M1.5 · 关系模型</span></a><a class="d-nav-item" data-page="guide-m2.html" href="../guide-m2.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M2 · 行为模型</span></a><a class="d-nav-item" data-page="guide-m3.html" href="../guide-m3.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M3 · 规则模型</span></a><a class="d-nav-item" data-page="guide-m4.html" href="../guide-m4.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M4 · 场景模型</span></a><a class="d-nav-item" data-page="guide-m5.html" href="../guide-m5.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5 · 主体模型</span></a><a class="d-nav-item" data-page="guide-m55.html" href="../guide-m55.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M5.5 · 接口模型</span></a><a class="d-nav-item" data-page="guide-m6.html" href="../guide-m6.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M6 · 异常补偿</span></a><a class="d-nav-item" data-page="guide-m7.html" href="../guide-m7.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M7 · 质量约束</span></a><a class="d-nav-item" data-page="guide-m8.html" href="../guide-m8.html"><svg class="icon"><use href="#d-i-file"/></svg><span>M8 · 看板呈现</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s1" aria-expanded="true"><span>数据与集成</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-integration.html" href="../guide-integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>接入总览</span></a><a class="d-nav-item" data-page="guide-connector.html" href="../guide-connector.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置数据连接器</span></a><a class="d-nav-item" data-page="guide-inbound.html" href="../guide-inbound.html"><svg class="icon"><use href="#d-i-file"/></svg><span>入站配置与连接测试</span></a><a class="d-nav-item" data-page="guide-external-api.html" href="../guide-external-api.html"><svg class="icon"><use href="#d-i-file"/></svg><span>调用对外数据接口</span></a><a class="d-nav-item" data-page="guide-completion.html" href="../guide-completion.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置补全源与闸门</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s2" aria-expanded="true"><span>运行与决策</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-simulation.html" href="../guide-simulation.html"><svg class="icon"><use href="#d-i-file"/></svg><span>仿真验证总览</span></a><a class="d-nav-item" data-page="guide-reality.html" href="../guide-reality.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现实状态与起跳推演</span></a><a class="d-nav-item" data-page="guide-kpi.html" href="../guide-kpi.html"><svg class="icon"><use href="#d-i-file"/></svg><span>指标定义与阈值</span></a><a class="d-nav-item" data-page="guide-proposal.html" href="../guide-proposal.html"><svg class="icon"><use href="#d-i-file"/></svg><span>提交并审核演进提案</span></a></div></div><div class="d-fold d-nav-subgroup"><button type="button" class="d-fold-head d-nav-subtitle" data-fold="g1_s3" aria-expanded="true"><span>部署</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body d-nav-sub"><a class="d-nav-item" data-page="guide-deploy.html" href="../guide-deploy.html"><svg class="icon"><use href="#d-i-file"/></svg><span>离线部署总览</span></a><a class="d-nav-item" data-page="guide-seedpack.html" href="../guide-seedpack.html"><svg class="icon"><use href="#d-i-file"/></svg><span>制作本体数据包</span></a><a class="d-nav-item" data-page="guide-acceptance.html" href="../guide-acceptance.html"><svg class="icon"><use href="#d-i-file"/></svg><span>现场验收清单</span></a></div></div></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g2" aria-expanded="true"><svg class="icon"><use href="#d-i-cube"/></svg><span>核心概念</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="concepts.html" href="../concepts.html"><svg class="icon"><use href="#d-i-file"/></svg><span>核心概念总纲</span></a><a class="d-nav-item" data-page="metamodel.html" href="../metamodel.html"><svg class="icon"><use href="#d-i-file"/></svg><span>本体维度M0-M8</span></a><a class="d-nav-item" data-page="trigger-execution.html" href="../trigger-execution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>规格触发与执行</span></a><a class="d-nav-item" data-page="action-executor.html" href="../action-executor.html"><svg class="icon"><use href="#d-i-file"/></svg><span>动作与执行器</span></a><a class="d-nav-item" data-page="inference.html" href="../inference.html"><svg class="icon"><use href="#d-i-file"/></svg><span>推理引擎</span></a><a class="d-nav-item" data-page="architecture.html" href="../architecture.html"><svg class="icon"><use href="#d-i-file"/></svg><span>服务分层</span></a><a class="d-nav-item" data-page="scopes.html" href="../scopes.html"><svg class="icon"><use href="#d-i-file"/></svg><span>双作用域</span></a><a class="d-nav-item" data-page="evolution.html" href="../evolution.html"><svg class="icon"><use href="#d-i-file"/></svg><span>自演进机制</span></a><a class="d-nav-item" data-page="connectors.html" href="../connectors.html"><svg class="icon"><use href="#d-i-file"/></svg><span>数据连接器与补全机制</span></a><a class="d-nav-item" data-page="integration.html" href="../integration.html"><svg class="icon"><use href="#d-i-file"/></svg><span>产品边界与集成部署</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g3" aria-expanded="true"><svg class="icon"><use href="#d-i-plug"/></svg><span>API 速查</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="api/index.html" href="../api/index.html"><svg class="icon"><use href="#d-i-file"/></svg><span>API 参考首页</span></a><a class="d-nav-item" data-page="api/config.html" href="../api/config.html"><svg class="icon"><use href="#d-i-file"/></svg><span>配置与错误码</span></a></div></div><div class="d-fold d-nav-group"><button type="button" class="d-fold-head d-nav-title" data-fold="g4" aria-expanded="true"><svg class="icon"><use href="#d-i-info"/></svg><span>支持</span><svg class="icon d-fold-caret"><use href="#d-i-caret"/></svg></button><div class="d-fold-body"><a class="d-nav-item" data-page="faq.html" href="../faq.html"><svg class="icon"><use href="#d-i-file"/></svg><span>常见问题 FAQ</span></a><a class="d-nav-item" data-page="troubleshooting.html" href="../troubleshooting.html"><svg class="icon"><use href="#d-i-file"/></svg><span>故障排查</span></a><a class="d-nav-item" data-page="changelog.html" href="../changelog.html"><svg class="icon"><use href="#d-i-file"/></svg><span>版本变更记录</span></a></div></div></nav><div class="d-resizer" id="dResizer" title="拖拽调整目录宽度" role="separator" aria-orientation="vertical"><svg class="icon"><use href="#d-i-grip"/></svg></div></aside>
+<main class="d-main">
 <div class="d-crumb"><a href="../index.html">文档中心</a><svg class="icon"><use href="#d-i-arrow-r"/></svg><span class="d-crumb-sec">API 速查</span><svg class="icon"><use href="#d-i-arrow-r"/></svg><b>API 参考首页</b></div>
-<div class="d-eyebrow">PLANNED · 规划中</div>
-<h1>API 参考首页</h1>
-<p class="d-lead">本节内容规划中，尚未编写。下列<strong>已上线页面</strong>可覆盖相关主题，可先前往阅读。</p>
-<div class="d-plan-notice"><svg class="icon"><use href="#d-i-clock"/></svg><span>本节页面已预留；正式内容完成后将替换本页，导航与搜索条目无需改动。</span></div>
-<h2 id="alts">当前可参考</h2>
-<div class="d-cards">
-<a class="d-card" href="../integration.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-file"/></svg></span><h4>集成与部署</h4><p>现有接入方式与开放能力总览。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="../architecture.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-file"/></svg></span><h4>服务分层</h4><p>各层关键组件与层间契约。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
-</div>
+<div class="d-eyebrow">API REFERENCE · 接口参考</div>
+<h1>API 参考</h1>
+<p class="d-lead">平台当前对外提供的是一组<strong>受控的只读数据接口</strong>：默认登记 3 条 GET 端点，通过 AK/AS 双头鉴权、来源白名单与访问流水形成统一对外面。以及另一套 M5.5 对外 MCP 工具面，两者不共用凭据，也不共用清单。</p>
+<div class="d-meta"><span><svg class="icon"><use href="#d-i-plug"/></svg> 3 条默认接口</span><span><svg class="icon"><use href="#d-i-clock"/></svg> 约 8 分钟</span></div>
 
-<nav class="d-pager" aria-label="翻页"><span></span><span></span></nav>
+<div class="d-callout info"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>口径边界</b><p>本页描述的是<strong>对外数据接口</strong>——系统配置中登记、由对外准入中间件保护的 HTTP 端点。平台内部大量 REST 端点不等同于对外 API；未登记路径不会因“能猜到 URL”而对外开放。</p></div></div>
+
+<h2 id="surface">对外面总览</h2>
+<div class="d-figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="对外数据接口请求准入流程" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="apiArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line-strong)"/>
+    </marker>
+  </defs>
+  <g font-size="12" fill="var(--fg)" style="font-family:var(--font)">
+    <rect x="18" y="104" width="140" height="64" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="88" y="128" text-anchor="middle" font-weight="700">外部调用方</text>
+    <text x="88" y="148" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">HTTPS + AK/AS</text>
+
+    <rect x="196" y="104" width="140" height="64" rx="9" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="266" y="128" text-anchor="middle" font-weight="700">登记路径探针</text>
+    <text x="266" y="148" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">命中才进入对外面</text>
+
+    <rect x="374" y="104" width="140" height="64" rx="9" fill="var(--bg-elevated)" stroke="var(--line-strong)"/>
+    <text x="444" y="128" text-anchor="middle" font-weight="700">准入门槛</text>
+    <text x="444" y="148" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">白名单 → AK/AS</text>
+
+    <rect x="552" y="104" width="190" height="64" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="647" y="128" text-anchor="middle" font-weight="700">业务端点（只读）</text>
+    <text x="647" y="148" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">3 条默认登记接口</text>
+
+    <g stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#apiArrow)">
+      <path d="M158 136 L194 136"/>
+      <path d="M336 136 L372 136"/>
+      <path d="M514 136 L550 136"/>
+      <path d="M266 168 L266 214"/>
+      <path d="M444 168 L444 214"/>
+      <path d="M647 168 L647 214"/>
+    </g>
+
+    <rect x="178" y="216" width="176" height="52" rx="8" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="266" y="238" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">未登记 / 停用 / 服务关闭</text>
+    <text x="266" y="256" text-anchor="middle" font-size="11" font-weight="700">不进入对外鉴权</text>
+
+    <rect x="356" y="216" width="176" height="52" rx="8" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="444" y="238" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">401 / 403 + 错误码</text>
+    <text x="444" y="256" text-anchor="middle" font-size="11" font-weight="700">仍写访问流水</text>
+
+    <rect x="552" y="216" width="190" height="52" rx="8" fill="var(--bg-subtle)" stroke="var(--line)"/>
+    <text x="647" y="238" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">业务响应 + 访问流水</text>
+    <text x="647" y="256" text-anchor="middle" font-size="11" font-weight="700">不记录 AS 原文</text>
+
+    <text x="380" y="288" text-anchor="middle" font-size="10.5" fill="var(--accent)">主链路：登记命中 → 白名单与 AK/AS 通过 → 只读端点 → 统一记账；可达端点集合由登记清单决定</text>
+  </g>
+</svg>
+<div class="d-figure-cap">图 1 · 对外数据接口的请求准入流程（archify 流程图）：只有命中登记清单的路径才进入对外鉴权；鉴权失败也记账，但未登记路径按平台常规鉴权处理。</div>
+</div>
+<p>请求先经过登记路径探针：只有命中<strong>启用中的登记项</strong>才进入对外鉴权；未命中则按平台常规鉴权处理。鉴权通过后，服务端以 <code>ext:{调用方名}</code> 的服务主体进入业务端点，因此业务端点原有的模块权限不会把外部调用方挡在门外。访问流水在回程统一写入，401/403 也留下取证记录。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>能力面</th><th>接入方式</th><th>凭据</th><th>清单来源</th></tr></thead><tbody><tr><td>对外数据接口</td><td>HTTP GET（本页 3 条）</td><td><code>X-CJ-AK</code> + <code>X-CJ-AS</code></td><td>系统配置 → 外部连接配置 → 对外数据接口</td></tr><tr><td>M5.5 对外 MCP</td><td>MCP 工具调用</td><td>M5.5 MCP 令牌 / 访问配置</td><td>M5.5 对外 MCP 配置面（另一套）</td></tr></tbody></table></div>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>默认关闭，按需开放</b><p>对外数据接口服务默认 <code>false</code>（新装不暴露任何数据接口）；3 条默认登记项启用的是“接口条目”，但服务总开关仍需管理员打开。种子只补缺、不覆盖现场改过的路径或显示名。</p></div></div>
+
+<h2 id="prepare">接入前准备</h2>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>步骤</th><th>操作</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td>确认 HTTPS 与网络边界</td><td>AK/AS 每次明文随请求头传输；必须走 HTTPS，并用来源白名单收敛到受信网段。</td></tr><tr><td>2</td><td>打开服务总开关</td><td><code>SystemMonitor_DataApiEnabled = true</code>；默认 <code>false</code>。</td></tr><tr><td>3</td><td>确认鉴权模式</td><td><code>SystemMonitor_DataApiAuthMode = aksk</code>（默认）；<code>none</code> 仅限内网调试，不用于生产。</td></tr><tr><td>4</td><td>新增调用方</td><td>在配置页生成 AK/AS；AK 形如 <code>cj_</code> + 20 位 base62，AS 为 43 字符 base64url。</td></tr><tr><td>5</td><td>配置来源白名单（可选）</td><td><code>SystemMonitor_DataApiAllowedCidrs</code>：单 IP / CIDR，逗号、分号或换行分隔；留空 = 不限制。</td></tr></tbody></table></div>
+
+<h2 id="contract">调用约定</h2>
+<p>基址写作 <code>https://{host}</code>，按现场部署域名替换。所有对外接口均为 <code>GET</code>；请求头必须带 AK 与 AS：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>请求头</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td><code>X-CJ-AK</code></td><td>是</td><td>AccessKey 标识；不存在、已禁用或密钥解密失败统一判 <code>invalid_ak</code>。</td></tr><tr><td><code>X-CJ-AS</code></td><td>是</td><td>AccessSecret 原文；恒定时间比对，不 Trim，缺少或不符分别判 <code>missing_as</code> / <code>invalid_as</code>。</td></tr></tbody></table></div>
+<div class="d-code"><div class="d-code-head">curl · 获取本体结构</div><pre><code>curl -X GET "https://{host}/api/m1/objects" \
+  -H "X-CJ-AK: cj_..." \
+  -H "X-CJ-AS: &lt;AccessSecret&gt;"</code></pre></div>
+<p>业务成功响应沿用平台统一包装 <code>ApiResponse&lt;T&gt;</code>：<code>success / message / statusCode / data / warnings</code>。鉴权失败使用独立错误包装：</p>
+<div class="d-code"><div class="d-code-head">成功响应骨架（字段以实际对象为准）</div><pre><code>{
+  "success": true,
+  "message": null,
+  "statusCode": null,
+  "data": [ ... ],
+  "warnings": null
+}</code></pre></div><div class="d-code"><div class="d-code-head">鉴权失败响应</div><pre><code>{
+  "ok": false,
+  "error": {
+    "code": "invalid_ak",
+    "message": "AK 不存在、已禁用或凭据不可解。"
+  }
+}</code></pre></div>
+<div class="d-callout warn"><svg class="icon"><use href="#d-i-warn"/></svg><div class="d-callout-body"><b>AK/AS 的安全代价</b><p>当前协议是<strong>双头静态比对</strong>：不做请求签名、不做时间戳与 Nonce 防重放。抓到完整请求即可原样重放，AS 泄露等于凭据可用。请以 HTTPS + 白名单 + 定期轮换补偿；未来升级到签名协议时无需改登记清单与凭据表。</p></div></div>
+
+<h2 id="endpoints">默认接口清单</h2>
+<p>以下 3 条由 <code>ExternalDataApiSeedProvider</code> 播种，均为只读；ApiKey 稳定不变，管理员可改路径、显示名或停用，种子不会把它们改回来。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>ApiKey</th><th>方法与路径</th><th>用途</th><th>关键入参</th></tr></thead><tbody><tr><td><code>ontology.structure</code></td><td><code>GET /api/m1/objects</code></td><td>获取本体结构（M1 对象树，含继承关系）</td><td>无</td></tr><tr><td><code>datainstance.query</code></td><td><code>GET /api/datainstances/page</code></td><td>查询指定对象的数据实例（服务端分页）</td><td><code>typeCode</code> / <code>page</code> / <code>pageSize</code> / <code>projectCode</code> / <code>versionCode</code></td></tr><tr><td><code>datainstance.graph</code></td><td><code>GET /api/datainstances/by-code/*/relations</code></td><td>查询指定数据的图谱（实例关系图）</td><td>路径参数 <code>{code}</code>，含特殊字符需 URL 编码</td></tr></tbody></table></div>
+
+<h3 id="ep-structure">1. ontology.structure · 获取本体结构</h3>
+<p><code>GET /api/m1/objects</code>。返回 <code>ApiResponse&lt;List&lt;M1TreeNodeDto&gt;&gt;</code>，按继承关系组成森林；节点关键字段：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>id</code> / <code>name</code> / <code>code</code></td><td>Guid / string / string</td><td>对象 Id、名称、稳定编码</td></tr><tr><td><code>type</code></td><td>string</td><td>节点类型，默认 <code>object</code></td></tr><tr><td><code>isStreamObject</code> / <code>isVirtual</code> / <code>isAggregate</code> / <code>isProjection</code></td><td>bool</td><td>流对象 / 虚拟对象 / 聚合对象 / 投影对象标记</td></tr><tr><td><code>shareMode</code> / <code>originProjectCode</code> / <code>originObjectCode</code></td><td>string / string? / string?</td><td>共用模式与来源对象（Shared / Reference 时有效）</td></tr><tr><td><code>categories</code> / <code>children</code></td><td>List&lt;string&gt; / List&lt;M1TreeNodeDto&gt;</td><td>分类标签与子节点（递归同构）</td></tr></tbody></table></div>
+
+<h3 id="ep-query">2. datainstance.query · 查询数据实例</h3>
+<p><code>GET /api/datainstances/page</code>。返回 <code>ApiResponse&lt;DataInstancePageDto&gt;</code>，关键查询参数：</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>typeCode</code></td><td>string?</td><td>对象类型编码；建议明确传入以缩小取数范围</td></tr><tr><td><code>projectCode</code> / <code>versionCode</code></td><td>string?</td><td>作用域两维；<code>null</code> 表示该维不参与过滤</td></tr><tr><td><code>searchKeyword</code></td><td>string?</td><td>名称 / 类型名 / 创建人 / 业务码 / 审核原因等关键字</td></tr><tr><td><code>startDate</code> / <code>endDate</code></td><td>DateTime?</td><td>创建时间区间</td></tr><tr><td><code>page</code> / <code>pageSize</code></td><td>int?</td><td>页码与每页条数；服务端下推分页</td></tr><tr><td><code>sortBy</code> / <code>sortDir</code></td><td>string?</td><td>排序键白名单与方向；未知值回落 <code>createTime desc</code></td></tr><tr><td><code>includeRaw</code></td><td>bool?</td><td>是否回填 <code>RawData</code>；默认 false，列表项默认不含原始大字段</td></tr></tbody></table></div>
+<p>回执 <code>data</code> 含 <code>items / total / page / pageSize / sortBy / sortDir</code>。列表项关键字段：<code>id / name / typeCode / typeName / businessCode / dataStatus / securityLevelCode / creator / createTime / source / projectCode / versionCode / auditIssues / isDeleted</code>；只有 <code>includeRaw=true</code> 时才带 <code>rawData</code>。</p>
+
+<h3 id="ep-graph">3. datainstance.graph · 查询实例关系图</h3>
+<p><code>GET /api/datainstances/by-code/{code}/relations</code>，登记模板为 <code>/api/datainstances/by-code/*/relations</code>，支持中段通配。返回 <code>ApiResponse&lt;List&lt;RelatedInstanceInfoDto&gt;&gt;</code>。</p>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>relationId</code> / <code>relationName</code> / <code>relationCode</code></td><td>Guid / string / string</td><td>关系边 Id、显示名、编码</td></tr><tr><td><code>direction</code></td><td>string</td><td><code>outbound</code>（本实例为源）或 <code>inbound</code>（本实例为目标）</td></tr><tr><td><code>targetInstanceId</code> / <code>targetName</code></td><td>Guid / string</td><td>对端实例 Id 与名称</td></tr><tr><td><code>targetTypeCode</code> / <code>targetTypeName</code></td><td>string</td><td>对端类型编码与显示名</td></tr><tr><td><code>targetSecurityLevel</code></td><td>string?</td><td>对端数据密级；空 = 未定级</td></tr><tr><td><code>attributeValues</code></td><td>Dictionary&lt;string, object?&gt;?</td><td>关系属性值（边属性），键为属性 Code</td></tr></tbody></table></div>
+<div class="d-callout info"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>路径参数编码</b><p>业务码里可能含 <code>::</code>、空格等字符，调用方需先做 URL 编码（例如 <code>Uri.EscapeDataString</code>）。登记模板用中段 <code>*</code> 通配，因此编码后的码值不会破坏路径匹配。</p></div></div>
+
+<h2 id="errors">错误码与状态</h2>
+<div class="d-table-wrap"><table class="d-table"><thead><tr><th>场景</th><th>HTTP</th><th>错误码</th><th>说明</th></tr></thead><tbody><tr><td>鉴权组件未装配</td><td>503</td><td><code>auth_unavailable</code></td><td>fail-closed；对外面存在但无法鉴权时拒绝</td></tr><tr><td>来源 IP 不在白名单</td><td>403</td><td><code>ip_not_allowed</code></td><td>白名单为空 = 不限制；非法条目跳过，不因写错一条就全放行</td></tr><tr><td>缺 <code>X-CJ-AK</code></td><td>401</td><td><code>missing_ak</code></td><td>缺少 AccessKey 头</td></tr><tr><td>AK 不存在 / 停用 / 密钥不可解</td><td>401</td><td><code>invalid_ak</code></td><td>三类原因统一返回，避免探测</td></tr><tr><td>缺 <code>X-CJ-AS</code></td><td>401</td><td><code>missing_as</code></td><td>缺少 AccessSecret 头</td></tr><tr><td>AS 不匹配</td><td>401</td><td><code>invalid_as</code></td><td>恒定时间比较失败</td></tr><tr><td>接口未登记 / 已停用 / 服务关闭</td><td>404</td><td>—</td><td>不进入对外鉴权，也不写对外访问流水；按平台常规路由结果处理</td></tr><tr><td>业务端点自身失败</td><td>按端点契约</td><td>—</td><td>例如分页参数失败返回 400 + <code>ApiResponse.success=false</code></td></tr></tbody></table></div>
+
+<h2 id="audit">审计与监控</h2>
+<p>凡是命中登记项的请求，回程都会写一条 <code>ExternalDataApiCallLogs</code>：<code>AtUtc / ApiKey / Method / Path / Caller / IpAddress / UserAgent / StatusCode / Ok / ElapsedMs / Error / AuthCode / ClientName</code>。<strong>AS 原文永不入流水，也不入审计明细</strong>。401/403 同样记账，便于发现撞库与误配。</p>
+<p>访问流水默认保留 30 天（<code>SystemMonitor_DataApiCallRetentionDays</code>，0 = 不限期）。系统监控页「对外接口」按接口展示访问量、成功率与耗时；删除接口后历史流水仍以 ApiKey 快照出现，显示名回落为键名。</p>
+<div class="d-callout tip"><svg class="icon"><use href="#d-i-tip"/></svg><div class="d-callout-body"><b>排障顺序</b><p>先看服务总开关与登记项启用态 → 再确认请求头两个字段与调用方启用态 → 再查白名单 → 最后看业务端点自身参数。每一步都能在访问流水里找到对应的 <code>AuthCode</code> 与状态码。</p></div></div>
+
+<h2 id="extend">扩展与边界</h2>
+<p>新增对外接口走配置面登记（接口键、方法、路径模板、显示名、启用态）；路径模板中的 <code>*</code> 可出现在任意位置，用于 RESTful 中段参数。对外面目前只有上述只读端点，<strong>不提供写入、删除或审批类对外 API</strong>；需要写入请走平台内部端点、Agent 工具或连接器。</p>
+<p>M5.5 对外 MCP 是另一套工具面，使用独立令牌与工具清单，不纳入本页 AK/AS 与登记路径体系；两套面的访问总账分别展示。</p>
+<div class="d-callout info"><svg class="icon"><use href="#d-i-info"/></svg><div class="d-callout-body"><b>口径来源</b><p>接口清单取自 <code>ExternalDataApiSeedProvider.cs</code>；鉴权与错误码取自 <code>ExternalDataApiAuthMiddleware.cs</code> / <code>ExternalDataApiAuthRules.cs</code>；响应结构取自 <code>M1Endpoints.Tree.cs</code>、<code>DataInstanceQueryEndpoints.cs</code> 与 <code>DataInstanceEndpoints.cs</code>；配置与审计口径取自《系统配置对外数据接口配置与 AK/AS 准入方案》（2026-12-13，编码完成）。现场若改过登记项，以系统配置页为准。</p></div></div>
+
+<h2 id="more">相关阅读</h2>
+<a class="d-card" href="config.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-shield"/></svg></span><h4>配置与错误码</h4><p>5 个配置键、默认登记项、AK/AS 生命周期与管理端点族。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="../integration.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-plug"/></svg></span><h4>产品边界与集成部署</h4><p>四类接入方式与标准格式互通。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a><a class="d-card" href="../architecture.html"><span class="d-card-ico"><svg class="icon"><use href="#d-i-layers"/></svg></span><h4>服务分层</h4><p>对外面在整体服务分层中的位置。</p><span class="d-card-more">阅读文档 <svg class="icon"><use href="#d-i-arrow-r"/></svg></span></a>
+<nav class="d-pager" aria-label="翻页"><a class="prev" href="../integration.html"><span><svg class="icon"><use href="#d-i-arrow-l"/></svg>上一篇</span><b>产品边界与集成部署</b></a><a class="next" href="../api/config.html"><span>下一篇<svg class="icon"><use href="#d-i-arrow-r"/></svg></span><b>配置与错误码</b></a></nav>
 </main>
 <aside class="d-toc" aria-label="本页目录">
   <div class="d-toc-title">本页内容</div>
-  <a class="lvl-2" href="#alts">当前可参考</a>
+  <a class="lvl-2" href="#surface">对外面总览</a><a class="lvl-2" href="#prepare">接入前准备</a><a class="lvl-2" href="#contract">调用约定</a><a class="lvl-2" href="#endpoints">默认接口清单</a><a class="lvl-3" href="#ep-structure">1. ontology.structure</a><a class="lvl-3" href="#ep-query">2. datainstance.query</a><a class="lvl-3" href="#ep-graph">3. datainstance.graph</a><a class="lvl-2" href="#errors">错误码与状态</a><a class="lvl-2" href="#audit">审计与监控</a><a class="lvl-2" href="#extend">扩展与边界</a><a class="lvl-2" href="#more">相关阅读</a>
   <div class="d-toc-foot">
     <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg class="icon"><use href="#d-i-up"/></svg>返回顶部</a>
     <a href="mailto:liusz@liusz.com?subject=文档反馈"><svg class="icon"><use href="#d-i-file"/></svg>反馈文档</a>
@@ -90,6 +201,6 @@
   </div>
 </div>
 <button class="d-backtop" id="backTop" aria-label="返回顶部"><svg class="icon"><use href="#d-i-up"/></svg></button>
-<script src="../assets/cjo-docs.js?v=20261217f"></script>
+<script src="../assets/cjo-docs.js?v=20261219b"></script>
 </body>
 </html>
